@@ -15,8 +15,13 @@ export default function SiteLayout({ children }: Readonly<{ children: React.Reac
         </nav>
       </header>
       {children}
+      <footer className="mx-auto max-w-6xl px-6 py-6 text-xs text-[#58636B]">
+        <a href="https://streamlinehq.com" className="underline underline-offset-4">Free icons from Streamline</a>
+      </footer>
     </>
   );
 }
+
+
 
 
