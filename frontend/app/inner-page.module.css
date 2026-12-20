@@ -1,0 +1,38 @@
+.page {
+  --ink: #42344b;
+  max-width: 1160px;
+  min-height: 72vh;
+  margin: 0 auto;
+  padding: 56px 5% 100px;
+  color: var(--ink);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.page a { color: inherit; text-decoration: none; }
+.back { display: inline-block; font-size: 13px; font-weight: 800; }
+.back:hover { color: #c62c71; }
+.heading { margin: 48px 0 45px; text-align: center; }
+.eyebrow { color: #a7356d; font-size: 12px; font-weight: 900; letter-spacing: .15em; }
+.heading h1 { margin: 15px 0; font-size: clamp(40px, 5vw, 68px); letter-spacing: -.07em; }
+.heading h1 span { margin-left: 12px; color: #f2609e; }
+.heading > p:last-child { color: #695b6c; font-size: 17px; }
+.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+.card { min-height: 265px; padding: 28px; border: 2px solid var(--ink); border-radius: 26px; background: #ffc7df; box-shadow: 6px 6px 0 var(--ink); }
+.card:nth-child(3n + 2), .blue { background: #cbd9fb; }
+.card:nth-child(3n), .yellow { background: #faf69a; }
+.pink { background: #ffc7df; }
+.cardIcon { display: block; margin-bottom: 42px; font-size: 48px; line-height: 1; }
+.card h2 { margin: 0 0 10px; font-size: 25px; letter-spacing: -.04em; }
+.card p { margin: 0; font-size: 15px; line-height: 1.6; }
+.cardLink { display: block; margin-top: 24px; font-size: 13px; font-weight: 800; }
+
+@media (max-width: 800px) {
+  .grid { grid-template-columns: 1fr 1fr; }
+}
+
+@media (max-width: 600px) {
+  .page { padding-top: 32px; }
+  .heading { margin: 36px 0; }
+  .grid { grid-template-columns: 1fr; }
+  .card { min-height: 220px; }
+}

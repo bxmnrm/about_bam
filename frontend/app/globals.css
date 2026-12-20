@@ -3,6 +3,13 @@
 :root {
   --background: #ffffff;
   --foreground: #171717;
+  --palette-blue: #97b2eb;
+  --palette-pink: #f2609e;
+  --palette-yellow: #faf69a;
+  --blue: var(--palette-blue);
+  --pink: var(--palette-pink);
+  --yellow: var(--palette-yellow);
+  --ink: #42344b;
 }
 
 @theme inline {
