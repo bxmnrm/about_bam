@@ -2,20 +2,38 @@ export type Project = {
   slug: string;
   title: string;
   summary: string;
-  accent: "pink" | "blue" | "yellow";
+  category: string;
+  role: string;
+  industry: string;
+  accent: "one" | "two" | "three";
 };
 
 export const projects: Project[] = [
   {
     slug: "project-one",
-    title: "โปรเจกต์ที่ 1",
-    summary: "เพิ่มชื่อและคำอธิบายผลงานจริงที่อยากโชว์",
-    accent: "pink",
+    title: "A little magic",
+    summary: "Add a short story about the goal, process, and outcome of this project.",
+    category: "Digital experience",
+    role: "Design, Development",
+    industry: "Portfolio, Web",
+    accent: "one",
   },
   {
     slug: "project-two",
-    title: "โปรเจกต์ที่ 2",
-    summary: "เพิ่มโจทย์ บทบาท และผลลัพธ์ของโปรเจกต์",
-    accent: "blue",
+    title: "Curious days",
+    summary: "Add a short story about the goal, process, and outcome of this project.",
+    category: "Creative experiment",
+    role: "Creative Coding",
+    industry: "Experimental",
+    accent: "two",
+  },
+  {
+    slug: "project-three",
+    title: "Made with heart",
+    summary: "Add a short story about the goal, process, and outcome of this project.",
+    category: "Visual story",
+    role: "Visual Design",
+    industry: "Brand, Digital",
+    accent: "three",
   },
 ];
