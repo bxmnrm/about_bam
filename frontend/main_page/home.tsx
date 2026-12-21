@@ -14,7 +14,6 @@ const slides = projects.map((project, index) => ({
 
 export default function Home() {
   const [active, setActive] = useState(0);
-  const [previewActive, setPreviewActive] = useState(false);
   const slide = slides[active];
 
   useEffect(() => {
@@ -40,16 +39,7 @@ export default function Home() {
         <Link href="/about">Information</Link>
       </header>
 
-      <section
-        className={styles.index}
-        aria-label="Selected projects"
-        onMouseLeave={() => setPreviewActive(false)}
-        onBlur={(event) => {
-          if (!event.currentTarget.contains(event.relatedTarget)) {
-            setPreviewActive(false);
-          }
-        }}
-      >
+      <section className={styles.index} aria-label="Selected projects">
         <div className={styles.indexHead}>
           <span>Name</span><span>Studio</span><span>Role</span><span>Industry</span>
         </div>
@@ -58,14 +48,8 @@ export default function Home() {
             className={styles.indexRow}
             href={item.href}
             key={item.number}
-            onMouseEnter={() => {
-              setActive(index);
-              setPreviewActive(true);
-            }}
-            onFocus={() => {
-              setActive(index);
-              setPreviewActive(true);
-            }}
+            onMouseEnter={() => setActive(index)}
+            onFocus={() => setActive(index)}
           >
             <span>{item.title}</span>
             <span>Independent</span>
@@ -73,10 +57,6 @@ export default function Home() {
             <span>{item.industry}</span>
           </Link>
         ))}
-        <div className={`${styles.indexPreview} ${styles[slide.accent]}`} aria-hidden="true">
-          {previewActive && <FolderScene active={active} className={styles.threeScene} />}
-          <strong>{slide.title}</strong>
-        </div>
       </section>
 
       <div className={styles.content}>
