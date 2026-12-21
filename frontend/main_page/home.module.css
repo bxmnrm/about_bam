@@ -39,7 +39,8 @@
 }
 
 .indexRow:hover, .indexRow:focus-visible {
-  color: #f1f1ef;
+  color: #090909;
+  background: #f1f1ef;
 }
 
 .bottomLinks {
