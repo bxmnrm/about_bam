@@ -1,8 +1,8 @@
 .gallery {
-  min-height: 100svh;
-  padding: 0 24px 110px;
-  color: #f1f0ed;
-  background: #090909;
+  min-height: calc(100svh - 82px);
+  padding: 0 24px 60px;
+  color: var(--page-fg);
+  background: var(--page-bg);
   font-family: Arial, Helvetica, sans-serif;
 }
 
@@ -19,14 +19,14 @@
 
 .indexHead, .indexRow {
   display: grid;
-  grid-template-columns: 1.1fr .55fr 1.15fr 1fr;
+  grid-template-columns: 1.1fr 1fr 1.35fr .5fr;
   gap: 20px;
   align-items: start;
 }
 
 .indexHead {
   padding: 0 0 12px;
-  color: #595959;
+  color: var(--text-muted);
   font-size: 12px;
 }
 
@@ -43,47 +43,6 @@
   background: #f1f1ef;
 }
 
-.bottomLinks {
-  position: absolute;
-  bottom: 22px;
-  left: 24px;
-  right: 24px;
-  max-width: 1440px;
-  margin: auto;
-  display: flex;
-  justify-content: space-between;
-  color: #666;
-  font-size: 12px;
-}
-
-.bottomLinks a:hover {
-  color: #fff;
-}
-
-.topBar {
-  max-width: 1440px;
-  height: 82px;
-  margin: 0 auto;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 24px;
-  font-size: 13px;
-}
-
-.brand {
-  font-size: 20px;
-  font-weight: 800;
-  letter-spacing: -.06em;
-}
-
-.brand span {
-  margin-left: 3px;
-  color: #f1f1ef;
-  font-size: 9px;
-  vertical-align: top;
-}
-
 .content {
   display: none;
   width: min(100%, 1000px);
@@ -94,7 +53,7 @@
   display: flex;
   justify-content: space-between;
   margin-bottom: 22px;
-  color: #898989;
+  color: var(--text-muted);
   font-size: 13px;
 }
 
@@ -195,7 +154,7 @@
 }
 
 .caption span, .caption a {
-  color: #777;
+  color: var(--text-muted);
   font-size: 13px;
 }
 
@@ -248,33 +207,6 @@
   background: #f1f1ef;
 }
 
-.dock {
-  position: fixed;
-  z-index: 5;
-  bottom: 20px;
-  left: 50%;
-  display: none;
-  gap: 2px;
-  padding: 5px;
-  border: 1px solid #555;
-  background: #171717e8;
-  box-shadow: 0 8px 30px #0008;
-  transform: translateX(-50%);
-  backdrop-filter: blur(12px);
-}
-
-.dock a {
-  padding: 12px 17px;
-  color: #ccc;
-  font-size: 12px;
-  white-space: nowrap;
-}
-
-.dock a:hover {
-  background: #303030;
-  color: #fff;
-}
-
 @keyframes pull-folder {
   from {
     opacity: .65;
@@ -290,23 +222,20 @@
 
 @media (max-width: 850px) {
   .gallery {
-    padding: 0 20px 105px;
+    min-height: calc(100svh - 68px);
+    padding: 0 20px 60px;
   }
 
-  .index, .desktopLink, .bottomLinks {
+  .index {
     display: none;
   }
 
-  .content, .dock, .controls {
+  .content, .controls {
     display: flex;
   }
 
   .content {
     flex-direction: column;
-  }
-
-  .topBar {
-    height: 68px;
   }
 
   .content {
@@ -328,16 +257,6 @@
   }
 
   .caption span, .caption a {
-    font-size: 11px;
-  }
-
-  .dock {
-    width: calc(100% - 30px);
-    justify-content: space-around;
-  }
-
-  .dock a {
-    padding: 11px 8px;
     font-size: 11px;
   }
 

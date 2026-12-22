@@ -1,30 +1,24 @@
-import Link from "next/link";
 import styles from "../inner-page.module.css";
 
 export default function SkillsPage() {
   return (
     <main className={styles.page}>
-      <Link className={styles.back} href="/">← Back to index</Link>
       <div className={styles.heading}>
-        <p className={styles.eyebrow}>SKILLS</p>
-        <h1>ทักษะที่ใช้จริง</h1>
-        <p>เครื่องมือและความสามารถที่นำมาใช้สร้างงาน</p>
+        <h1>Skills.</h1>
+        <p>Technologies and tools I work with.</p>
       </div>
       <div className={styles.grid}>
-        <section className={styles.card} key="0">
-          <span className={styles.cardIcon} aria-hidden="true">01</span>
+        <section className={styles.card}>
           <h2>Frontend</h2>
-          <p>เพิ่มเทคโนโลยีที่ใช้จริง พร้อมตัวอย่างโปรเจกต์</p>
+          <p>React, Next.js, CSS</p>
         </section>
-        <section className={styles.card} key="1">
-          <span className={styles.cardIcon} aria-hidden="true">02</span>
-          <h2>Design & UX</h2>
-          <p>เพิ่มกระบวนการออกแบบหรือเครื่องมือที่ถนัด</p>
+        <section className={styles.card}>
+          <h2>Backend &amp; Database</h2>
+          <p>Go, PostgreSQL</p>
         </section>
-        <section className={styles.card} key="2">
-          <span className={styles.cardIcon} aria-hidden="true">03</span>
-          <h2>กำลังเรียนรู้</h2>
-          <p>เพิ่มทักษะที่กำลังฝึกอยู่</p>
+        <section className={styles.card}>
+          <h2>Programming &amp; Testing</h2>
+          <p>Python, software testing</p>
         </section>
       </div>
     </main>

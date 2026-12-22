@@ -32,16 +32,9 @@ export default function Home() {
 
   return (
     <main className={styles.gallery} data-gallery>
-      <header className={styles.topBar}>
-        <Link className={styles.brand} href="/">Bam<span>®</span></Link>
-        <Link className={styles.desktopLink} href="/contact">Email ↗</Link>
-        <Link className={styles.desktopLink} href="/skills">Explorations</Link>
-        <Link href="/about">Information</Link>
-      </header>
-
       <section className={styles.index} aria-label="Selected projects">
         <div className={styles.indexHead}>
-          <span>Name</span><span>Studio</span><span>Role</span><span>Industry</span>
+          <span>Project</span><span>Role</span><span>Tech Stack</span><span>Year</span>
         </div>
         {slides.map((item, index) => (
           <Link
@@ -52,9 +45,9 @@ export default function Home() {
             onFocus={() => setActive(index)}
           >
             <span>{item.title}</span>
-            <span>Independent</span>
             <span>{item.role}</span>
-            <span>{item.industry}</span>
+            <span>{item.techStack ?? "—"}</span>
+            <span>{item.year ?? "—"}</span>
           </Link>
         ))}
       </section>
@@ -116,17 +109,6 @@ export default function Home() {
         </button>
       </div>
 
-      <nav className={styles.dock} aria-label="Portfolio navigation">
-        <Link href="/about">About</Link>
-        <Link href="/projects">Projects</Link>
-        <Link href="/skills">Skills</Link>
-        <Link href="/experience">Experience</Link>
-      </nav>
-      <div className={styles.bottomLinks}>
-        <Link href="/projects">Projects ↗</Link>
-        <Link href="/contact">Contact ↗</Link>
-        <Link href="/experience">Experience ↗</Link>
-      </div>
     </main>
   );
 }

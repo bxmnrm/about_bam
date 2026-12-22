@@ -12,17 +12,10 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
 
   return (
     <main className={styles.casePage} data-case-study>
-      <header className={styles.topBar}>
-        <Link href="/">Bam</Link>
-        <Link href="/contact">Email ↗</Link>
-        <Link href="/skills">Explorations</Link>
-        <Link href="/about">Information</Link>
-      </header>
-
       <div className={styles.caseLayout}>
         <aside className={styles.projectIndex} aria-label="Selected work">
           <div className={styles.indexHead}>
-            <span>Name</span><span>Studio</span><span>Role</span><span>Industry</span>
+            <span>Project</span><span>Role</span><span>Tech Stack</span><span>Year</span>
           </div>
           {projects.map((item) => (
             <Link
@@ -32,12 +25,11 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
               aria-current={item.slug === slug ? "page" : undefined}
             >
               <span>{item.title}</span>
-              <span>Independent</span>
               <span>{item.role}</span>
-              <span>{item.industry}</span>
+              <span>{item.techStack ?? "—"}</span>
+              <span>{item.year ?? "—"}</span>
             </Link>
           ))}
-          <Link className={styles.backLink} href="/">← Back to index</Link>
         </aside>
 
         <article className={styles.casePanel} key={slug}>
@@ -57,12 +49,12 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
             </div>
             <div>
               <p>{project.summary}</p>
-              <p>This page is ready for the project brief, process, and results.</p>
             </div>
           </div>
           <dl className={styles.facts}>
-            <div><dt>Studio</dt><dd>Independent</dd></div>
             <div><dt>Role</dt><dd>{project.role}</dd></div>
+            <div><dt>Tech Stack</dt><dd>{project.techStack ?? "—"}</dd></div>
+            <div><dt>Year</dt><dd>{project.year ?? "—"}</dd></div>
             <div><dt>Industry</dt><dd>{project.industry}</dd></div>
           </dl>
           <div className={styles.nextProject}>

@@ -1,30 +1,28 @@
-import Link from "next/link";
 import styles from "../inner-page.module.css";
 
 export default function AboutPage() {
   return (
     <main className={styles.page}>
-      <Link className={styles.back} href="/">← Back to index</Link>
       <div className={styles.heading}>
-        <p className={styles.eyebrow}>INFORMATION</p>
-        <h1>เรื่องราวของฉัน</h1>
-        <p>พื้นที่สำหรับเล่าตัวตน วิธีทำงาน และสิ่งที่กำลังเรียนรู้</p>
+        <h1>Hi, I&apos;m Bam.</h1>
+        <p lang="th">ไกด์: เขียนแนะนำตัวสั้น ๆ 2–3 ประโยค ว่าเป็นใคร สนใจงานด้านไหน และอยากให้คนจดจำเราในบทบาทอะไร</p>
       </div>
       <div className={styles.grid}>
-        <section className={styles.card} key="0">
-          <span className={styles.cardIcon} aria-hidden="true">01</span>
-          <h2>ฉันเป็นใคร</h2>
-          <p>เพิ่มชื่อ บทบาทที่สนใจ และเรื่องที่ชอบทำ</p>
+        <section className={styles.card}>
+          <h2>Background</h2>
+          <p lang="th">ใส่ประวัติการศึกษา สาขาที่เรียน และจุดเริ่มต้นที่ทำให้สนใจการพัฒนาซอฟต์แวร์</p>
         </section>
-        <section className={styles.card} key="1">
-          <span className={styles.cardIcon} aria-hidden="true">02</span>
-          <h2>วิธีทำงาน</h2>
-          <p>เล่าว่าคุณรับมือกับโจทย์ใหม่และทำงานร่วมกับคนอื่นอย่างไร</p>
+        <section className={styles.card}>
+          <h2>Interests</h2>
+          <p lang="th">เล่าประเภทงานและเทคโนโลยีที่สนใจ เช่น Web Development, AI หรือ UI Design โดยเน้นเหตุผลที่ชอบ ไม่ต้องลิสต์ทักษะซ้ำกับหน้า Skills</p>
         </section>
-        <section className={styles.card} key="2">
-          <span className={styles.cardIcon} aria-hidden="true">03</span>
-          <h2>ตอนนี้กำลังเรียนรู้อะไร</h2>
-          <p>เพิ่มเรื่องที่กำลังฝึกหรือสนใจเป็นพิเศษ</p>
+        <section className={styles.card}>
+          <h2>How I Work</h2>
+          <p lang="th">เล่าวิธีคิดหรือแนวทางการทำงานของตัวเอง เช่น การแก้ปัญหา การเรียนรู้สิ่งใหม่ การทำงานเป็นทีม หรือการให้ความสำคัญกับคุณภาพของงาน</p>
+        </section>
+        <section className={styles.card}>
+          <h2>What&apos;s Next</h2>
+          <p lang="th">ใส่เป้าหมายในอนาคต สิ่งที่กำลังเรียนรู้ หรือตำแหน่งงานที่อยากเติบโตไปในสายอาชีพ</p>
         </section>
       </div>
     </main>
