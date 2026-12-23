@@ -14,10 +14,10 @@ export const projects: Project[] = [
   {
     slug: "ai-dashcam-patrol",
     title: "AI Dashcam Patrol",
-    summary: "A web application designed to detect potential tree-related risks near power lines using dashcam footage and AI-assisted analysis.",
+    summary: "A web application for spotting vegetation risks near power lines from dashcam footage. I planned the workflow and UX/UI, developed frontend flows, and built automated tests across the React interface and Go backend.",
     category: "AI-powered web application",
-    role: "Full-stack development, testing, AI integration",
-    techStack: "React · Go · PostgreSQL · Python · Docker · Playwright",
+    role: "Workflow, UX/UI, frontend, testing",
+    techStack: "React · Go · PostgreSQL · Python · Vitest · Playwright",
     industry: "Power distribution infrastructure",
     accent: "one",
   },
