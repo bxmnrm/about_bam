@@ -15,8 +15,8 @@ touches:
 ---
 
 ## Decided
-For AI Dashcam Patrol, describe Narumon's role as planning the workflow and UX/UI, developing frontend flows, and building automated tests. Use the December 2026 work summary for specific examples and test counts.
+For AI Dashcam Patrol, describe Narumon's role as planning the workflow and UX/UI, developing frontend flows, and building automated tests. Keep the portfolio case study at the level of responsibilities and approach.
 ## Tried and ruled out
-A generic claim of full-stack development and AI workflow integration overstated the documented personal contribution.
+A generic claim of full-stack development and AI workflow integration overstated the documented personal contribution. The user also removed granular feature examples and test run counts from the portfolio page.
 ## Watch out
-Distinguish the project's Go, PostgreSQL, and Python architecture from Narumon's own responsibilities. Do not claim Narumon trained the AI model without separate evidence.
+Distinguish the project's Go, PostgreSQL, and Python architecture from Narumon's own responsibilities. Do not claim Narumon trained the AI model without separate evidence. Do not add test result metrics or detailed feature lists back to the case study unless requested.
