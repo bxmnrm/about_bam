@@ -1,38 +1,36 @@
 import Link from "next/link";
-import Image from "next/image";
-import Tags from "../components/tags";
-import HeroArt from "../components/hero-art";
+import styles from "./home.module.css";
+
+const skills = [
+  ["Frontend", "React · Next.js · JavaScript · CSS"],
+  ["Backend", "Go · REST API · Python"],
+  ["Database", "PostgreSQL"],
+  ["Software Testing", "Playwright · Vitest · Postman"],
+  ["DevOps & Tools", "Docker · Git · GitHub · Nginx"],
+  ["AI & Computer Vision", "PyTorch · OpenCV · Roboflow"],
+];
 
 export default function Home() {
-  return (
-    <main className="mx-auto max-w-6xl px-5 pb-16 pt-10 sm:px-6 sm:pb-24 sm:pt-20">
-      <section className="grid items-center gap-10 lg:grid-cols-[1.2fr_0.8fr]">
-        <div className="hero-copy">
-          <Tags items={["PORTFOLIO · OPEN TO OPPORTUNITIES"]} label="สถานะ" size="small" className="mb-6" />
-          <h1 className="max-w-3xl text-[clamp(2.5rem,8vw,4.5rem)] font-semibold leading-[1.12] tracking-tight text-[#2D3A47] ">สวัสดี ฉันชื่อ<br /><span className="text-[#B46A72]">Narumon</span></h1>
-          <Tags items={["Frontend", "UX/UI", "Full Stack"]} label="สายงานที่สนใจ" className="mt-6" />
-          <div className="mt-9 flex flex-col gap-3 sm:flex-row">
-            <Link href="/projects" className="rounded-full bg-[#2D3A47] px-7 py-3 text-center font-medium text-[#FFF7E6] transition hover:bg-[#B46A72]"><span className="inline-flex items-center gap-2">ดูผลงาน <Image src="/icons/pixel-cursor.svg" alt="" width={20} height={20} /></span></Link>
-            <Link href="/about" className="rounded-full border border-[#2D3A47] px-7 py-3 text-center font-medium transition hover:bg-[#A9B7C6]">รู้จักฉัน</Link>
-          </div>
-        </div>
-        <HeroArt />
-      </section>
-      <section className="home-sections mt-16 grid gap-8 sm:mt-28 sm:gap-6 border-t border-[#2D3A47]/20 pt-8 md:grid-cols-3">
-        <div><p className="text-sm font-semibold uppercase tracking-widest text-[#B46A72]">01 / About</p><h2 className="mt-3 text-2xl font-semibold">ตัวตนและวิธีทำงาน</h2><p className="mt-2 text-[#58636B]">รู้จักแนวคิดและสิ่งที่กำลังเรียนรู้</p><Link href="/about" className="mt-4 inline-block underline underline-offset-4">อ่านเพิ่มเติม</Link></div>
-        <div><p className="text-sm font-semibold uppercase tracking-widest text-[#B46A72]">02 / Skills</p><h2 className="mt-3 text-2xl font-semibold">ทักษะที่ใช้จริง</h2><p className="mt-2 text-[#58636B]">เครื่องมือและความสามารถที่ใช้ในการทำงาน</p><Link href="/skills" className="mt-4 inline-block underline underline-offset-4">ดูทักษะ</Link></div>
-        <div><p className="text-sm font-semibold uppercase tracking-widest text-[#B46A72]">03 / Projects</p><h2 className="mt-3 text-2xl font-semibold">ผลงานที่เลือกมา</h2><p className="mt-2 text-[#58636B]">โจทย์ วิธีคิด และผลลัพธ์ของแต่ละโปรเจกต์</p><Link href="/projects" className="mt-4 inline-block underline underline-offset-4">ดูโปรเจกต์</Link></div>
-      </section>
-    </main>
-  );
+  return <main className={styles.page}>
+    <section className={`${styles.section} ${styles.hero}`} id="home">
+      <span className={styles.label}>01 / INTRODUCTION</span>
+      <div><p className={styles.label}>SOFTWARE DEVELOPER PORTFOLIO</p><h1>Hi, I&apos;m <em>Narumon.</em></h1>
+        <p className={styles.lead}>A developer interested in web development, software testing, and AI-powered applications.</p>
+        <p className={styles.muted}>Always learning, building, and exploring new technologies.</p>
+        <a className={styles.link} href="#projects">Explore my work ↗</a></div>
+    </section>
+    <section className={styles.section} id="about"><div><span className={styles.label}>02 / ABOUT ME</span><h2>Building things<br/>that matter.</h2></div>
+      <div className={styles.body}><p>I&apos;m passionate about building web applications that solve real-world problems. I enjoy exploring frontend and backend development, software quality, and artificial intelligence.</p><p>Currently, I&apos;m improving my development skills through hands-on projects and exploring new technologies.</p></div></section>
+    <section className={styles.section} id="skills"><div><span className={styles.label}>03 / SKILLS</span><h2>Tools I work with.</h2></div>
+      <div className={styles.skills}>{skills.map(([title, items]) => <div className={styles.skill} key={title}><h3>{title}</h3><p>{items}</p></div>)}</div></section>
+    <section className={styles.section} id="experience"><div><span className={styles.label}>04 / EXPERIENCE</span><h2>Learning by doing.</h2></div>
+      <div className={styles.body}><h3>Project-based Development Experience</h3><ul className={styles.experience}>
+        <li>Developed full-stack web applications and responsive interfaces.</li><li>Designed REST APIs and integrated relational databases.</li><li>Implemented integration and end-to-end testing.</li><li>Explored AI integration and computer vision workflows.</li><li>Managed application environments using Docker.</li>
+      </ul></div></section>
+    <section className={`${styles.section} ${styles.projects}`} id="projects"><div><span className={styles.label}>05 / SELECTED PROJECTS</span><h2>Proof in the work.</h2></div>
+      <article className={styles.project}><div className={styles.visual}><span>FEATURED PROJECT / 001</span><strong>AI<br/>DASHCAM<br/>PATROL</strong><span>VEGETATION RISK DETECTION ↗</span></div>
+        <div className={styles.projectInfo}><span className={styles.label}>AI + WEB APPLICATION</span><h3>AI Dashcam Patrol</h3><p className={styles.projectLead}>AI-powered vegetation risk detection system for power distribution infrastructure.</p><p>A web application designed to detect potential tree-related risks near power lines using dashcam footage and AI-assisted analysis.</p>
+          <div className={styles.tags}>{["React","Go","PostgreSQL","Python","Docker","Playwright"].map(item => <span key={item}>{item}</span>)}</div><h4>My Contributions</h4><ul><li>Full-stack web development</li><li>API and database integration</li><li>Responsive interface development</li><li>Software testing</li><li>AI workflow integration</li></ul><Link className={styles.link} href="/projects/ai-dashcam-patrol">View project details ↗</Link></div></article></section>
+    <section className={`${styles.section} ${styles.contact}`} id="contact"><span className={styles.label}>06 / CONTACT</span><h2>Let&apos;s build<br/><em>something together.</em></h2><p>Open to new opportunities, collaborations, and conversations about technology.</p><div className={styles.contactNote}>Email · GitHub · LinkedIn · Resume <small>Contact links coming soon</small></div></section>
+  </main>;
 }
-
-
-
-
-
-
-
-
-
-
