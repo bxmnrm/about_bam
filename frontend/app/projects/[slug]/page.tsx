@@ -1,14 +1,22 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { projects } from "../projects";
+import type { Project } from "../projects";
+import type { ComponentType } from "react";
+import AiDashcamPatrol from "./ai-dashcam-patrol";
 import styles from "./project.module.css";
 
 export const instant = false;
 
+const projectComponents: Record<string, ComponentType<{ project: Project }>> = {
+  "ai-dashcam-patrol": AiDashcamPatrol,
+};
+
 export default async function ProjectPage({ params }: PageProps<"/projects/[slug]">) {
   const { slug } = await params;
   const project = projects.find((item) => item.slug === slug);
-  if (!project) notFound();
+  const ProjectContent = projectComponents[slug];
+  if (!project || !ProjectContent) notFound();
 
   return (
     <main className={styles.casePage} data-case-study>
@@ -37,30 +45,7 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
             <span>{project.title}</span>
             <Link href="/" aria-label="Close project">Close ×</Link>
           </div>
-          <div className={`${styles.cover} ${styles[project.accent]}`}>
-            <span>SELECTED WORK / {project.category.toUpperCase()}</span>
-            <strong>{project.title}</strong>
-            <span>NARUMON — PORTFOLIO</span>
-          </div>
-          <div className={styles.story}>
-            <div>
-              <p className={styles.kicker}>CASE STUDY</p>
-              <h1>{project.title}</h1>
-            </div>
-            <div>
-              <p>{project.summary}</p>
-            </div>
-          </div>
-          <dl className={styles.facts}>
-            <div><dt>Role</dt><dd>{project.role}</dd></div>
-            <div><dt>Tech Stack</dt><dd>{project.techStack ?? "—"}</dd></div>
-            <div><dt>Year</dt><dd>{project.year ?? "—"}</dd></div>
-            <div><dt>Industry</dt><dd>{project.industry}</dd></div>
-          </dl>
-          <div className={styles.nextProject}>
-            <span>My contributions</span>
-            <span>Full-stack web development · API and database integration · Responsive interface development · Software testing · AI workflow integration</span>
-          </div>
+          <ProjectContent project={project} />
         </article>
       </div>
     </main>
