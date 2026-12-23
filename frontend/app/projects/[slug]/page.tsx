@@ -4,12 +4,14 @@ import { projects } from "../projects";
 import type { Project } from "../projects";
 import type { ComponentType } from "react";
 import AiDashcamPatrol from "./ai-dashcam-patrol";
+import ProductionLineManagement from "./production-line-management";
 import styles from "./project.module.css";
 
 export const instant = false;
 
 const projectComponents: Record<string, ComponentType<{ project: Project }>> = {
   "ai-dashcam-patrol": AiDashcamPatrol,
+  "production-line-management": ProductionLineManagement,
 };
 
 export default async function ProjectPage({ params }: PageProps<"/projects/[slug]">) {

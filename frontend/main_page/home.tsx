@@ -32,12 +32,6 @@ export default function Home() {
 
   return (
     <main className={styles.gallery} data-gallery>
-      <section className={styles.intro} aria-label="Introduction">
-        <span>01 / INTRODUCTION</span>
-        <h1>Hi, I&apos;m Narumon.</h1>
-        <p>A developer interested in web development, software testing, and AI-powered applications.</p>
-        <p>Always learning, building, and exploring new technologies.</p>
-      </section>
       <section className={styles.index} aria-label="Selected projects">
         <div className={styles.indexHead}>
           <span>Project</span><span>Role</span><span>Tech Stack</span><span>Year</span>
@@ -60,7 +54,7 @@ export default function Home() {
 
       <div className={styles.content}>
         <div className={styles.metaRow}>
-          <span>02 / Selected Work</span>
+          <span>01 / Selected Work</span>
           <span>{slide.number}/{String(slides.length).padStart(2, "0")}</span>
         </div>
 
