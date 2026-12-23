@@ -21,6 +21,10 @@ export default function SiteLayout({ children }: Readonly<{ children: React.Reac
         </nav>
       </header>
       {children}
+      <footer className={styles.footer} aria-label="Contact channels">
+        <span>© Narumon</span>
+        <div><span>Email</span><span>GitHub</span><span>LinkedIn</span><span>Resume</span></div>
+      </footer>
     </>
   );
 }
