@@ -8,7 +8,7 @@ export default function SiteLayout({ children }: Readonly<{ children: React.Reac
   const pathname = usePathname();
 
   return (
-    <>
+    <div className={styles.shell}>
       <header className={styles.header}>
         <Link className={styles.logo} href="/" aria-label="Bam, selected work" aria-current={pathname === "/" ? "page" : undefined}>
           Bam
@@ -25,6 +25,6 @@ export default function SiteLayout({ children }: Readonly<{ children: React.Reac
         <span>© Narumon</span>
         <div><span>Email</span><span>GitHub</span><span>LinkedIn</span><span>Resume</span></div>
       </footer>
-    </>
+    </div>
   );
 }
