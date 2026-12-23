@@ -40,7 +40,7 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
           <div className={`${styles.cover} ${styles[project.accent]}`}>
             <span>SELECTED WORK / {project.category.toUpperCase()}</span>
             <strong>{project.title}</strong>
-            <span>BAM — PORTFOLIO</span>
+            <span>NARUMON — PORTFOLIO</span>
           </div>
           <div className={styles.story}>
             <div>
@@ -58,10 +58,8 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
             <div><dt>Industry</dt><dd>{project.industry}</dd></div>
           </dl>
           <div className={styles.nextProject}>
-            <span>Next project</span>
-            <Link href={`/projects/${projects[(projects.indexOf(project) + 1) % projects.length].slug}`}>
-              {projects[(projects.indexOf(project) + 1) % projects.length].title} ↗
-            </Link>
+            <span>My contributions</span>
+            <span>Full-stack web development · API and database integration · Responsive interface development · Software testing · AI workflow integration</span>
           </div>
         </article>
       </div>

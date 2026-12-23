@@ -32,6 +32,12 @@ export default function Home() {
 
   return (
     <main className={styles.gallery} data-gallery>
+      <section className={styles.intro} aria-label="Introduction">
+        <span>01 / INTRODUCTION</span>
+        <h1>Hi, I&apos;m Narumon.</h1>
+        <p>A developer interested in web development, software testing, and AI-powered applications.</p>
+        <p>Always learning, building, and exploring new technologies.</p>
+      </section>
       <section className={styles.index} aria-label="Selected projects">
         <div className={styles.indexHead}>
           <span>Project</span><span>Role</span><span>Tech Stack</span><span>Year</span>
@@ -54,7 +60,7 @@ export default function Home() {
 
       <div className={styles.content}>
         <div className={styles.metaRow}>
-          <span>Selected Work</span>
+          <span>02 / Selected Work</span>
           <span>{slide.number}/{String(slides.length).padStart(2, "0")}</span>
         </div>
 
@@ -62,25 +68,25 @@ export default function Home() {
           <div className={styles.stackBack} aria-hidden="true" />
           <div className={styles.stackMiddle} aria-hidden="true" />
           <div className={`${styles.poster} ${styles[slide.accent]}`} key={slide.number}>
-            <span className={styles.posterTop}>BAM — SELECTED WORK</span>
+            <span className={styles.posterTop}>NARUMON — SELECTED WORK</span>
             <div className={styles.posterArtwork} aria-hidden="true">
               <FolderScene active={active} className={styles.threeScene} />
             </div>
             <strong>{slide.title}</strong>
-            <span className={styles.posterBottom}>A STORY IN MONOCHROME · {slide.number}</span>
+            <span className={styles.posterBottom}>AI-POWERED WEB APPLICATION · {slide.number}</span>
           </div>
         </div>
 
         <div className={styles.caption}>
           <div>
-            <h1>{slide.title}</h1>
+            <h2>{slide.title}</h2>
             <span>{slide.category}</span>
           </div>
           <Link href={slide.href}>View project ↗</Link>
         </div>
       </div>
 
-      <div className={styles.controls} aria-label="Project navigation">
+      {slides.length > 1 && <div className={styles.controls} aria-label="Project navigation">
         <button
           type="button"
           onClick={() => setActive((active - 1 + slides.length) % slides.length)}
@@ -107,7 +113,7 @@ export default function Home() {
         >
           →
         </button>
-      </div>
+      </div>}
 
     </main>
   );
