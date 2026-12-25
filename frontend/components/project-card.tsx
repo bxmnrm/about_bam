@@ -5,9 +5,9 @@ export default function ProjectCard({ project }: { project: Project }) {
   return (
     <article className="overflow-hidden rounded-3xl border border-[#2D3A47]/15 bg-white/55 shadow-sm">
       <div className="flex aspect-[16/10] items-center justify-center overflow-hidden bg-[#A9B7C6]/55">
-        {project.image ? (
+        {project.coverImage ? (
           // eslint-disable-next-line @next/next/no-img-element
-          <img src={project.image} alt={project.imageAlt ?? project.title} className="h-full w-full object-cover" />
+          <img src={project.coverImage} alt={project.coverAlt ?? project.title} className="h-full w-full object-cover" />
         ) : (
           <span className="px-4 text-center text-sm font-medium text-[#58636B]">เพิ่มภาพผลงานที่นี่</span>
         )}

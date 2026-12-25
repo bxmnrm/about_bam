@@ -1,15 +1,60 @@
+import Link from "next/link";
 import { notFound } from "next/navigation";
+import type { ComponentType } from "react";
+import LandingMotion from "../../../main_page/landing-motion";
 import { projects } from "../projects";
+import type { Project } from "../projects";
+import AiDashcamPatrol from "./ai-dashcam-patrol";
+import ProductionLineManagement from "./production-line-management";
+import styles from "./project.module.css";
+
+export const instant = false;
+
+const projectComponents: Record<string, ComponentType<{ project: Project }>> = {
+  "ai-dashcam-patrol": AiDashcamPatrol,
+  "production-line-management": ProductionLineManagement,
+};
 
 export default async function ProjectPage({ params }: PageProps<"/projects/[slug]">) {
   const { slug } = await params;
-  const project = projects.find(item => item.slug === slug);
-  if (!project) notFound();
-  return <main className="mx-auto max-w-4xl space-y-8 p-6 py-16">
-    <p className="text-sm uppercase tracking-widest">Featured project / 001</p><h1 className="text-5xl font-bold">{project.title}</h1>
-    <p className="text-xl">{project.summary}</p>
-    <section><h2 className="text-2xl font-semibold">The challenge</h2><p>Detect potential tree-related risks near power lines using dashcam footage and AI-assisted analysis.</p></section>
-    <section><h2 className="text-2xl font-semibold">My contributions</h2><p>Full-stack web development, API and database integration, responsive interface development, software testing, and AI workflow integration.</p></section>
-    <section><h2 className="text-2xl font-semibold">Tech stack</h2><p>React · Go · PostgreSQL · Python · Docker · Playwright</p></section>
-  </main>;
+  const currentIndex = projects.findIndex((item) => item.slug === slug);
+  const project = projects[currentIndex];
+  const ProjectContent = projectComponents[slug];
+  if (!project || !ProjectContent) notFound();
+
+  const nextProject = projects[(currentIndex + 1) % projects.length];
+
+  return (
+    <LandingMotion>
+      <main className={styles.casePage} data-case-study>
+        <div className={styles.container}>
+          <div className={styles.topBar} data-hero>
+            <Link className={styles.backLink} href="/#projects">
+              ← Back to selected work
+            </Link>
+            <span className={styles.indexLabel}>
+              CASE STUDY / {String(currentIndex + 1).padStart(2, "0")} — {String(projects.length).padStart(2, "0")}
+            </span>
+          </div>
+
+          <article className={styles.caseArticle} key={slug}>
+            <ProjectContent project={project} />
+          </article>
+
+          {nextProject && nextProject.slug !== slug && (
+            <section className={styles.nextSection} data-reveal aria-label="Next project">
+              <span className={styles.kicker}>NEXT PROJECT</span>
+              <Link className={`${styles.nextCard} ${styles[nextProject.accent]}`} href={`/projects/${nextProject.slug}`}>
+                <div>
+                  <span className={styles.nextCategory}>{nextProject.category.toUpperCase()}</span>
+                  <h2>{nextProject.title}</h2>
+                </div>
+                <span className={styles.nextArrow}>View case study ↗</span>
+              </Link>
+            </section>
+          )}
+        </div>
+      </main>
+    </LandingMotion>
+  );
 }

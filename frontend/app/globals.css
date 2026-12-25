@@ -1,8 +1,21 @@
 @import "tailwindcss";
 
-body {
-  background: #fff7e6;
-  color: #2d3a47;
+:root {
+  color-scheme: light;
+  --page-bg: #f8fafc;
+  --page-fg: #0f172a;
+  --text-muted: #475569;
+  --line: #cbd5e1;
+  --accent: #0d9488;
+  --accent-hover: #0f766e;
+  --pastel-sky: #e0f2fe;
+  --pastel-mint: #ccfbf1;
+  --pastel-cream: #fef3c7;
+}
+
+html, body {
+  background: var(--page-bg);
+  color: var(--page-fg);
   font-family: Arial, Helvetica, sans-serif;
 }
 
