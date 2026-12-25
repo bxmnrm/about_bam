@@ -17,7 +17,7 @@ export default function SiteLayout({ children }: Readonly<{ children: React.Reac
     { key: "skills", label: n.skills, index: 2, href: "/#skills" },
     { key: "exp", label: n.expShort, index: 3, href: "/#experience" },
     { key: "projects", label: n.projects, index: 4, href: "/#projects" },
-    { key: "contact", label: n.contact, index: 5, href: "/#contact", cta: true },
+    { key: "contact", label: n.contact, index: 5, href: "/#contact" },
   ];
 
   function handleNavClick(event: React.MouseEvent<HTMLAnchorElement>, index: number) {
@@ -35,7 +35,6 @@ export default function SiteLayout({ children }: Readonly<{ children: React.Reac
               <Link
                 key={item.key}
                 href={item.href}
-                className={item.cta ? styles.cta : undefined}
                 onClick={(event) => handleNavClick(event, item.index)}
               >
                 {item.label}

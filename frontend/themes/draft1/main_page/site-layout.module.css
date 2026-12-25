@@ -51,19 +51,6 @@
   background: var(--pastel-mint);
 }
 
-.nav a.cta {
-  margin-left: 6px;
-  padding: 9px 18px;
-  background: var(--accent);
-  color: #fff;
-  font-weight: 600;
-}
-
-.nav a.cta:hover {
-  background: var(--accent-hover);
-  color: #fff;
-}
-
 @media (max-width: 720px) {
   .headerWrap {
     top: 10px;
@@ -82,11 +69,6 @@
   .nav a {
     padding: 6px 9px;
     font-size: 11px;
-  }
-
-  .nav a.cta {
-    margin-left: 2px;
-    padding: 7px 12px;
   }
 }
 
