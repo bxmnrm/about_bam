@@ -67,7 +67,7 @@ export const siteContent = {
         education: {
           title: "Education",
           body: "Computer Engineering · Suranaree University of Technology (SUT)",
-          subtext: "2023 – Present (Expected Graduation: 2027) · GPAX: 3.26",
+          subtext: "2023 – Present (Expected Graduation: 2027) · GPAX: 3.26 · Official transcript available upon request",
           link: "Capstone: Production Line & Maintenance System",
         },
         process: {
@@ -192,7 +192,7 @@ export const siteContent = {
       year: "ปี",
       introBadge: "01 / แนะนำตัว",
       portfolioRole: "พอร์ตโฟลิโอนักพัฒนาซอฟต์แวร์",
-      heroGreeting: "สวัสดีค่ะ ชื่อ",
+      heroGreeting: "สวัสดี ฉันชื่อ",
       heroName: "นฤมล",
       heroLead:
         "ฉันพัฒนาเว็บแอปพลิเคชันโดยให้ความสำคัญกับประสบการณ์ผู้ใช้ที่ชัดเจนและซอฟต์แวร์ที่น่าเชื่อถือ สนใจด้าน Web Development, Business Analysis, Testing และการนำ AI ไปใช้งานจริง",
@@ -225,7 +225,7 @@ export const siteContent = {
     },
     about: {
       eyebrow: "เกี่ยวกับฉัน",
-      heading: "สวัสดีค่ะ ชื่อนฤมล",
+      heading: "สวัสดี ฉันชื่อนฤมล",
       intro:
         "ฉันพัฒนาเว็บแอปพลิเคชันโดยให้ความสำคัญกับประสบการณ์ผู้ใช้ที่ชัดเจนและซอฟต์แวร์ที่น่าเชื่อถือ สนใจด้าน Web Development, Business Analysis, Testing และการนำ AI ไปใช้งานจริง",
       backHome: "← กลับหน้าหลัก",
@@ -237,7 +237,7 @@ export const siteContent = {
         education: {
           title: "การศึกษา",
           body: "วิศวกรรมคอมพิวเตอร์ · มหาวิทยาลัยเทคโนโลยีสุรนารี (SUT)",
-          subtext: "2566 – ปัจจุบัน (คาดว่าจะจบปี 2570) · เกรดเฉลี่ยสะสม (GPAX): 3.26",
+          subtext: "2566 – ปัจจุบัน (คาดว่าจะจบปี 2570) · เกรดเฉลี่ยสะสม (GPAX): 3.26 · ขอใบแสดงผลการเรียน (Transcript) เพิ่มเติมได้ทางหน้าติดต่อ",
           link: "โครงงาน: Production Line & Maintenance System",
         },
         process: {
@@ -310,7 +310,7 @@ export const siteContent = {
           meta: "ฝึกงาน / สหกิจศึกษา · ต.ค. 2569 – ม.ค. 2570",
           org: "การไฟฟ้าส่วนภูมิภาค เขต 3 (ภาคตะวันออกเฉียงเหนือ) — กฟภ. ข.3",
           role: "นักศึกษาสหกิจศึกษา · แผนกคอมพิวเตอร์และเครือข่าย",
-          subtext: "จังหวัดนครราชสีมา · 05/10/2026 – 22/01/2027",
+          subtext: "จังหวัดนครราชสีมา · 05/10/2569 – 22/01/2570",
           linkLabel: "ดูกรณีศึกษา AI Dashcam Patrol ↗",
           linkHref: "/projects/ai-dashcam-patrol",
         },
@@ -335,7 +335,7 @@ export const siteContent = {
         messagePlaceholder: "เล่าเกี่ยวกับตำแหน่ง โปรเจกต์ หรือไอเดียของคุณ...",
         submit: "ส่งข้อความ ↗",
         sending: "กำลังส่ง...",
-        success: "ส่งข้อความเรียบร้อยแล้ว ขอบคุณที่ติดต่อมานะคะ",
+        success: "ส่งข้อความเรียบร้อยแล้ว ขอบคุณที่ติดต่อเข้ามา",
         errorFallback: "เกิดข้อผิดพลาด กรุณาลองใหม่อีกครั้ง",
         networkError: "เชื่อมต่อเครือข่ายไม่ได้ กรุณาตรวจสอบอินเทอร์เน็ตแล้วลองใหม่",
       },

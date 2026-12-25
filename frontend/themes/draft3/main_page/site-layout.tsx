@@ -30,7 +30,7 @@ export default function SiteLayout({ children }: Readonly<{ children: React.Reac
         <div>
           <Link href="/contact">{n.email}</Link>
           <a href="https://github.com/bxmnrm" target="_blank" rel="noopener noreferrer">{n.github}</a>
-          <span>{n.resume}</span>
+          <a href="/resume.pdf" target="_blank" rel="noopener noreferrer">{n.resume}</a>
         </div>
       </footer>
     </div>

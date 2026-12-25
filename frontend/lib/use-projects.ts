@@ -1,8 +1,8 @@
-"use client";
+﻿"use client";
 
 import { useMemo } from "react";
 import { useLanguage } from "../components/language-provider";
-import { projects as baseProjects, type Project } from "../themes/draft3/app/projects/projects";
+import { projects as baseProjects, type Project } from "./projects";
 import { projectTranslations } from "./project-content";
 
 export type { Project };
@@ -17,3 +17,4 @@ export function useProjects(): Project[] {
     return baseProjects.map((project) => ({ ...project, ...overrides[project.slug] }));
   }, [lang]);
 }
+

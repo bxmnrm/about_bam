@@ -1,11 +1,11 @@
-"use client";
+﻿"use client";
 
 import { useRef } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import ProjectCard from "../../components/project-card";
-import type { Project } from "./projects";
+import type { Project } from "../../../../lib/projects";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
@@ -68,4 +68,5 @@ export default function ProjectStack({
     </div>
   );
 }
+
 

@@ -1,9 +1,9 @@
-"use client";
+﻿"use client";
 
 import Link from "next/link";
 import { useLanguage } from "../../../components/language-provider";
 import { caseStudyContent } from "../../../lib/project-content";
-import type { Project } from "../app/projects/projects";
+import type { Project } from "../../../lib/projects";
 
 export default function ProjectCard({ project }: { project: Project }) {
   const { lang } = useLanguage();
@@ -27,3 +27,4 @@ export default function ProjectCard({ project }: { project: Project }) {
     </article>
   );
 }
+
