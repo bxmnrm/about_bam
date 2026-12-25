@@ -27,11 +27,11 @@ const skillGroups = [
     id: "technical",
     label: "Technical Skills",
     items: [
-      { title: "Frontend", detail: "React · Next.js · JavaScript · CSS" },
+      { title: "Frontend", detail: "React · Next.js · TypeScript · JavaScript · Tailwind CSS · CSS · GSAP · Three.js" },
       { title: "Backend", detail: "Go · REST API · Python" },
       { title: "Database", detail: "SQL · PostgreSQL · SQLite" },
       { title: "Software Testing", detail: "Playwright · Vitest · Postman" },
-      { title: "DevOps & Tools", detail: "Docker · Git · GitHub · Nginx" },
+      { title: "DevOps & Tools", detail: "Docker · Git · GitHub · Nginx · Vercel" },
       { title: "AI & Computer Vision", detail: "PyTorch · OpenCV · Roboflow" },
     ],
   },
