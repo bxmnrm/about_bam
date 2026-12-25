@@ -385,6 +385,9 @@
 }
 
 .formCard {
+  width: 100%;
+  min-width: 0;
+  overflow: hidden;
   padding: 28px;
   border-radius: 24px;
   background: rgba(255, 253, 247, 0.96);
@@ -659,6 +662,34 @@
 
   .formCard {
     padding: 14px 16px;
+    border-radius: 16px;
+  }
+
+  .panelContact {
+    align-items: flex-start;
+    padding-top: 70px;
+    padding-bottom: 20px;
+    overflow-y: auto;
+  }
+
+  .panelContact .heading {
+    font-size: clamp(22px, 6.2vw, 30px);
+    margin: 8px 0 6px;
+  }
+
+  .panelContact .muted {
+    font-size: 12px;
+    line-height: 1.38;
+    margin-bottom: 6px;
+  }
+
+  .panelContact .inlineLink {
+    margin-top: 2px;
+    font-size: 12px;
+  }
+
+  .panelContact .formCard {
+    padding: 12px 14px;
     border-radius: 16px;
   }
 }

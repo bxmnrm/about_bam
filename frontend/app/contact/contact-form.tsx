@@ -83,7 +83,7 @@ export default function ContactForm() {
           name="topic"
           value={topic}
           onChange={(event) => setTopic(event.target.value)}
-          placeholder="e.g. Job opportunity, collaboration, or a quick question"
+          placeholder="Job, collaboration, or question"
           maxLength={120}
         />
       </label>
@@ -95,7 +95,7 @@ export default function ContactForm() {
           value={message}
           onChange={(event) => setMessage(event.target.value)}
           placeholder="Tell me about the role, project, or idea..."
-          rows={5}
+          rows={3}
           minLength={10}
           maxLength={4000}
           required
