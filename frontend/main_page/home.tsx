@@ -9,11 +9,11 @@ const skillGroups = [
     id: "technical",
     label: "Technical Skills",
     items: [
-      { title: "Frontend", detail: "React · Next.js · JavaScript · CSS" },
+      { title: "Frontend", detail: "React · Next.js · TypeScript · JavaScript · Tailwind CSS · CSS · GSAP · Three.js" },
       { title: "Backend", detail: "Go · REST API · Python" },
       { title: "Database", detail: "SQL · PostgreSQL · SQLite" },
       { title: "Software Testing", detail: "Playwright · Vitest · Postman" },
-      { title: "DevOps & Tools", detail: "Docker · Git · GitHub · Nginx" },
+      { title: "DevOps & Tools", detail: "Docker · Git · GitHub · Nginx · Vercel" },
       { title: "AI & Computer Vision", detail: "PyTorch · OpenCV · Roboflow" },
     ],
   },
@@ -172,6 +172,9 @@ export default function Home() {
             <a className={styles.inlineLink} href="https://github.com/bxmnrm" target="_blank" rel="noopener noreferrer">
               GitHub ↗
             </a>
+            <p style={{ marginTop: "12px", fontSize: "12px", opacity: 0.65 }}>
+              Built with Next.js · TypeScript · Tailwind CSS · GSAP · Three.js
+            </p>
           </div>
         </div>
       </section>
