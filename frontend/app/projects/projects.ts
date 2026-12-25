@@ -8,6 +8,8 @@ export type Project = {
   year?: string;
   industry: string;
   accent: "one" | "two" | "three";
+  coverImage: string;
+  coverAlt: string;
 };
 
 export const projects: Project[] = [
@@ -21,6 +23,8 @@ export const projects: Project[] = [
     year: "2026",
     industry: "Power distribution infrastructure",
     accent: "one",
+    coverImage: "/projects/ai-dashcam-patrol/Macbook-Air-172.27.80.1.png",
+    coverAlt: "AI Dashcam Patrol desktop dashboard preview",
   },
   {
     slug: "production-line-management",
@@ -32,5 +36,7 @@ export const projects: Project[] = [
     year: "2026",
     industry: "Manufacturing & maintenance",
     accent: "two",
+    coverImage: "/projects/production-line-management/Macbook-Air-localhost.png",
+    coverAlt: "Production Line & Maintenance System desktop dashboard preview",
   },
 ];

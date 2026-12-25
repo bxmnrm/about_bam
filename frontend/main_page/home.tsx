@@ -3,7 +3,6 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { projects } from "../app/projects/projects";
-import FolderScene from "./folder-scene";
 import styles from "./home.module.css";
 
 const slides = projects.map((project, index) => ({
@@ -63,11 +62,12 @@ export default function Home() {
           <div className={styles.stackMiddle} aria-hidden="true" />
           <div className={`${styles.poster} ${styles[slide.accent]}`} key={slide.number}>
             <span className={styles.posterTop}>NARUMON — SELECTED WORK</span>
-            <div className={styles.posterArtwork} aria-hidden="true">
-              <FolderScene active={active} className={styles.threeScene} />
-            </div>
-            <strong>{slide.title}</strong>
-            <span className={styles.posterBottom}>AI-POWERED WEB APPLICATION · {slide.number}</span>
+            <img
+              className={styles.posterImage}
+              src={slide.coverImage}
+              alt={slide.coverAlt}
+            />
+            <span className={styles.posterBottom}>{slide.category.toUpperCase()} · {slide.number}</span>
           </div>
         </div>
 

@@ -10,8 +10,8 @@ export default function SiteLayout({ children }: Readonly<{ children: React.Reac
   return (
     <div className={styles.shell}>
       <header className={styles.header}>
-        <Link className={styles.logo} href="/" aria-label="Bam, selected work" aria-current={pathname === "/" ? "page" : undefined}>
-          Bam
+        <Link className={styles.logo} href="/" aria-label="Home, selected work" aria-current={pathname === "/" ? "page" : undefined}>
+          Home
         </Link>
         <nav className={styles.nav} aria-label="Main navigation">
           <Link href="/about" aria-current={pathname === "/about" ? "page" : undefined}>About</Link>
@@ -23,7 +23,7 @@ export default function SiteLayout({ children }: Readonly<{ children: React.Reac
       {children}
       <footer className={styles.footer} aria-label="Contact channels">
         <span>© Narumon</span>
-        <div><span>Email</span><span>GitHub</span><span>LinkedIn</span><span>Resume</span></div>
+        <div><Link href="/contact">Email</Link><a href="https://github.com/bxmnrm" target="_blank" rel="noopener noreferrer">GitHub</a><span>LinkedIn</span><span>Resume</span></div>
       </footer>
     </div>
   );

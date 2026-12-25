@@ -139,6 +139,17 @@
   mix-blend-mode: multiply;
 }
 
+.posterImage {
+  position: relative;
+  z-index: 2;
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 78%;
+  margin: auto;
+  object-fit: contain;
+}
+
 .caption {
   display: flex;
   align-items: end;
