@@ -1,6 +1,67 @@
+import { resolveMx } from "node:dns/promises";
 import { NextResponse } from "next/server";
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const MX_LOOKUP_TIMEOUT_MS = 2500;
+const DEFINITIVE_DNS_ERRORS = new Set(["ENOTFOUND", "ENODATA", "ESERVFAIL"]);
+const TURNSTILE_VERIFY_URL = "https://challenges.cloudflare.com/turnstile/v0/siteverify";
+
+async function verifyTurnstile(token: string, ip: string): Promise<boolean> {
+  const secret = process.env.TURNSTILE_SECRET_KEY;
+  if (!secret) return true;
+  if (!token) return false;
+
+  const form = new URLSearchParams();
+  form.set("secret", secret);
+  form.set("response", token);
+  if (ip && ip !== "unknown") form.set("remoteip", ip);
+
+  try {
+    const response = await fetch(TURNSTILE_VERIFY_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      body: form.toString(),
+    });
+    if (!response.ok) return false;
+    const data = (await response.json()) as { success?: boolean };
+    return Boolean(data.success);
+  } catch (error) {
+    console.error("Turnstile verify error:", error);
+    return false;
+  }
+}
+
+async function hasValidMxRecord(email: string): Promise<boolean> {
+  const domain = email.split("@")[1]?.toLowerCase();
+  if (!domain) return false;
+
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  try {
+    const records = await Promise.race([
+      resolveMx(domain),
+      new Promise<never>((_, reject) => {
+        timer = setTimeout(() => reject(new Error("MX_TIMEOUT")), MX_LOOKUP_TIMEOUT_MS);
+      }),
+    ]);
+    return Array.isArray(records) && records.length > 0;
+  } catch (error) {
+    const code = (error as NodeJS.ErrnoException)?.code;
+    if (code && DEFINITIVE_DNS_ERRORS.has(code)) {
+      return false;
+    }
+    return true;
+  } finally {
+    if (timer) clearTimeout(timer);
+  }
+}
+
+function getClientIp(request: Request): string {
+  const realIp = request.headers.get("x-real-ip")?.trim();
+  if (realIp) return realIp;
+  const forwarded = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim();
+  if (forwarded) return forwarded;
+  return "unknown";
+}
 
 export async function POST(request: Request) {
   let body: unknown;
@@ -37,6 +98,21 @@ export async function POST(request: Request) {
 
   if (message.length < 10 || message.length > 4000) {
     return NextResponse.json({ error: "Message must be between 10 and 4000 characters." }, { status: 400 });
+  }
+
+  const turnstileToken = typeof record.turnstileToken === "string" ? record.turnstileToken.trim() : "";
+  if (!(await verifyTurnstile(turnstileToken, getClientIp(request)))) {
+    return NextResponse.json(
+      { error: "Please complete the verification check and try again." },
+      { status: 400 },
+    );
+  }
+
+  if (!(await hasValidMxRecord(email))) {
+    return NextResponse.json(
+      { error: "This email domain cannot receive mail. Please check for typos." },
+      { status: 400 },
+    );
   }
 
   const apiKey = process.env.RESEND_API_KEY;
