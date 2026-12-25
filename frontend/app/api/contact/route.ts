@@ -1,6 +1,61 @@
+import { resolveMx } from "node:dns/promises";
 import { NextResponse } from "next/server";
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const MX_LOOKUP_TIMEOUT_MS = 2500;
+const DEFINITIVE_DNS_ERRORS = new Set(["ENOTFOUND", "ENODATA", "ESERVFAIL"]);
+
+const TURNSTILE_VERIFY_URL = "https://challenges.cloudflare.com/turnstile/v0/siteverify";
+
+async function verifyTurnstile(token: string, ip: string): Promise<boolean> {
+  const secret = process.env.TURNSTILE_SECRET_KEY;
+  if (!secret) return true;
+  if (!token) return false;
+
+  const form = new URLSearchParams();
+  form.set("secret", secret);
+  form.set("response", token);
+  if (ip && ip !== "unknown") form.set("remoteip", ip);
+
+  try {
+    const response = await fetch(TURNSTILE_VERIFY_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      body: form.toString(),
+    });
+    if (!response.ok) return false;
+    const data = (await response.json()) as { success?: boolean };
+    return Boolean(data.success);
+  } catch (error) {
+    console.error("Turnstile verify error:", error);
+    return false;
+  }
+}
+
+async function hasValidMxRecord(email: string): Promise<boolean> {
+  const domain = email.split("@")[1]?.toLowerCase();
+  if (!domain) return false;
+
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  try {
+    const records = await Promise.race([
+      resolveMx(domain),
+      new Promise<never>((_, reject) => {
+        timer = setTimeout(() => reject(new Error("MX_TIMEOUT")), MX_LOOKUP_TIMEOUT_MS);
+      }),
+    ]);
+    return Array.isArray(records) && records.length > 0;
+  } catch (error) {
+    const code = (error as NodeJS.ErrnoException)?.code;
+    if (code && DEFINITIVE_DNS_ERRORS.has(code)) {
+      return false;
+    }
+    // Fail open on timeout or transient DNS errors so real users aren't blocked.
+    return true;
+  } finally {
+    if (timer) clearTimeout(timer);
+  }
+}
 const MAX_BODY_BYTES = 16 * 1024;
 const RATE_LIMIT_WINDOW_MS = 10 * 60 * 1000;
 const RATE_LIMIT_MAX_REQUESTS = 3;
@@ -56,6 +111,8 @@ const MESSAGES = {
     rateLimited: "Too many messages sent. Please wait a few minutes and try again.",
     name: "Please enter your name (up to 120 characters).",
     email: "Please enter a valid email address.",
+    emailDomain: "This email domain cannot receive mail. Please check for typos.",
+    captcha: "Please complete the verification check and try again.",
     message: "Message must be between 10 and 4000 characters.",
     notConfigured: "Contact form is not configured yet. Please try again later.",
     failed: "Failed to send message. Please try again later.",
@@ -68,6 +125,8 @@ const MESSAGES = {
     rateLimited: "ส่งข้อความถี่เกินไป กรุณารอสักครู่แล้วลองใหม่อีกครั้ง",
     name: "กรุณากรอกชื่อ (ไม่เกิน 120 ตัวอักษร)",
     email: "กรุณากรอกอีเมลให้ถูกต้อง",
+    emailDomain: "ไม่พบเซิร์ฟเวอร์อีเมลของโดเมนนี้ กรุณาตรวจสอบอีเมลอีกครั้ง",
+    captcha: "กรุณายืนยันตัวตน (CAPTCHA) แล้วลองส่งใหม่อีกครั้ง",
     message: "ข้อความต้องมีความยาว 10–4000 ตัวอักษร",
     notConfigured: "ฟอร์มติดต่อยังไม่พร้อมใช้งาน กรุณาลองใหม่ภายหลัง",
     failed: "ส่งข้อความไม่สำเร็จ กรุณาลองใหม่ภายหลัง",
@@ -138,7 +197,8 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: m.message }, { status: 400 });
   }
 
-  const rate = checkRateLimit(getClientIp(request));
+  const clientIp = getClientIp(request);
+  const rate = checkRateLimit(clientIp);
   if (!rate.allowed) {
     return NextResponse.json(
       { error: m.rateLimited },
@@ -147,6 +207,15 @@ export async function POST(request: Request) {
         headers: { "Retry-After": String(rate.retryAfterSec) },
       },
     );
+  }
+
+  const turnstileToken = typeof record.turnstileToken === "string" ? record.turnstileToken.trim() : "";
+  if (!(await verifyTurnstile(turnstileToken, clientIp))) {
+    return NextResponse.json({ error: m.captcha }, { status: 400 });
+  }
+
+  if (!(await hasValidMxRecord(email))) {
+    return NextResponse.json({ error: m.emailDomain }, { status: 400 });
   }
 
   const apiKey = process.env.RESEND_API_KEY;

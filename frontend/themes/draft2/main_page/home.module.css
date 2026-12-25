@@ -395,6 +395,32 @@
   box-shadow: 0 6px 0 rgba(66, 52, 75, 0.14);
 }
 
+.panelContact .formCard form {
+  gap: 16px;
+  max-width: none;
+}
+
+.panelContact .formCard label {
+  gap: 6px;
+}
+
+.panelContact .formCard input,
+.panelContact .formCard textarea {
+  padding: 9px 0;
+  font-size: 15px;
+  line-height: 1.35;
+}
+
+.panelContact .formCard textarea {
+  min-height: 84px;
+  max-height: 140px;
+  resize: none;
+}
+
+.panelContact .formCard button {
+  padding: 11px 22px;
+}
+
 @media (max-width: 1180px) and (min-width: 851px) and (min-height: 540px) {
   .panel {
     padding: 74px 28px 36px;
@@ -457,6 +483,21 @@
   .expCard,
   .formCard {
     padding: 16px 18px;
+  }
+
+  .panelContact .formCard form {
+    gap: 12px;
+  }
+
+  .panelContact .formCard input,
+  .panelContact .formCard textarea {
+    padding: 7px 0;
+  }
+
+  .panelContact .formCard textarea {
+    height: 76px;
+    min-height: 68px;
+    max-height: 110px;
   }
 
   .skillList {
@@ -666,21 +707,23 @@
   }
 
   .panelContact {
-    align-items: flex-start;
-    padding-top: 70px;
-    padding-bottom: 20px;
+    align-items: center;
+    padding-top: 66px;
+    padding-bottom: 18px;
     overflow-y: auto;
+    overscroll-behavior: auto;
+    -webkit-overflow-scrolling: touch;
   }
 
   .panelContact .heading {
-    font-size: clamp(22px, 6.2vw, 30px);
-    margin: 8px 0 6px;
+    font-size: clamp(22px, 6vw, 30px);
+    margin: 6px 0 4px;
   }
 
   .panelContact .muted {
     font-size: 12px;
-    line-height: 1.38;
-    margin-bottom: 6px;
+    line-height: 1.35;
+    margin-bottom: 4px;
   }
 
   .panelContact .inlineLink {
@@ -691,6 +734,43 @@
   .panelContact .formCard {
     padding: 12px 14px;
     border-radius: 16px;
+  }
+
+  .panelContact .formCard form {
+    gap: 10px;
+  }
+
+  .panelContact .formCard form > div:first-child {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .panelContact .formCard label {
+    gap: 3px;
+  }
+
+  .panelContact .formCard label > span {
+    font-size: 10px;
+    letter-spacing: 0.12em;
+  }
+
+  .panelContact .formCard input,
+  .panelContact .formCard textarea {
+    padding: 6px 0;
+    font-size: 14px;
+    line-height: 1.3;
+  }
+
+  .panelContact .formCard textarea {
+    height: 66px;
+    min-height: 54px;
+    max-height: 92px;
+  }
+
+  .panelContact .formCard button {
+    min-height: 40px;
+    padding: 9px 18px;
+    font-size: 13px;
   }
 }
 

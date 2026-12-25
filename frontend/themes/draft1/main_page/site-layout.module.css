@@ -73,7 +73,12 @@
 }
 
 @media (max-width: 480px) {
-  .nav a[href="/#experience"] {
-    display: none;
+  .nav {
+    gap: 1px;
+  }
+
+  .nav a {
+    padding: 6px 6px;
+    font-size: 10.5px;
   }
 }
