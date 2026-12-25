@@ -255,9 +255,19 @@ export default function Home() {
                     <h3>{c.about.cards.education.title}</h3>
                     <p>{c.about.cards.education.body}</p>
                     <p className={styles.subtext}>{c.about.cards.education.subtext}</p>
-                    <Link className={styles.inlineLink} href="/projects/production-line-management">
-                      {c.about.cards.education.link} ↗
-                    </Link>
+                    <div style={{ display: "flex", flexWrap: "wrap", gap: "8px 18px" }}>
+                      <Link className={styles.inlineLink} href="/projects/production-line-management">
+                        {c.about.cards.education.link} ↗
+                      </Link>
+                      <a
+                        className={styles.inlineLink}
+                        href="/graduation-certificate.pdf"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        {c.about.cards.education.certificateLink} ↗
+                      </a>
+                    </div>
                   </div>
                   <div className={styles.softCard}>
                     <h3>{c.about.cards.process.title}</h3>

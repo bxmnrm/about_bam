@@ -22,9 +22,19 @@ export default function AboutPage() {
         <h2 className="text-2xl font-semibold">{c.cards.education.title}</h2>
         <p>{c.cards.education.body}</p>
         <p className="text-sm text-[var(--text-muted)]">{c.cards.education.subtext}</p>
-        <Link href="/projects/production-line-management" className="inline-block text-sm font-medium text-[var(--accent)] underline">
-          {c.cards.education.link} ↗
-        </Link>
+        <div className="flex flex-wrap gap-x-5 gap-y-2">
+          <Link href="/projects/production-line-management" className="inline-block text-sm font-medium text-[var(--accent)] underline">
+            {c.cards.education.link} ↗
+          </Link>
+          <a
+            href="/graduation-certificate.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-block text-sm font-medium text-[var(--accent)] underline"
+          >
+            {c.cards.education.certificateLink} ↗
+          </a>
+        </div>
       </section>
       <section className="space-y-2 rounded-2xl border border-[var(--line)] bg-white/70 p-6">
         <h2 className="text-2xl font-semibold">{c.cards.process.title}</h2>

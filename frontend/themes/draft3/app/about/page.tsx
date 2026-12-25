@@ -26,10 +26,21 @@ export default function AboutPage() {
           <div>
             <p>{c.cards.education.body}</p>
             <p className={styles.subtext}>{c.cards.education.subtext}</p>
-            <Link className={`${styles.link} ${icons.actionLink}`} href="/projects/production-line-management">
-              {c.cards.education.link}
-              <span className={`${icons.icon} ${icons.arrow}`} aria-hidden="true" />
-            </Link>
+            <div style={{ display: "flex", flexWrap: "wrap", gap: "4px 24px" }}>
+              <Link className={`${styles.link} ${icons.actionLink}`} href="/projects/production-line-management">
+                {c.cards.education.link}
+                <span className={`${icons.icon} ${icons.arrow}`} aria-hidden="true" />
+              </Link>
+              <a
+                className={`${styles.link} ${icons.actionLink}`}
+                href="/graduation-certificate.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {c.cards.education.certificateLink}
+                <span className={`${icons.icon} ${icons.arrow}`} aria-hidden="true" />
+              </a>
+            </div>
           </div>
         </section>
         <section className={styles.card}>

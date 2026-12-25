@@ -5,8 +5,18 @@ import ThemedShell from "../components/themed-shell";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Bam ♡ Portfolio",
-  description: "Portfolio featuring three switchable design prototypes: Pastel, Slide, and Minimal.",
+  title: {
+    default: "Narumon (Bam) — Portfolio",
+    template: "%s · Narumon",
+  },
+  description:
+    "Software Developer portfolio of Narumon (Bam) — web applications, UX-focused engineering, testing, and practical AI.",
+  openGraph: {
+    title: "Narumon (Bam) — Portfolio",
+    description:
+      "Software Developer portfolio of Narumon (Bam) — web applications, UX-focused engineering, testing, and practical AI.",
+    type: "website",
+  },
 };
 
 const initScript = `

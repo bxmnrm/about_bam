@@ -28,7 +28,17 @@ export default function AboutPage() {
           <h2>{c.cards.education.title}</h2>
           <p>{c.cards.education.body}</p>
           <p style={{ marginTop: 6, fontSize: 13, opacity: 0.78 }}>{c.cards.education.subtext}</p>
-          <Link className={styles.cardLink} href="/projects/production-line-management">{c.cards.education.link} ↗</Link>
+          <div style={{ display: "flex", flexWrap: "wrap", gap: "8px 18px" }}>
+            <Link className={styles.cardLink} href="/projects/production-line-management">{c.cards.education.link} ↗</Link>
+            <a
+              className={styles.cardLink}
+              href="/graduation-certificate.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {c.cards.education.certificateLink} ↗
+            </a>
+          </div>
         </section>
         <section className={styles.card}>
           <span className={styles.cardIcon} aria-hidden="true">✧</span>
