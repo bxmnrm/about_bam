@@ -22,7 +22,7 @@ export default function SiteLayout({ children }: Readonly<{ children: React.Reac
       </header>
       {children}
       <footer className={styles.footer} aria-label="Contact channels">
-        <span>© Narumon</span>
+        <span>© Narumon · Built with Next.js · TypeScript · Tailwind CSS · GSAP · Three.js</span>
         <div><Link href="/contact">Email</Link><a href="https://github.com/bxmnrm" target="_blank" rel="noopener noreferrer">GitHub</a><span>LinkedIn</span><span>Resume</span></div>
       </footer>
     </div>
