@@ -9,6 +9,13 @@
   font-family: Arial, Helvetica, sans-serif;
 }
 
+:global(:root[data-theme="draft3"]) .dock {
+  right: auto;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: max(14px, env(safe-area-inset-bottom));
+}
+
 .langPill {
   display: inline-flex;
   align-items: center;
@@ -84,6 +91,11 @@
     right: 12px;
     bottom: max(12px, env(safe-area-inset-bottom));
     gap: 6px;
+  }
+
+  :global(:root[data-theme="draft3"]) .dock {
+    right: auto;
+    bottom: max(10px, env(safe-area-inset-bottom));
   }
 
   .langPill {

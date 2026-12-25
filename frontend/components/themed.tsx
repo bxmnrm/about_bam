@@ -30,9 +30,23 @@ export function createThemed<P extends object>(sources: ThemeSources<P>): Compon
   const Draft3 = sources.draft3;
 
   whenIdle(() => {
-    void sources.draft1();
-    void sources.draft2();
+    void sources.draft1().catch(() => {});
+    void sources.draft2().catch(() => {});
   });
+
+  if (typeof window !== "undefined") {
+    let preloaded = false;
+    window.addEventListener(
+      "portfolio:preload-themes",
+      () => {
+        if (preloaded) return;
+        preloaded = true;
+        void sources.draft1().catch(() => {});
+        void sources.draft2().catch(() => {});
+      },
+      { once: true }
+    );
+  }
 
   return function Themed(props: P) {
     const { theme } = useTheme();

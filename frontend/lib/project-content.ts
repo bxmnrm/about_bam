@@ -9,7 +9,7 @@ export const projectTranslations = {
       category: "เว็บแอปพลิเคชันที่ขับเคลื่อนด้วย AI",
       role: "Workflow, UX/UI, Frontend, Testing",
       year: "2569",
-      industry: "โครงสร้างพื้นฐานระบบจำหน่ายไฟฟ้า",
+      industry: "การไฟฟ้าส่วนภูมิภาค เขต 3 (ภาคตะวันออกเฉียงเหนือ) — กฟภ. ข.3",
     },
     "production-line-management": {
       summary:
@@ -17,7 +17,7 @@ export const projectTranslations = {
       category: "โครงงานปริญญานิพนธ์",
       role: "Workflow, UX/UI, Frontend UI",
       year: "2569",
-      industry: "การผลิตและการซ่อมบำรุง",
+      industry: "โรงงานผลิตกระสุนปืนเล็กขนาด 5.56 มม.",
     },
   },
 } as const;
@@ -80,7 +80,7 @@ export const caseStudyContent: Record<LanguageId, CaseStudyContent> = {
       role: "Role",
       techStack: "Tech Stack",
       year: "Year",
-      industry: "Industry",
+      industry: "Organization",
       responsiveKicker: "RESPONSIVE INTERFACE",
       responsiveTitle: "Tablet & mobile views",
       tabletView: "Tablet view",
@@ -160,7 +160,7 @@ export const caseStudyContent: Record<LanguageId, CaseStudyContent> = {
       role: "บทบาท",
       techStack: "เทคโนโลยี",
       year: "ปี",
-      industry: "อุตสาหกรรม",
+      industry: "องค์กร",
       responsiveKicker: "อินเทอร์เฟซแบบ RESPONSIVE",
       responsiveTitle: "มุมมองแท็บเล็ตและมือถือ",
       tabletView: "มุมมองแท็บเล็ต",

@@ -48,68 +48,83 @@ export default function ThemeSwitcher() {
       ref={rootRef}
       className={`${styles.root} ${open ? styles.open : ""}`}
       onMouseEnter={() => {
-        if (window.matchMedia("(hover: hover)").matches) setOpen(true);
+        window.dispatchEvent(new Event("portfolio:preload-themes"));
       }}
-      onMouseLeave={() => {
-        if (window.matchMedia("(hover: hover)").matches) setOpen(false);
+      onFocus={() => {
+        window.dispatchEvent(new Event("portfolio:preload-themes"));
       }}
     >
-      <div className={styles.panel} role="group" aria-label="Switch portfolio theme">
-        <button
-          type="button"
-          className={styles.trigger}
-          onClick={() => setOpen((current) => !current)}
-          aria-expanded={open}
-          aria-label={`Current theme: ${activeTheme.label}. Click to switch theme.`}
-        >
-          <span className={styles.swatchStack} aria-hidden="true">
-            {THEMES.map((item) => (
+      <div
+        className={styles.menu}
+        role="menu"
+        aria-label="Switch portfolio theme"
+        aria-hidden={!open}
+      >
+        {THEMES.map((item) => {
+          const active = item.id === theme;
+          return (
+            <button
+              key={item.id}
+              type="button"
+              role="menuitemradio"
+              aria-checked={active}
+              tabIndex={open ? 0 : -1}
+              className={`${styles.option} ${active ? styles.optionActive : ""}`}
+              onClick={(event) => handleSelect(item.id, event)}
+              title={`Draft ${item.short} — ${item.label}`}
+            >
               <span
-                key={item.id}
-                className={`${styles.stackDot} ${item.id === theme ? styles.stackDotActive : ""}`}
-                style={{ backgroundColor: item.swatch }}
+                className={styles.optionDot}
+                aria-hidden="true"
+                style={{
+                  backgroundColor: item.swatch,
+                  boxShadow: active ? `0 0 0 2px ${item.ring}` : undefined,
+                }}
               />
-            ))}
-          </span>
-          <span className={styles.triggerLabel}>{activeTheme.label}</span>
-        </button>
-
-        <div className={styles.options} aria-hidden={!open}>
-          <div className={styles.optionsInner}>
-            <span
-              className={styles.indicator}
-              aria-hidden="true"
-              style={{
-                transform: `translateX(calc(${activeIndex} * (100% + 2px)))`,
-              }}
-            />
-            {THEMES.map((item) => {
-              const active = item.id === theme;
-              return (
-                <button
-                  key={item.id}
-                  type="button"
-                  tabIndex={open ? 0 : -1}
-                  className={`${styles.option} ${active ? styles.optionActive : ""}`}
-                  onClick={(event) => handleSelect(item.id, event)}
-                  aria-pressed={active}
-                  title={`Draft ${item.short} — ${item.label}`}
-                >
-                  <span
-                    className={styles.optionDot}
-                    aria-hidden="true"
-                    style={{
-                      backgroundColor: item.swatch,
-                      boxShadow: active ? `0 0 0 2px ${item.ring}` : undefined,
-                    }}
-                  />
-                  <span className={styles.optionLabel}>{item.label}</span>
-                </button>
-              );
-            })}
-          </div>
-        </div>
+              <span className={styles.optionMeta}>
+                <span className={styles.optionLabel}>{item.label}</span>
+                <span className={styles.optionCode}>{item.short}</span>
+              </span>
+            </button>
+          );
+        })}
       </div>
+
+      <button
+        type="button"
+        className={styles.trigger}
+        onClick={() => setOpen((current) => !current)}
+        aria-expanded={open}
+        aria-haspopup="menu"
+        aria-label={`Current theme: ${activeTheme.label}. Click to switch theme.`}
+      >
+        <span className={styles.swatchStack} aria-hidden="true">
+          {THEMES.map((item) => (
+            <span
+              key={item.id}
+              className={`${styles.stackDot} ${item.id === theme ? styles.stackDotActive : ""}`}
+              style={{ backgroundColor: item.swatch }}
+            />
+          ))}
+        </span>
+        <span className={styles.triggerLabel}>{activeTheme.label}</span>
+        <svg
+          className={styles.chevron}
+          width="10"
+          height="10"
+          viewBox="0 0 12 12"
+          fill="none"
+          aria-hidden="true"
+        >
+          <path
+            d="M2.5 7.5L6 4L9.5 7.5"
+            stroke="currentColor"
+            strokeWidth="1.6"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        </svg>
+      </button>
     </div>
   );
 }

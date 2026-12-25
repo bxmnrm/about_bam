@@ -19,9 +19,14 @@ export default function ContactPage() {
       </div>
       <section className="space-y-2">
         <h2 className="text-xs font-semibold uppercase tracking-widest text-[var(--text-muted)]">{c.elsewhere}</h2>
-        <a href="https://github.com/bxmnrm" target="_blank" rel="noopener noreferrer" className="font-medium text-[var(--accent)] underline">
-          GitHub ↗
-        </a>
+        <div className="flex flex-wrap gap-4">
+          <a href="https://github.com/bxmnrm" target="_blank" rel="noopener noreferrer" className="font-medium text-[var(--accent)] underline">
+            GitHub ↗
+          </a>
+          <a href="/resume.pdf" target="_blank" rel="noopener noreferrer" className="font-medium text-[var(--accent)] underline">
+            {siteContent[lang].nav.resume} ↗
+          </a>
+        </div>
       </section>
     </main>
   );

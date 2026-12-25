@@ -84,7 +84,6 @@ export default function Home() {
         <section className={styles.section} id="experience">
           <div data-reveal>
             <span className={styles.label}>{h.expBadge}</span>
-            <h2>{h.expHeading1} {h.expHeading2}</h2>
           </div>
           {c.experience.items.map((exp) => (
             <div className={styles.experienceCard} key={exp.org} data-reveal>
@@ -148,6 +147,9 @@ export default function Home() {
               <span className={styles.label}>{c.contact.elsewhere}</span>
               <a className={styles.inlineLink} href="https://github.com/bxmnrm" target="_blank" rel="noopener noreferrer">
                 GitHub ↗
+              </a>
+              <a className={styles.inlineLink} href="/resume.pdf" target="_blank" rel="noopener noreferrer">
+                {c.nav.resume} ↗
               </a>
             </div>
           </div>

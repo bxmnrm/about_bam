@@ -308,7 +308,7 @@ export default function Home() {
               <div className={styles.twoCol}>
                 <div>
                   <span className={styles.badge}>{h.expBadge}</span>
-                  <h2 className={styles.heading}>{h.expHeading1}<br />{h.expHeading2}</h2>
+                  <p className={styles.muted}>{c.experience.intro}</p>
                 </div>
                 {c.experience.items.map((exp) => (
                   <div className={styles.expCard} key={exp.org}>
@@ -363,9 +363,14 @@ export default function Home() {
                   <span className={styles.badge}>{h.contactBadge}</span>
                   <h2 className={styles.heading}>{c.contact.headingLine1}<br /><em>{c.contact.headingLine2}</em></h2>
                   <p className={styles.muted}>{c.contact.intro}</p>
-                  <a className={styles.inlineLink} href="https://github.com/bxmnrm" target="_blank" rel="noopener noreferrer">
-                    GitHub ↗
-                  </a>
+                  <div style={{ display: "flex", flexWrap: "wrap", gap: "16px", alignItems: "center" }}>
+                    <a className={styles.inlineLink} href="https://github.com/bxmnrm" target="_blank" rel="noopener noreferrer">
+                      GitHub ↗
+                    </a>
+                    <a className={styles.inlineLink} href="/resume.pdf" target="_blank" rel="noopener noreferrer">
+                      {c.nav.resume} ↗
+                    </a>
+                  </div>
                 </div>
                 <div className={styles.formCard}>
                   <ContactForm />

@@ -1,6 +1,6 @@
 "use client";
 
-import { createContext, useContext, useEffect, useState } from "react";
+import { createContext, useContext, useSyncExternalStore } from "react";
 import { flushSync } from "react-dom";
 
 export type ThemeId = "draft1" | "draft2" | "draft3";
@@ -35,6 +35,41 @@ function isThemeId(value: string | null | undefined): value is ThemeId {
   return value === "draft1" || value === "draft2" || value === "draft3";
 }
 
+function readTheme(): ThemeId {
+  if (typeof document === "undefined") return DEFAULT_THEME;
+  const fromDom = document.documentElement.dataset.theme;
+  if (isThemeId(fromDom)) return fromDom;
+  try {
+    const saved = window.localStorage.getItem(STORAGE_KEY);
+    if (isThemeId(saved)) return saved;
+  } catch {
+    // Ignore storage errors (private browsing, etc.)
+  }
+  return DEFAULT_THEME;
+}
+
+const listeners = new Set<() => void>();
+
+function notifyListeners() {
+  for (const listener of listeners) {
+    listener();
+  }
+}
+
+function subscribeTheme(listener: () => void) {
+  listeners.add(listener);
+  function handleStorage(event: StorageEvent) {
+    if (event.key !== STORAGE_KEY || !isThemeId(event.newValue)) return;
+    document.documentElement.dataset.theme = event.newValue;
+    listener();
+  }
+  window.addEventListener("storage", handleStorage);
+  return () => {
+    listeners.delete(listener);
+    window.removeEventListener("storage", handleStorage);
+  };
+}
+
 type ThemeContextValue = {
   theme: ThemeId;
   setTheme: (next: ThemeId, origin?: TransitionOrigin) => void;
@@ -46,14 +81,7 @@ const ThemeContext = createContext<ThemeContextValue>({
 });
 
 export function ThemeProvider({ children }: Readonly<{ children: React.ReactNode }>) {
-  const [theme, setThemeState] = useState<ThemeId>(DEFAULT_THEME);
-
-  useEffect(() => {
-    const saved = window.localStorage.getItem(STORAGE_KEY);
-    const initial = isThemeId(saved) ? saved : DEFAULT_THEME;
-    setThemeState(initial);
-    document.documentElement.dataset.theme = initial;
-  }, []);
+  const theme = useSyncExternalStore(subscribeTheme, readTheme, () => DEFAULT_THEME);
 
   function applyTheme(next: ThemeId) {
     document.documentElement.dataset.theme = next;
@@ -63,7 +91,7 @@ export function ThemeProvider({ children }: Readonly<{ children: React.ReactNode
       // Ignore storage errors (private browsing, etc.)
     }
     flushSync(() => {
-      setThemeState(next);
+      notifyListeners();
     });
     window.scrollTo({ top: 0, behavior: "instant" as ScrollBehavior });
   }

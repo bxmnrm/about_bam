@@ -25,9 +25,14 @@ export default function ContactPage() {
         <section className={styles.card}>
           <span className={styles.cardIcon} aria-hidden="true">♡</span>
           <h2>{c.elsewhere}</h2>
-          <a className={styles.cardLink} href="https://github.com/bxmnrm" target="_blank" rel="noopener noreferrer">
-            GitHub ↗
-          </a>
+          <div style={{ display: "flex", flexWrap: "wrap", gap: "16px" }}>
+            <a className={styles.cardLink} href="https://github.com/bxmnrm" target="_blank" rel="noopener noreferrer">
+              GitHub ↗
+            </a>
+            <a className={styles.cardLink} href="/resume.pdf" target="_blank" rel="noopener noreferrer">
+              {siteContent[lang].nav.resume} ↗
+            </a>
+          </div>
         </section>
       </div>
     </main>

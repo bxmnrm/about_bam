@@ -3,46 +3,42 @@
   font-family: Arial, Helvetica, sans-serif;
 }
 
-.panel {
+.trigger {
   display: inline-flex;
   align-items: center;
+  gap: 8px;
   height: 36px;
-  padding: 4px;
+  padding: 0 11px 0 9px;
   border-radius: 999px;
   border: 1px solid rgba(15, 23, 42, 0.14);
   background: rgba(255, 255, 255, 0.84);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
   box-shadow: 0 10px 32px rgba(15, 23, 42, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.7);
-  transition: box-shadow 260ms ease, border-color 260ms ease, background-color 260ms ease;
-}
-
-:global(:root[data-theme="draft3"]) .panel {
-  border-color: rgba(241, 240, 237, 0.2);
-  background: rgba(18, 18, 18, 0.84);
-  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.08);
-}
-
-.trigger {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 5px 10px 5px 6px;
-  border: 0;
-  border-radius: 999px;
-  background: transparent;
   color: #0f172a;
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.05em;
   text-transform: uppercase;
   line-height: 1;
-  cursor: pointer;
   white-space: nowrap;
+  cursor: pointer;
+  transition: box-shadow 200ms ease, border-color 200ms ease, background-color 200ms ease;
+}
+
+.trigger:hover {
+  border-color: rgba(15, 23, 42, 0.28);
 }
 
 :global(:root[data-theme="draft3"]) .trigger {
+  border-color: rgba(241, 240, 237, 0.2);
+  background: rgba(18, 18, 18, 0.84);
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.08);
   color: #f1f0ed;
+}
+
+:global(:root[data-theme="draft3"]) .trigger:hover {
+  border-color: rgba(241, 240, 237, 0.36);
 }
 
 .swatchStack {
@@ -56,7 +52,7 @@
   border-radius: 50%;
   border: 1.5px solid rgba(255, 255, 255, 0.9);
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
-  transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .stackDot + .stackDot {
@@ -73,140 +69,145 @@
   transform: scale(1.14);
 }
 
-.triggerLabel {
-  transition: opacity 180ms ease;
+.chevron {
+  opacity: 0.65;
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.open .trigger {
-  width: 0;
-  padding: 0;
-  overflow: hidden;
-  opacity: 0;
+.open .chevron {
+  transform: rotate(180deg);
 }
 
-.open .triggerLabel {
-  display: none;
-}
-
-.open .swatchStack {
-  display: none;
-}
-
-.options {
-  display: grid;
-  grid-template-columns: 0fr;
-  opacity: 0;
-  overflow: hidden;
-  transition:
-    grid-template-columns 340ms cubic-bezier(0.22, 1, 0.36, 1),
-    opacity 220ms ease;
-}
-
-.open .options {
-  grid-template-columns: 1fr;
-  opacity: 1;
-}
-
-.optionsInner {
-  position: relative;
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 2px;
-  min-width: 0;
-  overflow: hidden;
-}
-
-.indicator {
+.menu {
   position: absolute;
-  top: 0;
-  left: 0;
-  width: calc((100% - 4px) / 3);
-  height: 100%;
-  border-radius: 999px;
-  background: #0f172a;
-  transition: transform 340ms cubic-bezier(0.22, 1, 0.36, 1), background-color 240ms ease;
+  right: 0;
+  bottom: calc(100% + 10px);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 164px;
+  padding: 6px;
+  border-radius: 16px;
+  border: 1px solid rgba(15, 23, 42, 0.14);
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow: 0 16px 40px rgba(15, 23, 42, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.75);
+  opacity: 0;
+  transform: translateY(6px) scale(0.96);
+  transform-origin: bottom right;
   pointer-events: none;
+  transition:
+    opacity 180ms ease,
+    transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-:global(:root[data-theme="draft1"]) .indicator {
-  background: #0d9488;
+.open .menu {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
 }
 
-:global(:root[data-theme="draft2"]) .indicator {
-  background: #f2609e;
-}
-
-:global(:root[data-theme="draft3"]) .indicator {
-  background: #f1f0ed;
+:global(:root[data-theme="draft3"]) .menu {
+  border-color: rgba(241, 240, 237, 0.2);
+  background: rgba(18, 18, 18, 0.92);
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.08);
 }
 
 .option {
-  position: relative;
-  z-index: 1;
-  display: inline-flex;
+  display: flex;
   align-items: center;
-  justify-content: center;
-  gap: 6px;
-  padding: 7px 12px;
+  gap: 10px;
+  width: 100%;
+  padding: 8px 10px;
   border: 0;
-  border-radius: 999px;
+  border-radius: 10px;
   background: transparent;
-  color: #475569;
-  font-size: 11px;
+  color: #334155;
+  font-size: 12px;
   font-weight: 600;
-  letter-spacing: 0.03em;
   line-height: 1;
-  white-space: nowrap;
+  text-align: left;
   cursor: pointer;
-  transition: color 200ms ease;
-}
-
-:global(:root[data-theme="draft3"]) .option {
-  color: #a0a0a0;
+  transition: background-color 160ms ease, color 160ms ease;
 }
 
 .option:hover {
+  background: rgba(15, 23, 42, 0.06);
   color: #0f172a;
 }
 
+:global(:root[data-theme="draft3"]) .option {
+  color: #b5b5b5;
+}
+
 :global(:root[data-theme="draft3"]) .option:hover {
+  background: rgba(241, 240, 237, 0.08);
   color: #f1f0ed;
 }
 
 .optionActive,
 .optionActive:hover {
+  background: #0f172a;
+  color: #ffffff;
+}
+
+:global(:root[data-theme="draft1"]) .optionActive,
+:global(:root[data-theme="draft1"]) .optionActive:hover {
+  background: #0d9488;
+  color: #ffffff;
+}
+
+:global(:root[data-theme="draft2"]) .optionActive,
+:global(:root[data-theme="draft2"]) .optionActive:hover {
+  background: #f2609e;
   color: #ffffff;
 }
 
 :global(:root[data-theme="draft3"]) .optionActive,
 :global(:root[data-theme="draft3"]) .optionActive:hover {
+  background: #f1f0ed;
   color: #090909;
 }
 
 .optionDot {
-  width: 8px;
-  height: 8px;
+  width: 10px;
+  height: 10px;
   border-radius: 50%;
   flex: none;
 }
 
+.optionMeta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex: 1;
+  gap: 10px;
+}
+
+.optionCode {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  opacity: 0.6;
+}
+
 @media (max-width: 480px) {
-  .panel {
+  .trigger {
     height: 34px;
-    padding: 3px;
+    padding: 0 10px 0 8px;
   }
 
-  .option {
-    padding: 6px 10px;
-    font-size: 11px;
+  .menu {
+    min-width: 152px;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .panel,
+  .trigger,
   .stackDot,
-  .options,
-  .indicator,
+  .chevron,
+  .menu,
   .option {
     transition: none;
   }
