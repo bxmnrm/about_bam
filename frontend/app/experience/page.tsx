@@ -16,7 +16,7 @@ export default function ExperiencePage() {
           </div>
           <div>
             <p>Cooperative Education Student · Computer &amp; Network Department</p>
-            <p className={styles.subtext}>การไฟฟ้าส่วนภูมิภาค เขต 3 (ภาคตะวันออกเฉียงเหนือ) จังหวัดนครราชสีมา · 05/10/2026 – 22/01/2027</p>
+            <p className={styles.subtext}>Nakhon Ratchasima, Thailand · 05/10/2026 – 22/01/2027</p>
             <Link className={styles.link} href="/projects/ai-dashcam-patrol">
               View AI Dashcam Patrol case study ↗
             </Link>

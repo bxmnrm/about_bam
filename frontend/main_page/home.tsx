@@ -1,6 +1,3 @@
-"use client";
-
-import { useEffect, useState } from "react";
 import Link from "next/link";
 import { projects } from "../app/projects/projects";
 import styles from "./home.module.css";
@@ -12,103 +9,25 @@ const slides = projects.map((project, index) => ({
 }));
 
 export default function Home() {
-  const [active, setActive] = useState(0);
-  const slide = slides[active];
-
-  useEffect(() => {
-    function handleKeyDown(event: KeyboardEvent) {
-      if (event.key === "ArrowRight") {
-        setActive((current) => (current + 1) % slides.length);
-      }
-      if (event.key === "ArrowLeft") {
-        setActive((current) => (current - 1 + slides.length) % slides.length);
-      }
-    }
-
-    window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
-  }, []);
-
   return (
     <main className={styles.gallery} data-gallery>
       <section className={styles.index} aria-label="Selected projects">
         <div className={styles.indexHead}>
           <span>Project</span><span>Role</span><span>Tech Stack</span><span>Year</span>
         </div>
-        {slides.map((item, index) => (
+        {slides.map((item) => (
           <Link
             className={styles.indexRow}
             href={item.href}
             key={item.number}
-            onMouseEnter={() => setActive(index)}
-            onFocus={() => setActive(index)}
           >
-            <span>{item.title}</span>
-            <span>{item.role}</span>
-            <span>{item.techStack ?? "—"}</span>
-            <span>{item.year ?? "—"}</span>
+            <span className={styles.indexTitle}>{item.title}</span>
+            <span className={styles.indexRole}>{item.role}</span>
+            <span className={styles.indexStack}>{item.techStack ?? "—"}</span>
+            <span className={styles.indexYear}>{item.year ?? "—"}</span>
           </Link>
         ))}
       </section>
-
-      <div className={styles.content}>
-        <div className={styles.metaRow}>
-          <span>01 / Selected Work</span>
-          <span>{slide.number}/{String(slides.length).padStart(2, "0")}</span>
-        </div>
-
-        <div className={styles.posterStack}>
-          <div className={styles.stackBack} aria-hidden="true" />
-          <div className={styles.stackMiddle} aria-hidden="true" />
-          <div className={`${styles.poster} ${styles[slide.accent]}`} key={slide.number}>
-            <span className={styles.posterTop}>NARUMON — SELECTED WORK</span>
-            <img
-              className={styles.posterImage}
-              src={slide.coverImage}
-              alt={slide.coverAlt}
-            />
-            <span className={styles.posterBottom}>{slide.category.toUpperCase()} · {slide.number}</span>
-          </div>
-        </div>
-
-        <div className={styles.caption}>
-          <div>
-            <h2>{slide.title}</h2>
-            <span>{slide.category}</span>
-          </div>
-          <Link href={slide.href}>View project ↗</Link>
-        </div>
-      </div>
-
-      {slides.length > 1 && <div className={styles.controls} aria-label="Project navigation">
-        <button
-          type="button"
-          onClick={() => setActive((active - 1 + slides.length) % slides.length)}
-          aria-label="Previous project"
-        >
-          ←
-        </button>
-        <div className={styles.dots}>
-          {slides.map((item, index) => (
-            <button
-              key={item.number}
-              type="button"
-              className={index === active ? styles.activeDot : ""}
-              onClick={() => setActive(index)}
-              aria-label={`Show project ${index + 1}`}
-              aria-current={index === active ? "true" : undefined}
-            />
-          ))}
-        </div>
-        <button
-          type="button"
-          onClick={() => setActive((active + 1) % slides.length)}
-          aria-label="Next project"
-        >
-          →
-        </button>
-      </div>}
-
     </main>
   );
 }

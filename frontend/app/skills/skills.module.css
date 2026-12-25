@@ -88,20 +88,44 @@
 @media (max-width: 850px) {
   .layout {
     grid-template-columns: 1fr;
-    gap: 40px;
+    gap: 28px;
   }
 
   .selector {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 8px;
-    border: 0;
+    display: flex;
+    gap: 24px;
+    border-top: 0;
+    border-bottom: 1px solid var(--line);
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .selector::-webkit-scrollbar {
+    display: none;
   }
 
   .selectButton {
-    min-height: 64px;
-    padding: 12px;
-    border: 1px solid var(--line);
+    flex: none;
+    width: auto;
+    min-height: 44px;
+    padding: 12px 0;
+    border: 0;
+    border-bottom: 2px solid transparent;
+    margin-bottom: -1px;
+    background: transparent;
+    color: var(--text-muted);
     font-size: 14px;
+    white-space: nowrap;
+  }
+
+  .selectButton:hover,
+  .selectButton[aria-pressed="true"] {
+    background: transparent;
+    color: var(--page-fg);
+  }
+
+  .selectButton[aria-pressed="true"] {
+    border-bottom-color: var(--page-fg);
   }
 
   .buttonIndex {
@@ -110,23 +134,34 @@
 
   .panelHeading {
     min-height: 0;
+    padding-bottom: 18px;
   }
 }
 
 @media (max-width: 560px) {
+  .layout {
+    gap: 24px;
+  }
+
   .selector {
-    grid-template-columns: 1fr;
+    gap: 20px;
   }
 
   .selectButton {
-    min-height: 48px;
+    font-size: 13px;
   }
 
   .panelHeading {
     display: block;
+    padding-bottom: 16px;
   }
 
   .panelHeading > p {
-    margin-top: 16px;
+    max-width: 100%;
+    margin-top: 10px;
+  }
+
+  .itemTitle {
+    font-size: 20px;
   }
 }

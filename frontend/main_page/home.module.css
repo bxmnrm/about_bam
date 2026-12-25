@@ -43,238 +43,83 @@
   background: #f1f1ef;
 }
 
-.content {
-  display: none;
-  width: min(100%, 1000px);
-  margin: 30px auto 0;
-}
-
-.metaRow {
-  display: flex;
-  justify-content: space-between;
-  margin-bottom: 22px;
-  color: var(--text-muted);
-  font-size: 13px;
-}
-
-.posterStack {
-  position: relative;
-  isolation: isolate;
-}
-
-.stackBack, .stackMiddle {
-  position: absolute;
-  inset: 0;
-  border: 1px solid #777;
-}
-
-.stackBack {
-  z-index: -2;
-  background: #252525;
-  transform: translateY(-21px) scale(.92);
-}
-
-.stackMiddle {
-  z-index: -1;
-  background: #555;
-  transform: translateY(-11px) scale(.96);
-}
-
-.poster {
-  position: relative;
-  height: min(55vw, 540px);
-  min-height: 320px;
-  padding: 24px;
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  color: #1e1d25;
-  isolation: isolate;
-  animation: pull-folder .55s cubic-bezier(.22, 1, .36, 1) both;
-}
-
-.one {
-  background: #dadad7;
-}
-
-.two {
-  background: #b9b9b6;
-}
-
-.three {
-  background: #eeeeeb;
-}
-
-.posterTop, .posterBottom {
-  position: relative;
-  z-index: 2;
-  font-size: 10px;
-  font-weight: 800;
-  letter-spacing: .18em;
-}
-
-.posterArtwork {
-  position: absolute;
-  inset: 0;
-  display: grid;
-  place-items: center;
-}
-
-.threeScene {
-  position: absolute;
-  inset: 0;
-}
-
-.poster strong {
-  position: relative;
-  z-index: 2;
-  align-self: center;
-  max-width: 90%;
-  font-size: clamp(55px, 10vw, 145px);
-  line-height: .85;
-  letter-spacing: -.09em;
-  text-align: center;
-  text-transform: uppercase;
-  mix-blend-mode: multiply;
-}
-
-.posterImage {
-  position: relative;
-  z-index: 2;
-  display: block;
-  width: 100%;
-  height: auto;
-  max-height: 78%;
-  margin: auto;
-  object-fit: contain;
-}
-
-.caption {
-  display: flex;
-  align-items: end;
-  justify-content: space-between;
-  gap: 20px;
-  margin-top: 14px;
-}
-
-.caption h2 {
-  margin: 0 0 4px;
-  font-size: 20px;
-  font-weight: 500;
-}
-
-.caption span, .caption a {
-  color: var(--text-muted);
-  font-size: 13px;
-}
-
-.caption a:hover {
-  color: #fff;
-}
-
-.controls {
-  display: none;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
-  margin-top: 40px;
-}
-
-.controls > button {
-  width: 42px;
-  height: 42px;
-  border: 1px solid #444;
-  background: #1b1b1b;
-  color: #eee;
-  font-size: 20px;
-  cursor: pointer;
-}
-
-.controls > button:hover {
-  background: #333;
-}
-
-.dots {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  padding: 0 12px;
-}
-
-.dots button {
-  width: 6px;
-  height: 6px;
-  padding: 0;
-  border: 0;
-  border-radius: 50%;
-  background: #555;
-  cursor: pointer;
-}
-
-.dots .activeDot {
-  width: 20px;
-  border-radius: 10px;
-  background: #f1f1ef;
-}
-
-@keyframes pull-folder {
-  from {
-    opacity: .65;
-    transform: translateY(55px) scale(.96);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
-
-}
-
 @media (max-width: 850px) {
   .gallery {
-    padding: 0 20px 20px;
+    padding: 0 20px 24px;
   }
 
   .index {
+    margin-top: 16px;
+  }
+
+  .indexHead, .indexRow {
+    grid-template-columns: 1.1fr 1fr 1.2fr .45fr;
+    gap: 12px;
+  }
+
+  .indexRow {
+    padding: 8px 0;
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 600px) {
+  .gallery {
+    padding: 0 12px 24px;
+  }
+
+  .index {
+    margin-top: 12px;
+    border-top: 1px solid var(--line);
+  }
+
+  .indexHead {
     display: none;
   }
 
-  .content, .controls {
-    display: flex;
+  .indexRow {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      "title year"
+      "role role"
+      "stack stack";
+    gap: 4px 12px;
+    padding: 14px 4px;
+    border-bottom: 1px solid var(--line);
+    font-size: 14px;
+    line-height: 1.35;
   }
 
-  .content {
-    flex-direction: column;
+  .indexTitle {
+    grid-area: title;
+    font-weight: 500;
   }
 
-  .content {
-    margin-top: 20px;
+  .indexYear {
+    grid-area: year;
+    color: var(--text-muted);
+    font-size: 12px;
+    white-space: nowrap;
   }
 
-  .poster {
-    height: 52svh;
-    min-height: 360px;
-    padding: 16px;
+  .indexRole {
+    grid-area: role;
+    color: var(--text-muted);
+    font-size: 13px;
   }
 
-  .poster strong {
-    font-size: clamp(60px, 17vw, 90px);
+  .indexStack {
+    grid-area: stack;
+    color: var(--text-muted);
+    font-size: 12px;
   }
 
-  .caption h1 {
-    font-size: 17px;
+  .indexRow:hover .indexYear,
+  .indexRow:hover .indexRole,
+  .indexRow:hover .indexStack,
+  .indexRow:focus-visible .indexYear,
+  .indexRow:focus-visible .indexRole,
+  .indexRow:focus-visible .indexStack {
+    color: #090909;
   }
-
-  .caption span, .caption a {
-    font-size: 11px;
-  }
-
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .poster {
-    animation: none;
-  }
-
 }
