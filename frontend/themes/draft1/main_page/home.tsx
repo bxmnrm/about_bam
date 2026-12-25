@@ -161,6 +161,9 @@ export default function Home() {
               <a className={styles.inlineLink} href="/resume.pdf" target="_blank" rel="noopener noreferrer">
                 {c.nav.resume} ↗
               </a>
+              <p style={{ marginTop: "12px", fontSize: "12px", opacity: 0.65 }}>
+                Built with Next.js · TypeScript · Tailwind CSS · GSAP · Three.js
+              </p>
             </div>
           </div>
         </section>
