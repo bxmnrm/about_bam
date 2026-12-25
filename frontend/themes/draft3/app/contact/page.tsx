@@ -22,6 +22,9 @@ export default function ContactPage() {
           <a className={styles.link} href="https://github.com/bxmnrm" target="_blank" rel="noopener noreferrer">
             GitHub ↗
           </a>
+          <a className={styles.link} href="/resume.pdf" target="_blank" rel="noopener noreferrer">
+            {siteContent[lang].nav.resume} ↗
+          </a>
         </div>
       </div>
     </main>
