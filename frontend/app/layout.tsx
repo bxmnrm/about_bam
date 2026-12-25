@@ -22,20 +22,20 @@ export const metadata: Metadata = {
 const initScript = `
 try {
   var savedTheme = window.localStorage.getItem("portfolio-theme");
-  var theme = (savedTheme === "draft1" || savedTheme === "draft2" || savedTheme === "draft3") ? savedTheme : "draft3";
+  var theme = (savedTheme === "draft1" || savedTheme === "draft2" || savedTheme === "draft3") ? savedTheme : "draft1";
   document.documentElement.dataset.theme = theme;
   var savedLang = window.localStorage.getItem("portfolio-lang");
   var lang = (savedLang === "en" || savedLang === "th") ? savedLang : "en";
   document.documentElement.lang = lang;
 } catch (e) {
-  document.documentElement.dataset.theme = "draft3";
+  document.documentElement.dataset.theme = "draft1";
   document.documentElement.lang = "en";
 }
 `;
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" data-theme="draft3" suppressHydrationWarning>
+    <html lang="en" data-theme="draft1" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: initScript }} />
       </head>

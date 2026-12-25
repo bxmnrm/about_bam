@@ -20,7 +20,7 @@ export const THEMES: ThemeOption[] = [
 ];
 
 const STORAGE_KEY = "portfolio-theme";
-const DEFAULT_THEME: ThemeId = "draft3";
+const DEFAULT_THEME: ThemeId = "draft1";
 
 type TransitionOrigin = { x: number; y: number };
 
