@@ -51,17 +51,6 @@
   background: var(--yellow);
 }
 
-.nav a.cta {
-  margin-left: 4px;
-  background: var(--pink);
-  color: #fff;
-}
-
-.nav a.cta:hover {
-  background: var(--accent-hover);
-  color: #fff;
-}
-
 @media (max-width: 640px) {
   .headerWrap {
     top: 10px;
@@ -75,12 +64,8 @@
   }
 
   .nav a {
-    padding: 5px 8px;
+    padding: 5px 7px;
     font-size: 11px;
-  }
-
-  .nav a[href="/#experience"] {
-    display: none;
   }
 }
 
@@ -101,12 +86,7 @@
 
 @media (max-width: 400px) {
   .nav a {
-    padding: 5px 6px;
-    font-size: 10.5px;
-  }
-
-  .nav a.cta {
-    margin-left: 2px;
-    padding: 5px 9px;
+    padding: 5px 5px;
+    font-size: 10px;
   }
 }

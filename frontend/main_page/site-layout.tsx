@@ -10,7 +10,7 @@ const NAV_ITEMS = [
   { label: "Skills", index: 2, href: "/#skills" },
   { label: "Exp", index: 3, href: "/#experience" },
   { label: "Projects", index: 4, href: "/#projects" },
-  { label: "Contact", index: 5, href: "/#contact", cta: true },
+  { label: "Contact", index: 5, href: "/#contact" },
 ];
 
 export default function SiteLayout({ children }: Readonly<{ children: React.ReactNode }>) {
@@ -31,7 +31,6 @@ export default function SiteLayout({ children }: Readonly<{ children: React.Reac
               <Link
                 key={item.label}
                 href={item.href}
-                className={item.cta ? styles.cta : undefined}
                 onClick={(event) => handleNavClick(event, item.index)}
               >
                 {item.label}

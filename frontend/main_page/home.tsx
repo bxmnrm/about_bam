@@ -106,9 +106,9 @@ export default function Home() {
     }
 
     const lenis = new Lenis({
-      duration: 1.35,
+      duration: 0.65,
       smoothWheel: true,
-      wheelMultiplier: 0.85,
+      wheelMultiplier: 1,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
     });
     lenisRef.current = lenis;
@@ -171,9 +171,9 @@ export default function Home() {
           scrollTrigger: {
             trigger: wrapper,
             start: "top top",
-            end: () => `+=${(panels.length - 1) * Math.max(window.innerWidth, 420) * 1.15}`,
+            end: () => `+=${(panels.length - 1) * Math.min(Math.max(window.innerHeight, 560), 960) * 0.95}`,
             pin: true,
-            scrub: reduceMotion ? true : 1.2,
+            scrub: true,
             invalidateOnRefresh: true,
             onUpdate: (self) => setProgress(self.progress),
           },
