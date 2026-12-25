@@ -1,25 +1,46 @@
+"use client";
+
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import styles from "./site-layout.module.css";
 
+const NAV_ITEMS = [
+  { label: "Intro", index: 0, href: "/" },
+  { label: "About", index: 1, href: "/#about" },
+  { label: "Skills", index: 2, href: "/#skills" },
+  { label: "Exp", index: 3, href: "/#experience" },
+  { label: "Projects", index: 4, href: "/#projects" },
+  { label: "Contact", index: 5, href: "/#contact", cta: true },
+];
+
 export default function SiteLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+  const pathname = usePathname();
+
+  function handleNavClick(event: React.MouseEvent<HTMLAnchorElement>, index: number) {
+    if (pathname !== "/") return;
+    event.preventDefault();
+    window.dispatchEvent(new CustomEvent("story-jump", { detail: index }));
+  }
+
   return (
     <>
-      <header className={styles.header}>
-        <a className={styles.logo} href="#top" aria-label="Bam, back to top">
-          bam<span>♡</span>
-        </a>
-        <nav className={styles.nav} aria-label="Main navigation">
-          <a href="/projects">my work</a>
-          <a href="/about">about me</a>
-          <a className={styles.navContact} href="/contact">
-            say hello <span aria-hidden="true">↗</span>
-          </a>
-        </nav>
-      </header>
+      <div className={styles.headerWrap}>
+        <header className={styles.header}>
+          <nav className={styles.nav} aria-label="Main navigation">
+            {NAV_ITEMS.map((item) => (
+              <Link
+                key={item.label}
+                href={item.href}
+                className={item.cta ? styles.cta : undefined}
+                onClick={(event) => handleNavClick(event, item.index)}
+              >
+                {item.label}
+              </Link>
+            ))}
+          </nav>
+        </header>
+      </div>
       {children}
-      <footer className={styles.footer}>
-        <span>© 2026 bam ♡ made with care</span>
-        <a href="#top">back to top ↑</a>
-      </footer>
     </>
   );
 }
