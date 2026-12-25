@@ -14,7 +14,7 @@ export default function SiteLayout({ children }: Readonly<{ children: React.Reac
             <Link href="/#skills">Skills</Link>
             <Link href="/#experience">Experience</Link>
             <Link href="/#projects">Projects</Link>
-            <Link className={styles.cta} href="/#contact">Contact</Link>
+            <Link href="/#contact">Contact</Link>
           </nav>
         </header>
       </div>
