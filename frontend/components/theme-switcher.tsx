@@ -1,0 +1,115 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+import { THEMES, useTheme, type ThemeId } from "./theme-provider";
+import styles from "./theme-switcher.module.css";
+
+export default function ThemeSwitcher() {
+  const { theme, setTheme } = useTheme();
+  const [open, setOpen] = useState(false);
+  const rootRef = useRef<HTMLDivElement>(null);
+  const activeIndex = Math.max(0, THEMES.findIndex((item) => item.id === theme));
+  const activeTheme = THEMES[activeIndex];
+
+  useEffect(() => {
+    if (!open) return;
+
+    function handlePointerDown(event: PointerEvent) {
+      if (rootRef.current && !rootRef.current.contains(event.target as Node)) {
+        setOpen(false);
+      }
+    }
+
+    function handleKeyDown(event: KeyboardEvent) {
+      if (event.key === "Escape") {
+        setOpen(false);
+      }
+    }
+
+    document.addEventListener("pointerdown", handlePointerDown);
+    document.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.removeEventListener("pointerdown", handlePointerDown);
+      document.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [open]);
+
+  function handleSelect(id: ThemeId, event: React.MouseEvent<HTMLButtonElement>) {
+    const rect = event.currentTarget.getBoundingClientRect();
+    setTheme(id, {
+      x: rect.left + rect.width / 2,
+      y: rect.top + rect.height / 2,
+    });
+    setOpen(false);
+  }
+
+  return (
+    <div
+      ref={rootRef}
+      className={`${styles.root} ${open ? styles.open : ""}`}
+      onMouseEnter={() => {
+        if (window.matchMedia("(hover: hover)").matches) setOpen(true);
+      }}
+      onMouseLeave={() => {
+        if (window.matchMedia("(hover: hover)").matches) setOpen(false);
+      }}
+    >
+      <div className={styles.panel} role="group" aria-label="Switch portfolio theme">
+        <button
+          type="button"
+          className={styles.trigger}
+          onClick={() => setOpen((current) => !current)}
+          aria-expanded={open}
+          aria-label={`Current theme: ${activeTheme.label}. Click to switch theme.`}
+        >
+          <span className={styles.swatchStack} aria-hidden="true">
+            {THEMES.map((item) => (
+              <span
+                key={item.id}
+                className={`${styles.stackDot} ${item.id === theme ? styles.stackDotActive : ""}`}
+                style={{ backgroundColor: item.swatch }}
+              />
+            ))}
+          </span>
+          <span className={styles.triggerLabel}>{activeTheme.label}</span>
+        </button>
+
+        <div className={styles.options} aria-hidden={!open}>
+          <div className={styles.optionsInner}>
+            <span
+              className={styles.indicator}
+              aria-hidden="true"
+              style={{
+                transform: `translateX(calc(${activeIndex} * (100% + 2px)))`,
+              }}
+            />
+            {THEMES.map((item) => {
+              const active = item.id === theme;
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  tabIndex={open ? 0 : -1}
+                  className={`${styles.option} ${active ? styles.optionActive : ""}`}
+                  onClick={(event) => handleSelect(item.id, event)}
+                  aria-pressed={active}
+                  title={`Draft ${item.short} — ${item.label}`}
+                >
+                  <span
+                    className={styles.optionDot}
+                    aria-hidden="true"
+                    style={{
+                      backgroundColor: item.swatch,
+                      boxShadow: active ? `0 0 0 2px ${item.ring}` : undefined,
+                    }}
+                  />
+                  <span className={styles.optionLabel}>{item.label}</span>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}

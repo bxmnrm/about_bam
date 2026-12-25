@@ -1,0 +1,213 @@
+.root {
+  position: relative;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.panel {
+  display: inline-flex;
+  align-items: center;
+  height: 36px;
+  padding: 4px;
+  border-radius: 999px;
+  border: 1px solid rgba(15, 23, 42, 0.14);
+  background: rgba(255, 255, 255, 0.84);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: 0 10px 32px rgba(15, 23, 42, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.7);
+  transition: box-shadow 260ms ease, border-color 260ms ease, background-color 260ms ease;
+}
+
+:global(:root[data-theme="draft3"]) .panel {
+  border-color: rgba(241, 240, 237, 0.2);
+  background: rgba(18, 18, 18, 0.84);
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 10px 5px 6px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: #0f172a;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  line-height: 1;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+:global(:root[data-theme="draft3"]) .trigger {
+  color: #f1f0ed;
+}
+
+.swatchStack {
+  display: inline-flex;
+  align-items: center;
+}
+
+.stackDot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 255, 255, 0.9);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+  transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.stackDot + .stackDot {
+  margin-left: -6px;
+}
+
+:global(:root[data-theme="draft3"]) .stackDot {
+  border-color: #181818;
+}
+
+.stackDotActive {
+  position: relative;
+  z-index: 2;
+  transform: scale(1.14);
+}
+
+.triggerLabel {
+  transition: opacity 180ms ease;
+}
+
+.open .trigger {
+  width: 0;
+  padding: 0;
+  overflow: hidden;
+  opacity: 0;
+}
+
+.open .triggerLabel {
+  display: none;
+}
+
+.open .swatchStack {
+  display: none;
+}
+
+.options {
+  display: grid;
+  grid-template-columns: 0fr;
+  opacity: 0;
+  overflow: hidden;
+  transition:
+    grid-template-columns 340ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 220ms ease;
+}
+
+.open .options {
+  grid-template-columns: 1fr;
+  opacity: 1;
+}
+
+.optionsInner {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.indicator {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: calc((100% - 4px) / 3);
+  height: 100%;
+  border-radius: 999px;
+  background: #0f172a;
+  transition: transform 340ms cubic-bezier(0.22, 1, 0.36, 1), background-color 240ms ease;
+  pointer-events: none;
+}
+
+:global(:root[data-theme="draft1"]) .indicator {
+  background: #0d9488;
+}
+
+:global(:root[data-theme="draft2"]) .indicator {
+  background: #f2609e;
+}
+
+:global(:root[data-theme="draft3"]) .indicator {
+  background: #f1f0ed;
+}
+
+.option {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 7px 12px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: #475569;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color 200ms ease;
+}
+
+:global(:root[data-theme="draft3"]) .option {
+  color: #a0a0a0;
+}
+
+.option:hover {
+  color: #0f172a;
+}
+
+:global(:root[data-theme="draft3"]) .option:hover {
+  color: #f1f0ed;
+}
+
+.optionActive,
+.optionActive:hover {
+  color: #ffffff;
+}
+
+:global(:root[data-theme="draft3"]) .optionActive,
+:global(:root[data-theme="draft3"]) .optionActive:hover {
+  color: #090909;
+}
+
+.optionDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex: none;
+}
+
+@media (max-width: 480px) {
+  .panel {
+    height: 34px;
+    padding: 3px;
+  }
+
+  .option {
+    padding: 6px 10px;
+    font-size: 11px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .panel,
+  .stackDot,
+  .options,
+  .indicator,
+  .option {
+    transition: none;
+  }
+}

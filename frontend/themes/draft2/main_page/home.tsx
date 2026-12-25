@@ -1,0 +1,387 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
+import { useGSAP } from "@gsap/react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import Lenis from "lenis";
+import { useLanguage } from "../../../components/language-provider";
+import { siteContent } from "../../../lib/content";
+import ContactForm from "../../draft3/app/contact/contact-form";
+import { useProjects } from "../../../lib/use-projects";
+import WalkingGirl, { type StoryStation } from "../components/walking-girl";
+import styles from "./home.module.css";
+
+gsap.registerPlugin(useGSAP, ScrollTrigger);
+
+export default function Home() {
+  const { lang } = useLanguage();
+  const c = siteContent[lang];
+  const h = c.home;
+  const projects = useProjects();
+  const STATIONS: StoryStation[] = h.stations.map((s) => ({ ...s }));
+  const skillGroups = c.skills.sections;
+  const wrapperRef = useRef<HTMLDivElement>(null);
+  const trackRef = useRef<HTMLDivElement>(null);
+  const triggerRef = useRef<ScrollTrigger | null>(null);
+  const lenisRef = useRef<Lenis | null>(null);
+
+  const [progress, setProgress] = useState(0);
+
+  const activeIndex = Math.min(
+    STATIONS.length - 1,
+    Math.round(progress * (STATIONS.length - 1)),
+  );
+
+  function jumpToStation(index: number) {
+    const clamped = Math.max(0, Math.min(STATIONS.length - 1, index));
+    const st = triggerRef.current;
+
+    if (st) {
+      const targetY = st.start + (clamped / (STATIONS.length - 1)) * (st.end - st.start);
+      if (lenisRef.current) {
+        lenisRef.current.scrollTo(targetY, { duration: 1.05 });
+      } else {
+        window.scrollTo({ top: targetY, behavior: "smooth" });
+      }
+      return;
+    }
+
+    const section = document.getElementById(STATIONS[clamped].id);
+    if (section) {
+      if (lenisRef.current) {
+        lenisRef.current.scrollTo(section, { duration: 1.0 });
+      } else {
+        section.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    }
+  }
+
+  useEffect(() => {
+    const onStoryJump = (event: Event) => {
+      const custom = event as CustomEvent<number>;
+      if (typeof custom.detail === "number") {
+        jumpToStation(custom.detail);
+      }
+    };
+
+    const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (prefersReduced) {
+      window.addEventListener("story-jump", onStoryJump);
+      return () => window.removeEventListener("story-jump", onStoryJump);
+    }
+
+    const lenis = new Lenis({
+      duration: 1.35,
+      smoothWheel: true,
+      wheelMultiplier: 0.85,
+      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+    });
+    lenisRef.current = lenis;
+    lenis.on("scroll", ScrollTrigger.update);
+
+    const tick = (time: number) => lenis.raf(time * 1000);
+    gsap.ticker.add(tick);
+    gsap.ticker.lagSmoothing(0);
+
+    window.addEventListener("story-jump", onStoryJump);
+    return () => {
+      window.removeEventListener("story-jump", onStoryJump);
+      gsap.ticker.remove(tick);
+      lenis.destroy();
+      lenisRef.current = null;
+    };
+  }, []);
+
+  useGSAP(
+    () => {
+      const mm = gsap.matchMedia();
+
+      // Initial hero entrance
+      mm.add("(prefers-reduced-motion: no-preference)", () => {
+        const heroItems = gsap.utils.toArray<HTMLElement>("[data-hero]");
+        if (heroItems.length > 0) {
+          gsap.from(heroItems, {
+            y: 36,
+            opacity: 0,
+            duration: 0.85,
+            ease: "power3.out",
+            stagger: 0.09,
+            clearProps: "transform,opacity",
+          });
+        }
+      });
+
+      // All viewports: iOS-style layered horizontal Parallax Slide
+      mm.add("all", () => {
+        const wrapper = wrapperRef.current;
+        const track = trackRef.current;
+        if (!wrapper || !track) return;
+
+        const panels = gsap.utils.toArray<HTMLElement>("[data-slide-panel]");
+        if (panels.length < 2) return;
+
+        const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+        // Place panel 0 at rest, all following panels off-screen right
+        panels.forEach((panel, index) => {
+          gsap.set(panel, {
+            xPercent: index === 0 ? 0 : 100,
+            zIndex: index + 1,
+          });
+          const scrim = panel.querySelector("[data-scrim]");
+          if (scrim) gsap.set(scrim, { opacity: 0 });
+        });
+
+        const tl = gsap.timeline({
+          scrollTrigger: {
+            trigger: wrapper,
+            start: "top top",
+            end: () => `+=${(panels.length - 1) * Math.max(window.innerWidth, 420) * 1.15}`,
+            pin: true,
+            scrub: reduceMotion ? true : 1.2,
+            invalidateOnRefresh: true,
+            onUpdate: (self) => setProgress(self.progress),
+          },
+        });
+
+        for (let i = 0; i < panels.length - 1; i++) {
+          const current = panels[i];
+          const next = panels[i + 1];
+          const scrim = current.querySelector("[data-scrim]");
+          const currentInner = current.querySelector("[data-panel-inner]");
+
+          tl.to(
+            next,
+            {
+              xPercent: 0,
+              ease: "power1.inOut",
+              duration: 1,
+              force3D: true,
+            },
+            i,
+          );
+
+          tl.to(
+            current,
+            {
+              xPercent: reduceMotion ? -14 : -18,
+              scale: reduceMotion ? 1 : 0.965,
+              ease: "power1.inOut",
+              duration: 1,
+              force3D: true,
+            },
+            i,
+          );
+
+          if (currentInner) {
+            tl.to(
+              currentInner,
+              {
+                opacity: 0,
+                ease: "power1.inOut",
+                duration: 0.9,
+              },
+              i,
+            );
+          }
+
+          if (scrim) {
+            tl.to(
+              scrim,
+              {
+                opacity: 1,
+                ease: "power1.inOut",
+                duration: 1,
+                force3D: true,
+              },
+              i,
+            );
+          }
+        }
+
+        triggerRef.current = tl.scrollTrigger ?? null;
+
+        return () => {
+          triggerRef.current = null;
+          tl.kill();
+        };
+      });
+
+      return () => mm.revert();
+    },
+    { scope: wrapperRef },
+  );
+
+  return (
+    <main className={styles.page}>
+      <div ref={wrapperRef} className={styles.storyViewport}>
+        <div ref={trackRef} className={styles.track}>
+          {/* 01 INTRO */}
+          <section className={`${styles.panel} ${styles.panelIntro}`} id="intro" data-slide-panel>
+            <div className={styles.scrim} data-scrim aria-hidden="true" />
+            <div className={styles.panelInner} data-panel-inner>
+              <span className={styles.badge} data-hero>{h.introBadge}</span>
+              <h1 className={styles.heroTitle} data-hero>
+                {h.heroGreeting} <em>{h.heroName}</em>
+              </h1>
+              <p className={styles.lead} data-hero>{h.heroLead}</p>
+              <p className={styles.muted} data-hero>{h.heroEdu}</p>
+              <div className={styles.heroActions} data-hero>
+                <button type="button" className={styles.primaryBtn} onClick={() => jumpToStation(4)}>
+                  {h.heroCtaSlide}
+                </button>
+                <span className={styles.scrollHint}>{h.scrollHint}</span>
+              </div>
+            </div>
+          </section>
+
+          {/* 02 ABOUT */}
+          <section className={`${styles.panel} ${styles.panelAbout}`} id="about" data-slide-panel>
+            <div className={styles.scrim} data-scrim aria-hidden="true" />
+            <div className={styles.panelInner} data-panel-inner>
+              <div className={styles.twoCol}>
+                <div>
+                  <span className={styles.badge}>{h.aboutBadge}</span>
+                  <h2 className={styles.heading}>{h.aboutHeading1}<br />{h.aboutHeading2}</h2>
+                </div>
+                <div className={styles.cardGrid}>
+                  <div className={styles.softCard}>
+                    <h3>{c.about.cards.background.title}</h3>
+                    <p>{c.about.cards.background.body}</p>
+                  </div>
+                  <div className={styles.softCard}>
+                    <h3>{c.about.cards.education.title}</h3>
+                    <p>{c.about.cards.education.body}</p>
+                    <p className={styles.subtext}>{c.about.cards.education.subtext}</p>
+                    <Link className={styles.inlineLink} href="/projects/production-line-management">
+                      {c.about.cards.education.link} ↗
+                    </Link>
+                  </div>
+                  <div className={styles.softCard}>
+                    <h3>{c.about.cards.process.title}</h3>
+                    <p>{c.about.cards.process.body}</p>
+                  </div>
+                  <div className={styles.softCard}>
+                    <h3>{c.about.cards.goal.title}</h3>
+                    <p>{c.about.cards.goal.body}</p>
+                    <button type="button" className={styles.inlineBtn} onClick={() => jumpToStation(5)}>
+                      {c.about.cards.goal.link} →
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          {/* 03 SKILLS */}
+          <section className={`${styles.panel} ${styles.panelSkills}`} id="skills" data-slide-panel>
+            <div className={styles.scrim} data-scrim aria-hidden="true" />
+            <div className={styles.panelInner} data-panel-inner>
+              <div>
+                <span className={styles.badge}>{h.skillsBadge}</span>
+                <h2 className={styles.heading}>{h.skillsHeading}</h2>
+              </div>
+              <div className={styles.skillColumns}>
+                {skillGroups.map((group) => (
+                  <div className={styles.skillBox} key={group.id}>
+                    <span className={styles.groupLabel}>{group.label}</span>
+                    <div className={styles.skillList}>
+                      {group.items.map((item) => (
+                        <div className={styles.skillItem} key={item.title}>
+                          <h3>{item.title}</h3>
+                          <p>{item.detail}</p>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </section>
+
+          {/* 04 EXPERIENCE */}
+          <section className={`${styles.panel} ${styles.panelExp}`} id="experience" data-slide-panel>
+            <div className={styles.scrim} data-scrim aria-hidden="true" />
+            <div className={styles.panelInner} data-panel-inner>
+              <div className={styles.twoCol}>
+                <div>
+                  <span className={styles.badge}>{h.expBadge}</span>
+                  <h2 className={styles.heading}>{h.expHeading1}<br />{h.expHeading2}</h2>
+                </div>
+                {c.experience.items.map((exp) => (
+                  <div className={styles.expCard} key={exp.org}>
+                    <span className={styles.expMeta}>{exp.meta}</span>
+                    <h3>{exp.org}</h3>
+                    <p>{exp.role}</p>
+                    <p className={styles.subtext}>{exp.subtext}</p>
+                    <Link className={styles.primaryBtn} href={exp.linkHref}>
+                      {exp.linkLabel}
+                    </Link>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </section>
+
+          {/* 05 PROJECTS */}
+          <section className={`${styles.panel} ${styles.panelProjects}`} id="projects" data-slide-panel>
+            <div className={styles.scrim} data-scrim aria-hidden="true" />
+            <div className={styles.panelInner} data-panel-inner>
+              <div className={styles.sectionHeader}>
+                <span className={styles.badge}>{h.projectsBadge}</span>
+                <h2 className={styles.heading}>{h.projectsHeading}</h2>
+              </div>
+              <div className={styles.projectGrid}>
+                {projects.map((project, index) => (
+                  <article className={styles.projectCard} key={project.slug}>
+                    <div className={`${styles.visual} ${index === 0 ? styles.visualBlue : styles.visualYellow}`}>
+                      <img src={project.coverImage} alt={project.coverAlt} />
+                    </div>
+                    <div className={styles.projectBody}>
+                      <span className={styles.expMeta}>{project.category.toUpperCase()}</span>
+                      <h3>{project.title}</h3>
+                      <p>{project.summary}</p>
+                      <p className={styles.techLine}>{project.techStack}</p>
+                      <Link className={styles.inlineLink} href={`/projects/${project.slug}`}>
+                        {h.viewProject}
+                      </Link>
+                    </div>
+                  </article>
+                ))}
+              </div>
+            </div>
+          </section>
+
+          {/* 06 CONTACT */}
+          <section className={`${styles.panel} ${styles.panelContact}`} id="contact" data-slide-panel>
+            <div className={styles.scrim} data-scrim aria-hidden="true" />
+            <div className={styles.panelInner} data-panel-inner>
+              <div className={styles.contactLayout}>
+                <div>
+                  <span className={styles.badge}>{h.contactBadge}</span>
+                  <h2 className={styles.heading}>{c.contact.headingLine1}<br /><em>{c.contact.headingLine2}</em></h2>
+                  <p className={styles.muted}>{c.contact.intro}</p>
+                  <a className={styles.inlineLink} href="https://github.com/bxmnrm" target="_blank" rel="noopener noreferrer">
+                    GitHub ↗
+                  </a>
+                </div>
+                <div className={styles.formCard}>
+                  <ContactForm />
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+
+      <WalkingGirl
+        progress={progress}
+        activeIndex={activeIndex}
+        stations={STATIONS}
+        onSelectStation={jumpToStation}
+      />
+    </main>
+  );
+}

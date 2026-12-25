@@ -1,0 +1,97 @@
+.dock {
+  position: fixed;
+  right: 18px;
+  bottom: max(18px, env(safe-area-inset-bottom));
+  z-index: 9999;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.langPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  height: 36px;
+  padding: 4px;
+  border-radius: 999px;
+  border: 1px solid rgba(15, 23, 42, 0.14);
+  background: rgba(255, 255, 255, 0.84);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: 0 10px 32px rgba(15, 23, 42, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.7);
+}
+
+:global(:root[data-theme="draft3"]) .langPill {
+  border-color: rgba(241, 240, 237, 0.2);
+  background: rgba(18, 18, 18, 0.84);
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.langBtn {
+  padding: 6px 9px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: #475569;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color 200ms ease, color 200ms ease;
+}
+
+:global(:root[data-theme="draft3"]) .langBtn {
+  color: #a0a0a0;
+}
+
+.langBtn:hover {
+  color: #0f172a;
+}
+
+:global(:root[data-theme="draft3"]) .langBtn:hover {
+  color: #f1f0ed;
+}
+
+.langActive,
+.langActive:hover {
+  background: #0f172a;
+  color: #f8fafc;
+}
+
+:global(:root[data-theme="draft1"]) .langActive,
+:global(:root[data-theme="draft1"]) .langActive:hover {
+  background: #0d9488;
+  color: #ffffff;
+}
+
+:global(:root[data-theme="draft2"]) .langActive,
+:global(:root[data-theme="draft2"]) .langActive:hover {
+  background: #f2609e;
+  color: #ffffff;
+}
+
+:global(:root[data-theme="draft3"]) .langActive,
+:global(:root[data-theme="draft3"]) .langActive:hover {
+  background: #f1f0ed;
+  color: #090909;
+}
+
+@media (max-width: 480px) {
+  .dock {
+    right: 12px;
+    bottom: max(12px, env(safe-area-inset-bottom));
+    gap: 6px;
+  }
+
+  .langPill {
+    height: 34px;
+    padding: 3px;
+  }
+
+  .langBtn {
+    padding: 6px 8px;
+  }
+}

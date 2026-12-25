@@ -2,19 +2,41 @@ import { NextResponse } from "next/server";
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
+const MESSAGES = {
+  en: {
+    invalidBody: "Invalid request body.",
+    name: "Please enter your name (up to 120 characters).",
+    email: "Please enter a valid email address.",
+    message: "Message must be between 10 and 4000 characters.",
+    notConfigured: "Contact form is not configured yet. Please try again later.",
+    failed: "Failed to send message. Please try again later.",
+    network: "Network error while sending message. Please try again.",
+  },
+  th: {
+    invalidBody: "ข้อมูลที่ส่งมาไม่ถูกต้อง",
+    name: "กรุณากรอกชื่อ (ไม่เกิน 120 ตัวอักษร)",
+    email: "กรุณากรอกอีเมลให้ถูกต้อง",
+    message: "ข้อความต้องมีความยาว 10–4000 ตัวอักษร",
+    notConfigured: "ฟอร์มติดต่อยังไม่พร้อมใช้งาน กรุณาลองใหม่ภายหลัง",
+    failed: "ส่งข้อความไม่สำเร็จ กรุณาลองใหม่ภายหลัง",
+    network: "เกิดข้อผิดพลาดของเครือข่ายขณะส่งข้อความ กรุณาลองใหม่",
+  },
+} as const;
+
 export async function POST(request: Request) {
   let body: unknown;
   try {
     body = await request.json();
   } catch {
-    return NextResponse.json({ error: "Invalid request body." }, { status: 400 });
+    return NextResponse.json({ error: MESSAGES.en.invalidBody }, { status: 400 });
   }
 
   if (!body || typeof body !== "object") {
-    return NextResponse.json({ error: "Invalid request body." }, { status: 400 });
+    return NextResponse.json({ error: MESSAGES.en.invalidBody }, { status: 400 });
   }
 
   const record = body as Record<string, unknown>;
+  const m = record.lang === "th" ? MESSAGES.th : MESSAGES.en;
 
   // Honeypot field: pretend to succeed if a bot filled it out.
   if (typeof record.website === "string" && record.website.trim() !== "") {
@@ -28,15 +50,15 @@ export async function POST(request: Request) {
   const message = typeof record.message === "string" ? record.message.trim() : "";
 
   if (!name || name.length > 120) {
-    return NextResponse.json({ error: "Please enter your name (up to 120 characters)." }, { status: 400 });
+    return NextResponse.json({ error: m.name }, { status: 400 });
   }
 
   if (!email || email.length > 254 || !EMAIL_PATTERN.test(email)) {
-    return NextResponse.json({ error: "Please enter a valid email address." }, { status: 400 });
+    return NextResponse.json({ error: m.email }, { status: 400 });
   }
 
   if (message.length < 10 || message.length > 4000) {
-    return NextResponse.json({ error: "Message must be between 10 and 4000 characters." }, { status: 400 });
+    return NextResponse.json({ error: m.message }, { status: 400 });
   }
 
   const apiKey = process.env.RESEND_API_KEY;
@@ -45,7 +67,7 @@ export async function POST(request: Request) {
 
   if (!apiKey || !toEmail) {
     return NextResponse.json(
-      { error: "Contact form is not configured yet. Please try again later." },
+      { error: m.notConfigured },
       { status: 503 },
     );
   }
@@ -70,7 +92,7 @@ export async function POST(request: Request) {
       const errorText = await response.text().catch(() => "");
       console.error("Resend API error:", response.status, errorText);
       return NextResponse.json(
-        { error: "Failed to send message. Please try again later." },
+        { error: m.failed },
         { status: 502 },
       );
     }
@@ -79,7 +101,7 @@ export async function POST(request: Request) {
   } catch (error) {
     console.error("Contact API network error:", error);
     return NextResponse.json(
-      { error: "Network error while sending message. Please try again." },
+      { error: m.network },
       { status: 502 },
     );
   }

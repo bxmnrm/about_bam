@@ -1,0 +1,52 @@
+"use client";
+
+import Link from "next/link";
+import { useLanguage } from "../../../../components/language-provider";
+import { siteContent } from "../../../../lib/content";
+import styles from "../inner-page.module.css";
+import icons from "./about.module.css";
+
+export default function AboutPage() {
+  const { lang } = useLanguage();
+  const c = siteContent[lang].about;
+
+  return (
+    <main className={styles.page}>
+      <div className={styles.heading}>
+        <h1>{c.heading}</h1>
+        <p>{c.intro}</p>
+      </div>
+      <div className={styles.grid}>
+        <section className={styles.card}>
+          <h2 className={icons.sectionHeading}><span className={`${icons.icon} ${icons.background}`} aria-hidden="true" />{c.cards.background.title}</h2>
+          <p>{c.cards.background.body}</p>
+        </section>
+        <section className={styles.card}>
+          <h2 className={icons.sectionHeading}><span className={`${icons.icon} ${icons.education}`} aria-hidden="true" />{c.cards.education.title}</h2>
+          <div>
+            <p>{c.cards.education.body}</p>
+            <p className={styles.subtext}>{c.cards.education.subtext}</p>
+            <Link className={`${styles.link} ${icons.actionLink}`} href="/projects/production-line-management">
+              {c.cards.education.link}
+              <span className={`${icons.icon} ${icons.arrow}`} aria-hidden="true" />
+            </Link>
+          </div>
+        </section>
+        <section className={styles.card}>
+          <h2 className={icons.sectionHeading}><span className={`${icons.icon} ${icons.process}`} aria-hidden="true" />{c.cards.process.title}</h2>
+          <p>{c.cards.process.body}</p>
+        </section>
+        <section className={styles.card}>
+          <h2 className={icons.sectionHeading}><span className={`${icons.icon} ${icons.goal}`} aria-hidden="true" />{c.cards.goal.title}</h2>
+          <div>
+            <p>{c.cards.goal.body}</p>
+            <Link className={`${styles.link} ${icons.actionLink}`} href="/contact">
+              {c.cards.goal.link}
+              <span className={`${icons.icon} ${icons.arrow}`} aria-hidden="true" />
+            </Link>
+          </div>
+        </section>
+      </div>
+    </main>
+  );
+}

@@ -1,0 +1,773 @@
+.page {
+  background: var(--page-bg);
+  color: var(--page-fg);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.page a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.storyViewport {
+  width: 100%;
+  height: 100svh;
+  overflow: hidden;
+}
+
+.track {
+  position: relative;
+  width: 100vw;
+  height: 100svh;
+  overflow: hidden;
+}
+
+.panel {
+  position: absolute;
+  inset: 0;
+  width: 100vw;
+  height: 100svh;
+  padding: 84px 48px 56px;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  box-shadow: -28px 0 64px rgba(66, 52, 75, 0.16);
+  will-change: transform;
+}
+
+.scrim {
+  position: absolute;
+  inset: 0;
+  background: rgba(66, 52, 75, 0.16);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 4;
+  will-change: opacity;
+}
+
+.panelInner {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+  will-change: transform;
+}
+
+.panelIntro {
+  background: var(--page-bg);
+  box-shadow: none;
+}
+
+.panelAbout {
+  background: #eff4ff;
+}
+
+.panelSkills {
+  background: #fefce6;
+}
+
+.panelExp {
+  background: #fff0f6;
+}
+
+.panelProjects {
+  background: #f5f7ff;
+}
+
+.panelContact {
+  background: #fff5f9;
+}
+
+.panelInner {
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+}
+
+.badge {
+  display: inline-block;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--yellow);
+  border: 1.5px solid var(--ink);
+  color: var(--ink);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+}
+
+.heroTitle {
+  font-size: clamp(56px, 8vw, 128px);
+  font-weight: 700;
+  letter-spacing: -0.06em;
+  line-height: 0.96;
+  margin: 26px 0 24px;
+}
+
+.heroTitle em,
+.heading em {
+  font-style: normal;
+  color: var(--pink);
+}
+
+.heading {
+  font-size: clamp(36px, 4.5vw, 62px);
+  font-weight: 700;
+  letter-spacing: -0.05em;
+  line-height: 1.04;
+  margin: 18px 0 22px;
+}
+
+.lead {
+  max-width: 720px;
+  font-size: clamp(19px, 2.2vw, 28px);
+  line-height: 1.38;
+  margin: 0 0 14px;
+}
+
+.muted {
+  color: var(--text-muted);
+  font-size: 15px;
+  line-height: 1.5;
+  margin: 0 0 28px;
+}
+
+.heroActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 20px;
+}
+
+.primaryBtn {
+  display: inline-flex;
+  align-items: center;
+  padding: 13px 22px;
+  border-radius: 999px;
+  border: 1.5px solid var(--ink);
+  background: var(--pink);
+  color: #fff !important;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 4px 0 var(--ink);
+  transition: transform 150ms ease, box-shadow 150ms ease;
+}
+
+.primaryBtn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 0 var(--ink);
+}
+
+.scrollHint {
+  color: var(--text-muted);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.twoCol {
+  display: grid;
+  grid-template-columns: minmax(260px, 0.72fr) minmax(0, 1.28fr);
+  gap: 48px;
+  align-items: center;
+}
+
+.cardGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+
+.softCard {
+  padding: 22px;
+  border-radius: 20px;
+  background: rgba(255, 253, 247, 0.9);
+  border: 1.5px solid var(--ink);
+  box-shadow: 0 4px 0 rgba(66, 52, 75, 0.14);
+}
+
+.softCard h3 {
+  font-size: 17px;
+  font-weight: 700;
+  margin: 0 0 8px;
+}
+
+.softCard p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--text-muted);
+}
+
+.subtext {
+  margin-top: 8px !important;
+  font-size: 13px !important;
+}
+
+.inlineLink,
+.inlineBtn {
+  display: inline-block;
+  margin-top: 12px;
+  padding: 0 0 2px;
+  border: 0;
+  border-bottom: 2px solid var(--pink);
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.inlineLink:hover,
+.inlineBtn:hover {
+  color: var(--pink);
+}
+
+.skillColumns {
+  display: grid;
+  grid-template-columns: 1.4fr 0.8fr 1fr;
+  gap: 18px;
+  margin-top: 12px;
+}
+
+.skillBox {
+  padding: 22px;
+  border-radius: 20px;
+  background: rgba(255, 253, 247, 0.92);
+  border: 1.5px solid var(--ink);
+  box-shadow: 0 4px 0 rgba(66, 52, 75, 0.14);
+}
+
+.groupLabel {
+  display: block;
+  margin-bottom: 14px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--pink);
+}
+
+.skillList {
+  display: grid;
+  gap: 12px;
+}
+
+.skillItem {
+  padding-top: 10px;
+  border-top: 1px dashed rgba(66, 52, 75, 0.2);
+}
+
+.skillItem h3 {
+  margin: 0 0 3px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.skillItem p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--text-muted);
+}
+
+.expCard {
+  padding: 32px;
+  border-radius: 24px;
+  background: rgba(255, 253, 247, 0.95);
+  border: 1.5px solid var(--ink);
+  box-shadow: 0 6px 0 rgba(66, 52, 75, 0.15);
+}
+
+.expMeta {
+  display: block;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  color: var(--pink);
+  margin-bottom: 10px;
+}
+
+.expCard h3 {
+  margin: 0 0 12px;
+  font-size: clamp(22px, 2.5vw, 30px);
+  font-weight: 700;
+  line-height: 1.18;
+}
+
+.expCard p {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.expCard .primaryBtn {
+  margin-top: 22px;
+}
+
+.sectionHeader {
+  margin-bottom: 24px;
+}
+
+.projectGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
+.projectCard {
+  border-radius: 22px;
+  overflow: hidden;
+  background: rgba(255, 253, 247, 0.96);
+  border: 1.5px solid var(--ink);
+  box-shadow: 0 6px 0 rgba(66, 52, 75, 0.14);
+  display: flex;
+  flex-direction: column;
+}
+
+.visual {
+  aspect-ratio: 16 / 9;
+  padding: 16px;
+  display: grid;
+  place-items: center;
+  border-bottom: 1.5px solid var(--ink);
+}
+
+.visualBlue {
+  background: var(--blue);
+}
+
+.visualYellow {
+  background: var(--yellow);
+}
+
+.visual img {
+  width: 100%;
+  height: 100%;
+  max-height: 190px;
+  object-fit: contain;
+  display: block;
+}
+
+.projectBody {
+  padding: 20px;
+}
+
+.projectBody h3 {
+  margin: 0 0 8px;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.projectBody p {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.techLine {
+  margin-top: 10px !important;
+  color: var(--ink) !important;
+  font-size: 12px !important;
+  font-weight: 600;
+}
+
+.contactLayout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  gap: 44px;
+  align-items: center;
+}
+
+.formCard {
+  width: 100%;
+  min-width: 0;
+  overflow: hidden;
+  padding: 28px;
+  border-radius: 24px;
+  background: rgba(255, 253, 247, 0.96);
+  border: 1.5px solid var(--ink);
+  box-shadow: 0 6px 0 rgba(66, 52, 75, 0.14);
+}
+
+@media (max-width: 1180px) and (min-width: 851px) and (min-height: 540px) {
+  .panel {
+    padding: 74px 28px 36px;
+  }
+
+  .twoCol,
+  .contactLayout {
+    gap: 28px;
+  }
+
+  .skillColumns {
+    grid-template-columns: 1.25fr 0.8fr 1fr;
+    gap: 12px;
+  }
+
+  .skillBox,
+  .softCard,
+  .formCard {
+    padding: 18px;
+  }
+
+  .projectGrid {
+    gap: 16px;
+  }
+
+  .visual img {
+    max-height: 155px;
+  }
+
+  .projectBody {
+    padding: 16px;
+  }
+
+  .projectBody h3 {
+    font-size: 18px;
+  }
+}
+
+@media (max-height: 760px) and (min-width: 851px) and (min-height: 540px) {
+  .panel {
+    padding: 70px 36px 28px;
+  }
+
+  .heroTitle {
+    font-size: clamp(48px, 6.5vw, 96px);
+    margin: 18px 0 16px;
+  }
+
+  .heading {
+    font-size: clamp(30px, 3.6vw, 48px);
+    margin: 12px 0 14px;
+  }
+
+  .lead {
+    font-size: clamp(17px, 1.9vw, 22px);
+  }
+
+  .softCard,
+  .skillBox,
+  .expCard,
+  .formCard {
+    padding: 16px 18px;
+  }
+
+  .skillList {
+    gap: 8px;
+  }
+
+  .skillItem {
+    padding-top: 7px;
+  }
+
+  .sectionHeader {
+    margin-bottom: 14px;
+  }
+
+  .visual {
+    padding: 12px;
+  }
+
+  .visual img {
+    max-height: 135px;
+  }
+
+  .projectBody {
+    padding: 14px 16px;
+  }
+
+  .projectBody p {
+    font-size: 12.5px;
+    line-height: 1.42;
+  }
+}
+
+@media (max-width: 850px), (max-height: 539px) {
+  .storyViewport,
+  .track {
+    height: 100svh;
+    overflow: hidden;
+  }
+
+  .panel {
+    position: absolute;
+    inset: 0;
+    width: 100vw;
+    height: 100svh;
+    overflow: hidden;
+    padding: 66px 18px 22px;
+    display: flex;
+    align-items: center;
+    box-shadow: -20px 0 48px rgba(66, 52, 75, 0.16);
+  }
+
+  .panelIntro {
+    box-shadow: none;
+  }
+
+  .twoCol,
+  .contactLayout {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .heading {
+    font-size: clamp(24px, 6vw, 34px);
+    margin: 8px 0 10px;
+  }
+
+  .cardGrid {
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  .softCard {
+    padding: 11px 12px;
+    border-radius: 14px;
+  }
+
+  .softCard h3 {
+    font-size: 13px;
+    margin-bottom: 4px;
+  }
+
+  .softCard p {
+    font-size: 11px;
+    line-height: 1.35;
+  }
+
+  .subtext {
+    font-size: 10.5px !important;
+    margin-top: 4px !important;
+  }
+
+  .inlineLink,
+  .inlineBtn {
+    margin-top: 6px;
+    font-size: 11px;
+  }
+
+  .skillColumns {
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-top: 6px;
+  }
+
+  .skillBox:first-child {
+    grid-column: 1 / -1;
+  }
+
+  .skillBox:first-child .skillList {
+    grid-template-columns: 1fr 1fr;
+    gap: 6px 12px;
+  }
+
+  .skillBox {
+    padding: 11px 12px;
+    border-radius: 14px;
+  }
+
+  .groupLabel {
+    margin-bottom: 6px;
+    font-size: 9.5px;
+  }
+
+  .skillList {
+    gap: 6px;
+  }
+
+  .skillItem {
+    padding-top: 5px;
+  }
+
+  .skillItem h3 {
+    font-size: 12px;
+    margin-bottom: 1px;
+  }
+
+  .skillItem p {
+    font-size: 10.5px;
+    line-height: 1.3;
+  }
+
+  .expCard {
+    padding: 18px;
+    border-radius: 18px;
+  }
+
+  .expCard h3 {
+    font-size: 18px;
+    margin-bottom: 8px;
+  }
+
+  .expCard p {
+    font-size: 13px;
+  }
+
+  .sectionHeader {
+    margin-bottom: 10px;
+  }
+
+  .projectGrid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .projectCard {
+    display: grid;
+    grid-template-columns: 38% 62%;
+    border-radius: 14px;
+  }
+
+  .visual {
+    aspect-ratio: auto;
+    height: 100%;
+    padding: 8px;
+    border-bottom: 0;
+    border-right: 1.5px solid var(--ink);
+  }
+
+  .visual img {
+    max-height: 110px;
+  }
+
+  .projectBody {
+    padding: 10px 12px;
+  }
+
+  .projectBody h3 {
+    font-size: 14px;
+    margin-bottom: 4px;
+  }
+
+  .projectBody p {
+    font-size: 11px;
+    line-height: 1.35;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .techLine {
+    display: none !important;
+  }
+
+  .formCard {
+    padding: 14px 16px;
+    border-radius: 16px;
+  }
+
+  .panelContact {
+    align-items: flex-start;
+    padding-top: 70px;
+    padding-bottom: 20px;
+    overflow-y: auto;
+  }
+
+  .panelContact .heading {
+    font-size: clamp(22px, 6.2vw, 30px);
+    margin: 8px 0 6px;
+  }
+
+  .panelContact .muted {
+    font-size: 12px;
+    line-height: 1.38;
+    margin-bottom: 6px;
+  }
+
+  .panelContact .inlineLink {
+    margin-top: 2px;
+    font-size: 12px;
+  }
+
+  .panelContact .formCard {
+    padding: 12px 14px;
+    border-radius: 16px;
+  }
+}
+
+@media (max-height: 539px) and (orientation: landscape) {
+  .panel {
+    padding: 56px 24px 16px;
+  }
+
+  .heroTitle {
+    font-size: clamp(32px, 6.5vw, 52px);
+    margin: 10px 0 10px;
+  }
+
+  .lead {
+    font-size: 14px;
+    line-height: 1.35;
+    margin-bottom: 8px;
+  }
+
+  .muted {
+    font-size: 12px;
+    margin-bottom: 14px;
+  }
+
+  .heading {
+    font-size: clamp(22px, 4vw, 30px);
+    margin: 6px 0 8px;
+  }
+
+  .twoCol,
+  .contactLayout {
+    grid-template-columns: 0.72fr 1.28fr;
+    gap: 18px;
+  }
+
+  .projectGrid {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .projectCard {
+    grid-template-columns: 1fr;
+  }
+
+  .visual {
+    border-right: 0;
+    border-bottom: 1.5px solid var(--ink);
+  }
+
+  .visual img {
+    max-height: 85px;
+  }
+}
+
+@media (max-width: 600px) {
+  .heroTitle {
+    font-size: clamp(42px, 12.5vw, 64px);
+    margin: 18px 0 16px;
+  }
+
+  .lead {
+    font-size: 17px;
+    line-height: 1.42;
+  }
+
+  .heroActions {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .primaryBtn {
+    width: fit-content;
+    justify-content: center;
+  }
+
+  .scrollHint {
+    display: none;
+  }
+}

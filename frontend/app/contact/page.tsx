@@ -1,22 +1,13 @@
-import ContactForm from "./contact-form";
-import styles from "./contact.module.css";
+"use client";
+
+import { useTheme } from "../../components/theme-provider";
+import Draft1Contact from "../../themes/draft1/app/contact/page";
+import Draft2Contact from "../../themes/draft2/app/contact/page";
+import Draft3Contact from "../../themes/draft3/app/contact/page";
 
 export default function ContactPage() {
-  return (
-    <main className={styles.page} id="contact">
-      <div className={styles.intro}>
-        <h1>Let&apos;s build<br /><span>something together.</span></h1>
-        <p>Open to Web Development, Business Analyst, and QA roles — as well as collaborations and conversations about technology.</p>
-      </div>
-      <div className={styles.content}>
-        <ContactForm />
-        <div className={styles.links}>
-          <span className={styles.eyebrow}>ELSEWHERE</span>
-          <a className={styles.link} href="https://github.com/bxmnrm" target="_blank" rel="noopener noreferrer">
-            GitHub ↗
-          </a>
-        </div>
-      </div>
-    </main>
-  );
+  const { theme } = useTheme();
+  if (theme === "draft1") return <Draft1Contact />;
+  if (theme === "draft2") return <Draft2Contact />;
+  return <Draft3Contact />;
 }
