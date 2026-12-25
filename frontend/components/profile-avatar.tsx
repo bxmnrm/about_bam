@@ -46,8 +46,27 @@ export default function ProfileAvatar() {
         aria-expanded={open}
         aria-haspopup="dialog"
         aria-label={lang === "th" ? "เปิดการ์ดโปรไฟล์ Narumon" : "Open Narumon profile card"}
+        title={lang === "th" ? "ดูโปรไฟล์" : "View profile"}
       >
-        <img className={styles.avatarImg} src={PROFILE_SRC} alt={c.home.heroName} />
+        <span className={styles.avatarWrap}>
+          <img className={styles.avatarImg} src={PROFILE_SRC} alt={c.home.heroName} />
+        </span>
+        <svg
+          className={styles.chevron}
+          width="14"
+          height="14"
+          viewBox="0 0 12 12"
+          fill="none"
+          aria-hidden="true"
+        >
+          <path
+            d="M2.5 4.5L6 8L9.5 4.5"
+            stroke="currentColor"
+            strokeWidth="1.6"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        </svg>
       </button>
 
       <div

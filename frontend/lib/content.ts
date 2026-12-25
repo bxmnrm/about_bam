@@ -65,7 +65,7 @@ export const siteContent = {
         education: {
           title: "Education",
           body: "Computer Engineering · Suranaree University of Technology (SUT)",
-          subtext: "2023 – Present (Expected Graduation: 2027) · GPAX: 3.26 · Official transcript available upon request",
+          subtext: "2023 – Present (Expected Graduation: 2027) · GPAX: 3.26",
           link: "Capstone: Production Line & Maintenance System",
           certificateLink: "Graduation Status Certificate (PDF)",
         },
@@ -234,7 +234,7 @@ export const siteContent = {
         education: {
           title: "การศึกษา",
           body: "วิศวกรรมคอมพิวเตอร์ · มหาวิทยาลัยเทคโนโลยีสุรนารี (SUT)",
-          subtext: "2566 – ปัจจุบัน (คาดว่าจะจบปี 2570) · เกรดเฉลี่ยสะสม (GPAX): 3.26 · ขอใบแสดงผลการเรียน (Transcript) เพิ่มเติมได้ทางหน้าติดต่อ",
+          subtext: "2566 – ปัจจุบัน (คาดว่าจะจบปี 2570) · เกรดเฉลี่ยสะสม (GPAX): 3.26",
           link: "โครงงาน: Production Line & Maintenance System",
           certificateLink: "ใบรับรองสถานะผู้ขอจบ (PDF)",
         },

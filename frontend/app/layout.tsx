@@ -1,8 +1,23 @@
 import type { Metadata } from "next";
+import { IBM_Plex_Sans, IBM_Plex_Sans_Thai } from "next/font/google";
 import { LanguageProvider } from "../components/language-provider";
 import { ThemeProvider } from "../components/theme-provider";
 import ThemedShell from "../components/themed-shell";
 import "./globals.css";
+
+const ibmPlexSans = IBM_Plex_Sans({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-ibm-plex-sans",
+  display: "swap",
+});
+
+const ibmPlexSansThai = IBM_Plex_Sans_Thai({
+  subsets: ["thai"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-ibm-plex-sans-thai",
+  display: "swap",
+});
 
 export const metadata: Metadata = {
   title: {
@@ -35,7 +50,12 @@ try {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" data-theme="draft1" suppressHydrationWarning>
+    <html
+      lang="en"
+      data-theme="draft1"
+      className={`${ibmPlexSans.variable} ${ibmPlexSansThai.variable}`}
+      suppressHydrationWarning
+    >
       <head>
         <script dangerouslySetInnerHTML={{ __html: initScript }} />
       </head>

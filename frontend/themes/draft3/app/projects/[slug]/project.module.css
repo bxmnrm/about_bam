@@ -3,7 +3,7 @@
   overflow-x: clip;
   color: var(--page-fg);
   background: var(--page-bg);
-  font: 13px Arial, Helvetica, sans-serif;
+  font: 13px var(--font-sans);
 }
 
 .casePage a { color: inherit; text-decoration: none; }
