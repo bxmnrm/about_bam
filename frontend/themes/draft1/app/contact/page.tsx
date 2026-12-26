@@ -21,10 +21,10 @@ export default function ContactPage() {
         <h2 className="text-xs font-semibold uppercase tracking-widest text-[var(--text-muted)]">{c.elsewhere}</h2>
         <div className="flex flex-wrap gap-4">
           <a href="https://github.com/bxmnrm" target="_blank" rel="noopener noreferrer" className="font-medium text-[var(--accent)] underline">
-            GitHub ↗
+            GitHub {"\u2197\uFE0E"}
           </a>
           <a href="/resume.pdf" target="_blank" rel="noopener noreferrer" className="font-medium text-[var(--accent)] underline">
-            {siteContent[lang].nav.resume} ↗
+            {siteContent[lang].nav.resume} {"\u2197\uFE0E"}
           </a>
         </div>
       </section>

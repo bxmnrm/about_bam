@@ -29,14 +29,14 @@ export default function AboutPage() {
           <p>{c.cards.education.body}</p>
           <p style={{ marginTop: 6, fontSize: 13, opacity: 0.78 }}>{c.cards.education.subtext}</p>
           <div style={{ display: "flex", flexWrap: "wrap", gap: "8px 18px" }}>
-            <Link className={styles.cardLink} href="/projects/production-line-management">{c.cards.education.link} ↗</Link>
+            <Link className={styles.cardLink} href="/projects/production-line-management">{c.cards.education.link} {"\u2197\uFE0E"}</Link>
             <a
               className={styles.cardLink}
               href="/graduation-certificate.pdf"
               target="_blank"
               rel="noopener noreferrer"
             >
-              {c.cards.education.certificateLink} ↗
+              {c.cards.education.certificateLink} {"\u2197\uFE0E"}
             </a>
           </div>
         </section>
@@ -49,7 +49,7 @@ export default function AboutPage() {
           <span className={styles.cardIcon} aria-hidden="true">★</span>
           <h2>{c.cards.goal.title}</h2>
           <p>{c.cards.goal.body}</p>
-          <Link className={styles.cardLink} href="/contact">{c.cards.goal.link} ↗</Link>
+          <Link className={styles.cardLink} href="/contact">{c.cards.goal.link} {"\u2197\uFE0E"}</Link>
         </section>
       </div>
     </main>

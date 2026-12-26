@@ -19,49 +19,22 @@ export default function Home() {
       <main className={styles.page}>
         <section className={`${styles.section} ${styles.hero}`} id="home">
           <span className={styles.label} data-hero>{h.introBadge}</span>
-          <div
-            style={{
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "space-between",
-              flexWrap: "wrap",
-              gap: "clamp(32px, 5vw, 72px)",
-              width: "100%",
-              maxWidth: "1200px",
-              margin: "0 auto",
-            }}
-          >
-            <div style={{ flex: "1 1 420px", minWidth: 0 }}>
+          <div className={styles.heroInner}>
+            <div className={styles.heroCopy}>
               <p className={styles.label} data-hero>{h.portfolioRole}</p>
               <h1 data-hero>{h.heroGreeting} <em>{h.heroName}</em></h1>
               <p className={styles.lead} data-hero>{h.heroLead}</p>
               <p className={styles.muted} data-hero>{h.heroEdu}</p>
               <a className={styles.link} href="#projects" data-hero>{h.heroCta}</a>
             </div>
-            <div
-              data-hero
-              style={{
-                flex: "0 1 clamp(220px, 26vw, 340px)",
-                margin: "0 auto",
-                display: "flex",
-                justifyContent: "center",
-                alignItems: "flex-end",
-              }}
-            >
-              <img
-                src="/profile/me-cutout.png"
-                alt={h.heroName}
-                style={{
-                  width: "100%",
-                  height: "auto",
-                  maxHeight: "62svh",
-                  objectFit: "contain",
-                  display: "block",
-                  filter: "drop-shadow(0 18px 34px rgba(15, 23, 42, 0.14))",
-                  pointerEvents: "none",
-                  userSelect: "none",
-                }}
-              />
+            <div className={styles.heroPortraitWrap} data-hero>
+              <div className={styles.heroPortraitFrame}>
+                <img
+                  src="/profile/me-cutout.png"
+                  alt={h.heroName}
+                  className={styles.heroPortraitImg}
+                />
+              </div>
             </div>
           </div>
         </section>
@@ -82,7 +55,7 @@ export default function Home() {
               <p className={styles.subtext}>{c.about.cards.education.subtext}</p>
               <div style={{ display: "flex", flexWrap: "wrap", gap: "8px 18px" }}>
                 <Link className={styles.inlineLink} href="/projects/production-line-management">
-                  {c.about.cards.education.link} ↗
+                  {c.about.cards.education.link} {"\u2197\uFE0E"}
                 </Link>
                 <a
                   className={styles.inlineLink}
@@ -90,7 +63,7 @@ export default function Home() {
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  {c.about.cards.education.certificateLink} ↗
+                  {c.about.cards.education.certificateLink} {"\u2197\uFE0E"}
                 </a>
               </div>
             </div>
@@ -101,7 +74,7 @@ export default function Home() {
             <div className={styles.aboutItem} data-reveal>
               <h3>{c.about.cards.goal.title}</h3>
               <p>{c.about.cards.goal.body}</p>
-              <a className={styles.inlineLink} href="#contact">{c.about.cards.goal.link} ↗</a>
+              <a className={styles.inlineLink} href="#contact">{c.about.cards.goal.link} {"\u2197\uFE0E"}</a>
             </div>
           </div>
         </section>
@@ -194,10 +167,10 @@ export default function Home() {
             <div className={styles.contactAside}>
               <span className={styles.label}>{c.contact.elsewhere}</span>
               <a className={styles.inlineLink} href="https://github.com/bxmnrm" target="_blank" rel="noopener noreferrer">
-                GitHub ↗
+                GitHub {"\u2197\uFE0E"}
               </a>
               <a className={styles.inlineLink} href="/resume.pdf" target="_blank" rel="noopener noreferrer">
-                {c.nav.resume} ↗
+                {c.nav.resume} {"\u2197\uFE0E"}
               </a>
               <p style={{ marginTop: "12px", fontSize: "12px", opacity: 0.65 }}>
                 Built with Next.js · TypeScript · Tailwind CSS · GSAP · Three.js

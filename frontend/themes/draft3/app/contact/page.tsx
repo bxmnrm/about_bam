@@ -20,10 +20,10 @@ export default function ContactPage() {
         <div className={styles.links}>
           <span className={styles.eyebrow}>{c.elsewhere}</span>
           <a className={styles.link} href="https://github.com/bxmnrm" target="_blank" rel="noopener noreferrer">
-            GitHub ↗
+            GitHub {"\u2197\uFE0E"}
           </a>
           <a className={styles.link} href="/resume.pdf" target="_blank" rel="noopener noreferrer">
-            {siteContent[lang].nav.resume} ↗
+            {siteContent[lang].nav.resume} {"\u2197\uFE0E"}
           </a>
         </div>
       </div>

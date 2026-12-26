@@ -60,6 +60,7 @@ body {
   background: var(--page-bg);
   color: var(--page-fg);
   font-family: var(--font-sans);
+  font-variant-emoji: text;
 }
 
 button {

@@ -108,7 +108,7 @@ export const caseStudyContent: Record<LanguageId, CaseStudyContent> = {
     page: {
       backToSelected: "← Back to selected work",
       nextProject: "NEXT PROJECT",
-      viewCaseStudy: "View case study ↗",
+      viewCaseStudy: "View case study \u2197\uFE0E",
       backToStory: "← Back to story",
       projectLabel: "PROJECT",
       nextStop: "NEXT STOP",
@@ -252,7 +252,7 @@ export const caseStudyContent: Record<LanguageId, CaseStudyContent> = {
     page: {
       backToSelected: "← กลับไปผลงานที่เลือก",
       nextProject: "โปรเจกต์ถัดไป",
-      viewCaseStudy: "ดูกรณีศึกษา ↗",
+      viewCaseStudy: "ดูกรณีศึกษา \u2197\uFE0E",
       backToStory: "← กลับไปหน้าเรื่องราว",
       projectLabel: "โปรเจกต์",
       nextStop: "จุดถัดไป",

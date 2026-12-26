@@ -27,10 +27,10 @@ export default function ContactPage() {
           <h2>{c.elsewhere}</h2>
           <div style={{ display: "flex", flexWrap: "wrap", gap: "16px" }}>
             <a className={styles.cardLink} href="https://github.com/bxmnrm" target="_blank" rel="noopener noreferrer">
-              GitHub ↗
+              GitHub {"\u2197\uFE0E"}
             </a>
             <a className={styles.cardLink} href="/resume.pdf" target="_blank" rel="noopener noreferrer">
-              {siteContent[lang].nav.resume} ↗
+              {siteContent[lang].nav.resume} {"\u2197\uFE0E"}
             </a>
           </div>
         </section>

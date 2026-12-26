@@ -363,7 +363,7 @@ export default function Home() {
                     <p className={styles.subtext}>{c.about.cards.education.subtext}</p>
                     <div style={{ display: "flex", flexWrap: "wrap", gap: "8px 18px" }}>
                       <Link className={styles.inlineLink} href="/projects/production-line-management">
-                        {c.about.cards.education.link} ↗
+                        {c.about.cards.education.link} {"\u2197\uFE0E"}
                       </Link>
                       <a
                         className={styles.inlineLink}
@@ -371,7 +371,7 @@ export default function Home() {
                         target="_blank"
                         rel="noopener noreferrer"
                       >
-                        {c.about.cards.education.certificateLink} ↗
+                        {c.about.cards.education.certificateLink} {"\u2197\uFE0E"}
                       </a>
                     </div>
                   </div>
@@ -495,10 +495,10 @@ export default function Home() {
                   <p className={styles.muted}>{c.contact.intro}</p>
                   <div style={{ display: "flex", flexWrap: "wrap", gap: "16px", alignItems: "center" }}>
                     <a className={styles.inlineLink} href="https://github.com/bxmnrm" target="_blank" rel="noopener noreferrer">
-                      GitHub ↗
+                      GitHub {"\u2197\uFE0E"}
                     </a>
                     <a className={styles.inlineLink} href="/resume.pdf" target="_blank" rel="noopener noreferrer">
-                      {c.nav.resume} ↗
+                      {c.nav.resume} {"\u2197\uFE0E"}
                     </a>
                   </div>
                 </div>

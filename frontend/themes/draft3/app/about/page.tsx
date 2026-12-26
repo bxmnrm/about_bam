@@ -27,28 +27,11 @@ export default function AboutPage() {
           <h1>{c.heading}</h1>
           <p>{c.intro}</p>
         </div>
-        <div
-          style={{
-            flex: "0 0 clamp(160px, 18vw, 220px)",
-            margin: "0 auto",
-            display: "flex",
-            justifyContent: "center",
-            alignItems: "flex-end",
-          }}
-        >
+        <div className={icons.portraitFrame}>
           <img
             src="/profile/me-cutout.png"
             alt={c.heading}
-            style={{
-              width: "100%",
-              height: "auto",
-              maxHeight: "300px",
-              objectFit: "contain",
-              display: "block",
-              filter: "drop-shadow(0 0 24px rgba(255, 255, 255, 0.14)) drop-shadow(0 14px 28px rgba(0, 0, 0, 0.45))",
-              pointerEvents: "none",
-              userSelect: "none",
-            }}
+            className={icons.portraitImg}
           />
         </div>
       </div>

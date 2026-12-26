@@ -24,7 +24,7 @@ export default function AboutPage() {
         <p className="text-sm text-[var(--text-muted)]">{c.cards.education.subtext}</p>
         <div className="flex flex-wrap gap-x-5 gap-y-2">
           <Link href="/projects/production-line-management" className="inline-block text-sm font-medium text-[var(--accent)] underline">
-            {c.cards.education.link} ↗
+            {c.cards.education.link} {"\u2197\uFE0E"}
           </Link>
           <a
             href="/graduation-certificate.pdf"
@@ -32,7 +32,7 @@ export default function AboutPage() {
             rel="noopener noreferrer"
             className="inline-block text-sm font-medium text-[var(--accent)] underline"
           >
-            {c.cards.education.certificateLink} ↗
+            {c.cards.education.certificateLink} {"\u2197\uFE0E"}
           </a>
         </div>
       </section>
@@ -44,7 +44,7 @@ export default function AboutPage() {
         <h2 className="text-2xl font-semibold">{c.cards.goal.title}</h2>
         <p className="text-[var(--text-muted)]">{c.cards.goal.body}</p>
         <Link href="/contact" className="inline-block text-sm font-medium text-[var(--accent)] underline">
-          {c.cards.goal.link} ↗
+          {c.cards.goal.link} {"\u2197\uFE0E"}
         </Link>
       </section>
       <nav aria-label="More" className="flex flex-wrap gap-4">

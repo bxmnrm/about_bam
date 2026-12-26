@@ -25,7 +25,7 @@ export default function ProjectsPage() {
             <span className={styles.cardIcon} aria-hidden="true">✿</span>
             <h2>{project.title}</h2>
             <p>{project.summary}</p>
-            <span className={styles.cardLink}>{l.viewDetails} ↗</span>
+            <span className={styles.cardLink}>{l.viewDetails} {"\u2197\uFE0E"}</span>
           </Link>
         ))}
       </div>

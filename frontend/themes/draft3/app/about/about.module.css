@@ -26,3 +26,25 @@
   align-items: center;
   gap: 5px;
 }
+
+.portraitFrame {
+  flex: 0 0 clamp(160px, 18vw, 220px);
+  margin: 0 auto;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 76%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 76%, transparent 100%);
+}
+
+.portraitImg {
+  width: 100%;
+  height: auto;
+  max-height: 300px;
+  object-fit: contain;
+  object-position: bottom center;
+  display: block;
+  filter: drop-shadow(0 0 24px rgba(255, 255, 255, 0.14)) drop-shadow(0 14px 28px rgba(0, 0, 0, 0.45));
+  pointer-events: none;
+  user-select: none;
+}

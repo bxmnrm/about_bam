@@ -19,11 +19,11 @@
   justify-content: center;
   align-items: center;
   color: var(--ink);
-  background: rgba(255, 253, 247, 0.88);
+  background: rgba(255, 253, 247, 0.94);
   border: 1.5px solid var(--ink);
   border-radius: 999px;
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
   box-shadow: 0 4px 0 rgba(66, 52, 75, 0.14);
   font: 13px var(--font-sans);
 }

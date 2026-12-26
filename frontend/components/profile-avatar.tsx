@@ -92,7 +92,7 @@ export default function ProfileAvatar() {
             rel="noopener noreferrer"
             onClick={() => setOpen(false)}
           >
-            {c.nav.resume} ↗
+            {c.nav.resume} {"\u2197\uFE0E"}
           </a>
           <a
             className={styles.link}
@@ -101,7 +101,7 @@ export default function ProfileAvatar() {
             rel="noopener noreferrer"
             onClick={() => setOpen(false)}
           >
-            GitHub ↗
+            GitHub {"\u2197\uFE0E"}
           </a>
           <Link
             className={styles.linkPrimary}
