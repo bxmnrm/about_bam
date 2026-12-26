@@ -315,7 +315,7 @@
 
 .projectGrid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
   gap: 24px;
 }
 
@@ -343,6 +343,10 @@
 
 .visualYellow {
   background: var(--yellow);
+}
+
+.visualPink {
+  background: var(--pink, #ffd6e0);
 }
 
 .visual img {
@@ -807,7 +811,7 @@
   }
 
   .projectGrid {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
     gap: 10px;
   }
 

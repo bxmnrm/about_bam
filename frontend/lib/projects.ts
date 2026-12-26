@@ -39,4 +39,17 @@ export const projects: Project[] = [
     coverImage: "/projects/production-line-management/Macbook-Air-localhost.png",
     coverAlt: "Production Line & Maintenance System desktop dashboard preview",
   },
+  {
+    slug: "scholarship-management",
+    title: "Scholarship Management System",
+    summary: "A team software engineering web application for the School of Engineering at Suranaree University of Technology. I built two core full-stack modules: scholarship announcement management (with file uploads and student favorites) and applicant screening (auto-screen, manual review with rejection reasons, and real-time WebSocket updates).",
+    category: "Team software engineering project",
+    role: "Announcement & screening modules (Full-stack)",
+    techStack: "Vue 3 · TypeScript · Tailwind CSS · Go · PostgreSQL · WebSocket · Docker",
+    year: "Oct 2025 – Jan 2026",
+    industry: "School of Engineering, Suranaree University of Technology (SUT)",
+    accent: "three",
+    coverImage: "/projects/scholarship-management/home-before-login.png",
+    coverAlt: "Scholarship Management System desktop home page preview",
+  },
 ];

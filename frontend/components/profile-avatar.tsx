@@ -6,7 +6,7 @@ import { useLanguage } from "./language-provider";
 import { siteContent } from "../lib/content";
 import styles from "./profile-avatar.module.css";
 
-const PROFILE_SRC = "/profile/HM94-1%20(1).jpg";
+const PROFILE_SRC = "/profile/me-cutout.png";
 
 export default function ProfileAvatar() {
   const { lang } = useLanguage();

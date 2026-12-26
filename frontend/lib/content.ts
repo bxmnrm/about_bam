@@ -93,7 +93,7 @@ export const siteContent = {
           label: "Technical Skills",
           intro: "Technologies and tools I use to build and test applications.",
           items: [
-            { title: "Frontend", detail: "React · Next.js · TypeScript · JavaScript · Tailwind CSS · CSS · GSAP · Three.js" },
+            { title: "Frontend", detail: "React · Next.js · Vue.js · TypeScript · JavaScript · Tailwind CSS · GSAP · Three.js" },
             { title: "Backend", detail: "Go · REST API · Python" },
             { title: "Database", detail: "SQL · PostgreSQL · SQLite" },
             { title: "Software Testing", detail: "Playwright · Vitest · Postman" },
@@ -262,7 +262,7 @@ export const siteContent = {
           label: "ทักษะเทคนิค",
           intro: "เทคโนโลยีและเครื่องมือที่ใช้ในการพัฒนาและทดสอบแอปพลิเคชัน",
           items: [
-            { title: "Frontend", detail: "React · Next.js · TypeScript · JavaScript · Tailwind CSS · CSS · GSAP · Three.js" },
+            { title: "Frontend", detail: "React · Next.js · Vue.js · TypeScript · JavaScript · Tailwind CSS · GSAP · Three.js" },
             { title: "Backend", detail: "Go · REST API · Python" },
             { title: "Database", detail: "SQL · PostgreSQL · SQLite" },
             { title: "Software Testing", detail: "Playwright · Vitest · Postman" },

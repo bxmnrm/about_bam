@@ -19,13 +19,31 @@ export const projectTranslations = {
       year: "2569",
       industry: "โรงงานผลิตกระสุนปืนเล็กขนาด 5.56 มม.",
     },
+    "scholarship-management": {
+      summary:
+        "เว็บแอปพลิเคชันโปรเจกต์ทีมรายวิชาวิศวกรรมซอฟต์แวร์สำหรับสำนักวิชาวิศวกรรมศาสตร์ มหาวิทยาลัยเทคโนโลยีสุรนารี ฉันพัฒนา 2 โมดูลหลักแบบ full-stack ได้แก่ ระบบจัดการแจ้งข่าวสารโครงการทุน (อัปโหลดไฟล์แนบและระบบกดถูกใจข่าว) และระบบคัดกรองผู้สมัคร (คัดกรองอัตโนมัติ ตรวจอนุมัติ/ไม่อนุมัติพร้อมเหตุผล และอัปเดตสถานะแบบเรียลไทม์ผ่าน WebSocket)",
+      category: "โปรเจกต์ทีมวิศวกรรมซอฟต์แวร์",
+      role: "โมดูลข่าวสารและการคัดกรอง (Full-stack)",
+      year: "ต.ค. 2568 – ม.ค. 2569",
+      industry: "สำนักวิชาวิศวกรรมศาสตร์ มหาวิทยาลัยเทคโนโลยีสุรนารี (SUT)",
+    },
   },
 } as const;
 
 type Entry = { t: string; d: string };
 
+type MediaItem = {
+  src: string;
+  caption: string;
+  alt: string;
+  type?: "image" | "video";
+};
+
 type SlugCase = {
-  alt: { desktop: string; tablet: string; mobile: string };
+  alt: { desktop: string; tablet?: string; mobile?: string };
+  galleryKicker?: string;
+  galleryTitle?: string;
+  gallery?: MediaItem[];
   contributionsTitle: string;
   contributions: Entry[];
   flowKicker: string;
@@ -150,6 +168,82 @@ export const caseStudyContent: Record<LanguageId, CaseStudyContent> = {
           { t: "Role-based dashboards", d: "Provides multi-level access for operators, supervisors, planning staff, admins, and commanders with overview dashboards for decision-making." },
         ],
       },
+      "scholarship-management": {
+        alt: {
+          desktop: "Scholarship Management System desktop home page preview",
+        },
+        galleryKicker: "SCREENSHOTS & DEMOS",
+        galleryTitle: "Admin & student workflows",
+        gallery: [
+          {
+            src: "/projects/scholarship-management/admin/show-all-report.png",
+            alt: "Admin scholarship announcement management screen showing status filters and search",
+            caption: "Admin — Announcement management with status filter and search",
+          },
+          {
+            src: "/projects/scholarship-management/admin/screening.png",
+            alt: "Admin screening queue showing pending, passed, and failed summary cards",
+            caption: "Admin — Screening queue with status counters and history tab",
+          },
+          {
+            src: "/projects/scholarship-management/admin/screening-1.png",
+            alt: "Admin screening review modal showing automated check and pass or reject actions",
+            caption: "Admin — Pending screening review with pass / reject actions",
+          },
+          {
+            src: "/projects/scholarship-management/admin/screening-1-pass.png",
+            alt: "Admin screening detail modal showing automated check and approved timeline",
+            caption: "Admin — Automated check panel with approved screening timeline",
+          },
+          {
+            src: "/projects/scholarship-management/admin/screeing-1-reject.png",
+            alt: "Admin screening rejection form requiring a reason before confirming",
+            caption: "Admin — Rejection dialog requiring a reason before confirming",
+          },
+          {
+            src: "/projects/scholarship-management/admin/screening-2-reject.png",
+            alt: "Admin screening detail modal showing rejected status and logged reason in timeline",
+            caption: "Admin — Rejected status recorded with reason in action history",
+          },
+          {
+            src: "/projects/scholarship-management/student/screening-1-pass.png",
+            alt: "Student application status timeline showing screening passed and document upload step unlocked",
+            caption: "Student — Passed screening unlocks the document upload step",
+          },
+          {
+            src: "/projects/scholarship-management/student/screening-2-reject-show.png",
+            alt: "Student application status timeline showing screening rejection and required reason",
+            caption: "Student — Rejected status clearly displays the admin's reason",
+          },
+          {
+            src: "/projects/scholarship-management/student/demo-read-like-report.webm",
+            alt: "Demo video of student reading and favoriting scholarship announcements",
+            caption: "Demo — Student reading & favoriting scholarship announcements",
+            type: "video",
+          },
+          {
+            src: "/projects/scholarship-management/login-page.webm",
+            alt: "Demo video of the login page flow",
+            caption: "Demo — Login page flow",
+            type: "video",
+          },
+        ],
+        contributionsTitle: "What I built across frontend & backend",
+        contributions: [
+          { t: "Announcement management (CRUD & uploads)", d: "Built news post APIs and Vue 3 screens for admins to create, edit, filter by status (Published / Archived), preview linked scholarships, and upload attachments." },
+          { t: "Student news discovery & favorites", d: "Implemented announcement browsing with category and status visibility plus a toggle API for students to like/favorite scholarship posts they want to track." },
+          { t: "Screening queue & manual decisions", d: "Developed screening list and detail views with status counters, transactional pass/reject updates in Go + GORM, mandatory rejection reasons, and automatic status progression for student applications." },
+          { t: "Auto-screening & real-time WebSocket sync", d: "Added single and batch auto-screening endpoints against scholarship criteria and broadcast screening updates over WebSocket so student timelines reflect pass/reject outcomes immediately." },
+        ],
+        flowKicker: "MODULE WORKFLOWS",
+        flowTitle: "Announcement & screening flow",
+        flows: [
+          { t: "Publish & organize announcements", d: "Admins create announcements linked to scholarships with attachments, manage public/archived status, and search or filter the news list." },
+          { t: "Read & favorite scholarships", d: "Students browse open announcements, inspect scholarship details and requirements, and bookmark/like announcements for quick reference." },
+          { t: "Auto-screen & manual review", d: "Single or batch auto-screening checks applicants against scholarship criteria; admins review pending cases and approve or reject with a required reason." },
+          { t: "Real-time student status timeline", d: "WebSocket broadcasts push screening outcomes directly to the student tracking view — unlocking document upload on pass or showing the rejection reason on fail." },
+        ],
+      },
     },
   },
   th: {
@@ -228,6 +322,82 @@ export const caseStudyContent: Record<LanguageId, CaseStudyContent> = {
           { t: "ความสอดคล้องของข้อมูล", d: "ตรวจสอบค่าความคลาดเคลื่อนที่ยอมรับได้ 5% ที่สถานีวัดน้ำหนัก เพื่อจับความผิดปกติของการบันทึกและลดความคลาดเคลื่อนสะสม" },
           { t: "การตรวจสอบย้อนกลับ", d: "ค้นย้อนหลังตามวัน เวลา และสถานี เพื่อให้ทีมตรวจสอบผลผลิต ของเสีย และประวัติเครื่องขัดข้องได้อย่างแม่นยำ" },
           { t: "แดชบอร์ดตามบทบาท", d: "แบ่งสิทธิ์หลายระดับสำหรับพนักงานปฏิบัติการ หัวหน้างาน ฝ่ายวางแผน ผู้ดูแลระบบ และผู้บัญชาการ พร้อมแดชบอร์ดภาพรวมเพื่อช่วยตัดสินใจ" },
+        ],
+      },
+      "scholarship-management": {
+        alt: {
+          desktop: "ตัวอย่างหน้าแรกบนเดสก์ท็อปของ Scholarship Management System",
+        },
+        galleryKicker: "ภาพหน้าจอและวิดีโอเดโม่",
+        galleryTitle: "มุมมองผู้ดูแลระบบและนักศึกษา",
+        gallery: [
+          {
+            src: "/projects/scholarship-management/admin/show-all-report.png",
+            alt: "หน้าจัดการข่าวสารประชาสัมพันธ์ฝั่งแอดมิน แสดงตัวกรองสถานะและช่องค้นหา",
+            caption: "แอดมิน — จัดการข่าวสารประชาสัมพันธ์พร้อมตัวกรองสถานะและค้นหา",
+          },
+          {
+            src: "/projects/scholarship-management/admin/screening.png",
+            alt: "หน้าคัดกรองผู้สมัครฝั่งแอดมิน แสดงการ์ดสรุปจำนวนรอตรวจ ผ่าน และไม่ผ่าน",
+            caption: "แอดมิน — คิวคัดกรองผู้สมัครพร้อมสรุปสถานะและแท็บประวัติ",
+          },
+          {
+            src: "/projects/scholarship-management/admin/screening-1.png",
+            alt: "หน้ารอตรวจสอบการคัดกรองฝั่งแอดมิน แสดงปุ่มผ่านและไม่ผ่านการคัดกรอง",
+            caption: "แอดมิน — หน้ารอตรวจสอบพร้อมปุ่มผ่าน / ไม่ผ่านการคัดกรอง",
+          },
+          {
+            src: "/projects/scholarship-management/admin/screening-1-pass.png",
+            alt: "หน้ารายละเอียดการคัดกรองแสดงผลตรวจสอบอัตโนมัติและไทม์ไลน์การอนุมัติ",
+            caption: "แอดมิน — ตรวจสอบคุณสมบัติอัตโนมัติพร้อมไทม์ไลน์ประวัติการดำเนินการ",
+          },
+          {
+            src: "/projects/scholarship-management/admin/screeing-1-reject.png",
+            alt: "หน้าต่างปฏิเสธการคัดกรองฝั่งแอดมินที่บังคับระบุเหตุผลก่อนยืนยัน",
+            caption: "แอดมิน — หน้ากดไม่ผ่านคัดกรองพร้อมช่องบังคับระบุเหตุผล",
+          },
+          {
+            src: "/projects/scholarship-management/admin/screening-2-reject.png",
+            alt: "หน้ารายละเอียดการคัดกรองฝั่งแอดมินแสดงสถานะไม่ผ่านและเหตุผลในไทม์ไลน์",
+            caption: "แอดมิน — บันทึกสถานะไม่ผ่านพร้อมเหตุผลในไทม์ไลน์ประวัติ",
+          },
+          {
+            src: "/projects/scholarship-management/student/screening-1-pass.png",
+            alt: "ไทม์ไลน์ติดตามสถานะฝั่งนักศึกษาแสดงว่าผ่านการคัดกรองและเปิดขั้นตอนอัปโหลดเอกสาร",
+            caption: "นักศึกษา — เมื่อผ่านคัดกรอง ระบบปลดล็อกขั้นตอนอัปโหลดเอกสารทันที",
+          },
+          {
+            src: "/projects/scholarship-management/student/screening-2-reject-show.png",
+            alt: "ไทม์ไลน์ติดตามสถานะฝั่งนักศึกษาแสดงผลไม่ผ่านพร้อมเหตุผลจากเจ้าหน้าที่",
+            caption: "นักศึกษา — กรณีไม่ผ่านการคัดกรองจะแสดงเหตุผลจากเจ้าหน้าที่ชัดเจน",
+          },
+          {
+            src: "/projects/scholarship-management/student/demo-read-like-report.webm",
+            alt: "วิดีโอเดโม่นักศึกษาอ่านและกดถูกใจข่าวสารโครงการทุน",
+            caption: "เดโม่ — นักศึกษาอ่านรายละเอียดและกดถูกใจข่าวสารทุน",
+            type: "video",
+          },
+          {
+            src: "/projects/scholarship-management/login-page.webm",
+            alt: "วิดีโอเดโม่หน้าเข้าสู่ระบบ",
+            caption: "เดโม่ — ขั้นตอนหน้าเข้าสู่ระบบ",
+            type: "video",
+          },
+        ],
+        contributionsTitle: "สิ่งที่ฉันพัฒนาทั้งฝั่ง Frontend และ Backend",
+        contributions: [
+          { t: "ระบบจัดการข่าวสาร (CRUD & อัปโหลดไฟล์)", d: "พัฒนา API และหน้าจอ Vue 3 สำหรับสร้าง แก้ไข กรองสถานะ (สาธารณะ / จัดเก็บ) ดูพรีวิวเชื่อมโยงข้อมูลทุน และอัปโหลดไฟล์แนบ" },
+          { t: "อ่านข่าวทุนและกดถูกใจสำหรับนักศึกษา", d: "พัฒนาระบบแสดงข่าวทุนพร้อมรายละเอียดและ API สำหรับกดถูกใจ/ยกเลิกถูกใจ (toggle favorite) เพื่อให้นักศึกษาติดตามข่าวทุนที่สนใจได้สะดวก" },
+          { t: "คิวคัดกรองและพิจารณาผลแบบบันทึกเหตุผล", d: "พัฒนาหน้าคิวและรายละเอียดการคัดกรองพร้อมสรุปสถานะ บันทึกผลผ่าน/ไม่ผ่านแบบ transaction ด้วย Go + GORM บังคับกรอกเหตุผลเมื่อไม่ผ่าน และอัปเดตสถานะใบสมัครอัตโนมัติ" },
+          { t: "คัดกรองอัตโนมัติและอัปเดตเรียลไทม์", d: "รองรับการคัดกรองอัตโนมัติทั้งรายคนและแบบกลุ่ม (batch) ตามเกณฑ์ของทุน พร้อมส่งอัปเดตผ่าน WebSocket ให้หน้าติดตามสถานะฝั่งนักศึกษาเปลี่ยนตามทันที" },
+        ],
+        flowKicker: "WORKFLOW ของระบบย่อย",
+        flowTitle: "ขั้นตอนการทำงานของระบบข่าวสารและคัดกรอง",
+        flows: [
+          { t: "เผยแพร่และจัดการข่าวทุน", d: "แอดมินสร้างข่าวที่เชื่อมกับโครงการทุน แนบไฟล์ จัดการสถานะสาธารณะ/จัดเก็บ และค้นหาหรือกรองรายการข่าวได้" },
+          { t: "ค้นหา อ่าน และกดถูกใจข่าว", d: "นักศึกษาดูข่าวทุนที่เปิดรับ อ่านรายละเอียดเงื่อนไข และกดถูกใจเก็บไว้ติดตามต่อ" },
+          { t: "คัดกรองอัตโนมัติและตรวจอนุมัติ", d: "ระบบคัดกรองอัตโนมัติตรวจคุณสมบัติทั้งรายคนและแบบกลุ่ม ส่วนเจ้าหน้าที่ตรวจรายการที่รอพิจารณาและอนุมัติหรือปฏิเสธพร้อมเหตุผล" },
+          { t: "ติดตามสถานะแบบเรียลไทม์", d: "WebSocket ส่งผลคัดกรองไปที่หน้าไทม์ไลน์ของนักศึกษาทันที หากผ่านจะปลดล็อกขั้นตอนอัปโหลดเอกสาร หากไม่ผ่านจะแสดงเหตุผลชัดเจน" },
         ],
       },
     },

@@ -19,12 +19,50 @@ export default function Home() {
       <main className={styles.page}>
         <section className={`${styles.section} ${styles.hero}`} id="home">
           <span className={styles.label} data-hero>{h.introBadge}</span>
-          <div>
-            <p className={styles.label} data-hero>{h.portfolioRole}</p>
-            <h1 data-hero>{h.heroGreeting} <em>{h.heroName}</em></h1>
-            <p className={styles.lead} data-hero>{h.heroLead}</p>
-            <p className={styles.muted} data-hero>{h.heroEdu}</p>
-            <a className={styles.link} href="#projects" data-hero>{h.heroCta}</a>
+          <div
+            style={{
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "space-between",
+              flexWrap: "wrap",
+              gap: "clamp(32px, 5vw, 72px)",
+              width: "100%",
+              maxWidth: "1200px",
+              margin: "0 auto",
+            }}
+          >
+            <div style={{ flex: "1 1 420px", minWidth: 0 }}>
+              <p className={styles.label} data-hero>{h.portfolioRole}</p>
+              <h1 data-hero>{h.heroGreeting} <em>{h.heroName}</em></h1>
+              <p className={styles.lead} data-hero>{h.heroLead}</p>
+              <p className={styles.muted} data-hero>{h.heroEdu}</p>
+              <a className={styles.link} href="#projects" data-hero>{h.heroCta}</a>
+            </div>
+            <div
+              data-hero
+              style={{
+                flex: "0 1 clamp(220px, 26vw, 340px)",
+                margin: "0 auto",
+                display: "flex",
+                justifyContent: "center",
+                alignItems: "flex-end",
+              }}
+            >
+              <img
+                src="/profile/me-cutout.png"
+                alt={h.heroName}
+                style={{
+                  width: "100%",
+                  height: "auto",
+                  maxHeight: "62svh",
+                  objectFit: "contain",
+                  display: "block",
+                  filter: "drop-shadow(0 18px 34px rgba(15, 23, 42, 0.14))",
+                  pointerEvents: "none",
+                  userSelect: "none",
+                }}
+              />
+            </div>
           </div>
         </section>
 

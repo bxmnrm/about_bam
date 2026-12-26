@@ -15,12 +15,29 @@ import styles from "./home.module.css";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
+const PROJECTS_PER_SLIDE = 3;
+
 export default function Home() {
   const { lang } = useLanguage();
   const c = siteContent[lang];
   const h = c.home;
   const projects = useProjects();
-  const STATIONS: StoryStation[] = h.stations.map((s) => ({ ...s }));
+
+  const projectSlides: (typeof projects)[] = [];
+  for (let i = 0; i < projects.length; i += PROJECTS_PER_SLIDE) {
+    projectSlides.push(projects.slice(i, i + PROJECTS_PER_SLIDE));
+  }
+  if (projectSlides.length === 0) projectSlides.push([]);
+
+  const STATIONS: StoryStation[] = h.stations.flatMap((s) => {
+    if (s.id !== "projects" || projectSlides.length <= 1) return [{ ...s }];
+    return projectSlides.map((_, slideIdx) => ({
+      id: slideIdx === 0 ? "projects" : `projects-${slideIdx + 1}`,
+      label: `${s.label} (${slideIdx + 1}/${projectSlides.length})`,
+      short: `${s.short} ${slideIdx + 1}`,
+    }));
+  });
+
   const skillGroups = c.skills.sections;
   const wrapperRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
@@ -141,6 +158,13 @@ export default function Home() {
             end: () => `+=${(panels.length - 1) * Math.min(Math.max(window.innerHeight, 560), 960) * 0.95}`,
             pin: true,
             scrub: true,
+            snap: {
+              snapTo: 1 / (panels.length - 1),
+              duration: { min: 0.22, max: 0.42 },
+              delay: 0.08,
+              ease: "power2.out",
+              directional: true,
+            },
             invalidateOnRefresh: true,
             onUpdate: (self) => setProgress(self.progress),
           },
@@ -221,18 +245,56 @@ export default function Home() {
           {/* 01 INTRO */}
           <section className={`${styles.panel} ${styles.panelIntro}`} id="intro" data-slide-panel>
             <div className={styles.scrim} data-scrim aria-hidden="true" />
-            <div className={styles.panelInner} data-panel-inner>
-              <span className={styles.badge} data-hero>{h.introBadge}</span>
-              <h1 className={styles.heroTitle} data-hero>
-                {h.heroGreeting} <em>{h.heroName}</em>
-              </h1>
-              <p className={styles.lead} data-hero>{h.heroLead}</p>
-              <p className={styles.muted} data-hero>{h.heroEdu}</p>
-              <div className={styles.heroActions} data-hero>
-                <button type="button" className={styles.primaryBtn} onClick={() => jumpToStation(4)}>
-                  {h.heroCtaSlide}
-                </button>
-                <span className={styles.scrollHint}>{h.scrollHint}</span>
+            <div
+              className={styles.panelInner}
+              data-panel-inner
+              style={{
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "space-between",
+                flexWrap: "wrap",
+                gap: "clamp(28px, 4vw, 56px)",
+              }}
+            >
+              <div style={{ flex: "1 1 380px", minWidth: 0 }}>
+                <span className={styles.badge} data-hero>{h.introBadge}</span>
+                <h1 className={styles.heroTitle} data-hero>
+                  {h.heroGreeting} <em>{h.heroName}</em>
+                </h1>
+                <p className={styles.lead} data-hero>{h.heroLead}</p>
+                <p className={styles.muted} data-hero>{h.heroEdu}</p>
+                <div className={styles.heroActions} data-hero>
+                  <button type="button" className={styles.primaryBtn} onClick={() => jumpToStation(4)}>
+                    {h.heroCtaSlide}
+                  </button>
+                  <span className={styles.scrollHint}>{h.scrollHint}</span>
+                </div>
+              </div>
+              <div
+                data-hero
+                style={{
+                  flex: "0 1 clamp(190px, 22vw, 290px)",
+                  margin: "0 auto",
+                  display: "flex",
+                  justifyContent: "center",
+                  alignItems: "flex-end",
+                }}
+              >
+                <img
+                  src="/profile/me-cutout.png"
+                  alt={h.heroName}
+                  style={{
+                    width: "100%",
+                    height: "auto",
+                    maxHeight: "56svh",
+                    objectFit: "contain",
+                    display: "block",
+                    filter:
+                      "drop-shadow(2px 0 0 #fffdf7) drop-shadow(-2px 0 0 #fffdf7) drop-shadow(0 2px 0 #fffdf7) drop-shadow(0 -2px 0 #fffdf7) drop-shadow(0 16px 28px rgba(66, 52, 75, 0.18))",
+                    pointerEvents: "none",
+                    userSelect: "none",
+                  }}
+                />
               </div>
             </div>
           </section>
@@ -335,34 +397,48 @@ export default function Home() {
             </div>
           </section>
 
-          {/* 05 PROJECTS */}
-          <section className={`${styles.panel} ${styles.panelProjects}`} id="projects" data-slide-panel>
-            <div className={styles.scrim} data-scrim aria-hidden="true" />
-            <div className={styles.panelInner} data-panel-inner>
-              <div className={styles.sectionHeader}>
-                <span className={styles.badge}>{h.projectsBadge}</span>
-                <h2 className={styles.heading}>{h.projectsHeading}</h2>
-              </div>
-              <div className={styles.projectGrid}>
-                {projects.map((project, index) => (
-                  <article className={styles.projectCard} key={project.slug}>
-                    <div className={`${styles.visual} ${index === 0 ? styles.visualBlue : styles.visualYellow}`}>
-                      <img src={project.coverImage} alt={project.coverAlt} />
-                    </div>
-                    <div className={styles.projectBody}>
-                      <span className={styles.expMeta}>{project.category.toUpperCase()}</span>
-                      <h3>{project.title}</h3>
-                      <p>{project.summary}</p>
-                      <p className={styles.techLine}>{project.techStack}</p>
-                      <Link className={styles.inlineLink} href={`/projects/${project.slug}`}>
-                        {h.viewProject}
-                      </Link>
-                    </div>
-                  </article>
-                ))}
-              </div>
-            </div>
-          </section>
+          {/* 05 PROJECTS (auto-paginated) */}
+          {projectSlides.map((slideProjects, slideIdx) => {
+            const slideId = slideIdx === 0 ? "projects" : `projects-${slideIdx + 1}`;
+            const badgeText =
+              projectSlides.length > 1
+                ? `${h.projectsBadge} (${slideIdx + 1}/${projectSlides.length})`
+                : h.projectsBadge;
+            const visualClasses = [styles.visualBlue, styles.visualYellow, styles.visualPink];
+
+            return (
+              <section className={`${styles.panel} ${styles.panelProjects}`} id={slideId} key={slideId} data-slide-panel>
+                <div className={styles.scrim} data-scrim aria-hidden="true" />
+                <div className={styles.panelInner} data-panel-inner>
+                  <div className={styles.sectionHeader}>
+                    <span className={styles.badge}>{badgeText}</span>
+                    <h2 className={styles.heading}>{h.projectsHeading}</h2>
+                  </div>
+                  <div className={styles.projectGrid}>
+                    {slideProjects.map((project, index) => {
+                      const globalIndex = slideIdx * PROJECTS_PER_SLIDE + index;
+                      return (
+                        <article className={styles.projectCard} key={project.slug}>
+                          <div className={`${styles.visual} ${visualClasses[globalIndex % visualClasses.length]}`}>
+                            <img src={project.coverImage} alt={project.coverAlt} />
+                          </div>
+                          <div className={styles.projectBody}>
+                            <span className={styles.expMeta}>{project.category.toUpperCase()}</span>
+                            <h3>{project.title}</h3>
+                            <p>{project.summary}</p>
+                            <p className={styles.techLine}>{project.techStack}</p>
+                            <Link className={styles.inlineLink} href={`/projects/${project.slug}`}>
+                              {h.viewProject}
+                            </Link>
+                          </div>
+                        </article>
+                      );
+                    })}
+                  </div>
+                </div>
+              </section>
+            );
+          })}
 
           {/* 06 CONTACT */}
           <section className={`${styles.panel} ${styles.panelContact}`} id="contact" data-slide-panel>
