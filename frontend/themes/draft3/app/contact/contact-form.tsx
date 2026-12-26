@@ -73,6 +73,7 @@ export default function ContactForm() {
         script.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
         script.async = true;
         script.defer = true;
+        script.referrerPolicy = "strict-origin-when-cross-origin";
         document.head.appendChild(script);
       }
       script.addEventListener("load", renderWidget);
@@ -110,6 +111,8 @@ export default function ContactForm() {
     try {
       const response = await fetch("/api/contact", {
         method: "POST",
+        credentials: "same-origin",
+        referrerPolicy: "same-origin",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ name, email, topic, message, website, lang, turnstileToken }),
       });
