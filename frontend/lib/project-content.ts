@@ -172,7 +172,7 @@ export const caseStudyContent: Record<LanguageId, CaseStudyContent> = {
         alt: {
           desktop: "Scholarship Management System desktop home page preview",
         },
-        galleryKicker: "SCREENSHOTS & DEMOS",
+        galleryKicker: "SCREENSHOTS",
         galleryTitle: "Admin & student workflows",
         gallery: [
           {
@@ -214,18 +214,6 @@ export const caseStudyContent: Record<LanguageId, CaseStudyContent> = {
             src: "/projects/scholarship-management/student/screening-2-reject-show.png",
             alt: "Student application status timeline showing screening rejection and required reason",
             caption: "Student — Rejected status clearly displays the admin's reason",
-          },
-          {
-            src: "/projects/scholarship-management/student/demo-read-like-report.webm",
-            alt: "Demo video of student reading and favoriting scholarship announcements",
-            caption: "Demo — Student reading & favoriting scholarship announcements",
-            type: "video",
-          },
-          {
-            src: "/projects/scholarship-management/login-page.webm",
-            alt: "Demo video of the login page flow",
-            caption: "Demo — Login page flow",
-            type: "video",
           },
         ],
         contributionsTitle: "What I built across frontend & backend",
@@ -328,7 +316,7 @@ export const caseStudyContent: Record<LanguageId, CaseStudyContent> = {
         alt: {
           desktop: "ตัวอย่างหน้าแรกบนเดสก์ท็อปของ Scholarship Management System",
         },
-        galleryKicker: "ภาพหน้าจอและวิดีโอเดโม่",
+        galleryKicker: "ภาพหน้าจอระบบ",
         galleryTitle: "มุมมองผู้ดูแลระบบและนักศึกษา",
         gallery: [
           {
@@ -370,18 +358,6 @@ export const caseStudyContent: Record<LanguageId, CaseStudyContent> = {
             src: "/projects/scholarship-management/student/screening-2-reject-show.png",
             alt: "ไทม์ไลน์ติดตามสถานะฝั่งนักศึกษาแสดงผลไม่ผ่านพร้อมเหตุผลจากเจ้าหน้าที่",
             caption: "นักศึกษา — กรณีไม่ผ่านการคัดกรองจะแสดงเหตุผลจากเจ้าหน้าที่ชัดเจน",
-          },
-          {
-            src: "/projects/scholarship-management/student/demo-read-like-report.webm",
-            alt: "วิดีโอเดโม่นักศึกษาอ่านและกดถูกใจข่าวสารโครงการทุน",
-            caption: "เดโม่ — นักศึกษาอ่านรายละเอียดและกดถูกใจข่าวสารทุน",
-            type: "video",
-          },
-          {
-            src: "/projects/scholarship-management/login-page.webm",
-            alt: "วิดีโอเดโม่หน้าเข้าสู่ระบบ",
-            caption: "เดโม่ — ขั้นตอนหน้าเข้าสู่ระบบ",
-            type: "video",
           },
         ],
         contributionsTitle: "สิ่งที่ฉันพัฒนาทั้งฝั่ง Frontend และ Backend",

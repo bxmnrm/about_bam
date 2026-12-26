@@ -246,17 +246,10 @@ export default function Home() {
           <section className={`${styles.panel} ${styles.panelIntro}`} id="intro" data-slide-panel>
             <div className={styles.scrim} data-scrim aria-hidden="true" />
             <div
-              className={styles.panelInner}
+              className={`${styles.panelInner} ${styles.heroLayout}`}
               data-panel-inner
-              style={{
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "space-between",
-                flexWrap: "wrap",
-                gap: "clamp(28px, 4vw, 56px)",
-              }}
             >
-              <div style={{ flex: "1 1 380px", minWidth: 0 }}>
+              <div className={styles.heroText}>
                 <span className={styles.badge} data-hero>{h.introBadge}</span>
                 <h1 className={styles.heroTitle} data-hero>
                   {h.heroGreeting} <em>{h.heroName}</em>
@@ -270,31 +263,8 @@ export default function Home() {
                   <span className={styles.scrollHint}>{h.scrollHint}</span>
                 </div>
               </div>
-              <div
-                data-hero
-                style={{
-                  flex: "0 1 clamp(190px, 22vw, 290px)",
-                  margin: "0 auto",
-                  display: "flex",
-                  justifyContent: "center",
-                  alignItems: "flex-end",
-                }}
-              >
-                <img
-                  src="/profile/me-cutout.png"
-                  alt={h.heroName}
-                  style={{
-                    width: "100%",
-                    height: "auto",
-                    maxHeight: "56svh",
-                    objectFit: "contain",
-                    display: "block",
-                    filter:
-                      "drop-shadow(2px 0 0 #fffdf7) drop-shadow(-2px 0 0 #fffdf7) drop-shadow(0 2px 0 #fffdf7) drop-shadow(0 -2px 0 #fffdf7) drop-shadow(0 16px 28px rgba(66, 52, 75, 0.18))",
-                    pointerEvents: "none",
-                    userSelect: "none",
-                  }}
-                />
+              <div className={styles.heroCutout} data-hero>
+                <img src="/profile/me-cutout.png" alt={h.heroName} />
               </div>
             </div>
           </section>
