@@ -45,20 +45,28 @@ export default function Home() {
   const lenisRef = useRef<Lenis | null>(null);
 
   const [progress, setProgress] = useState(0);
+  const currentIndexRef = useRef(0);
+  const lockedRef = useRef(false);
+  const lockTimerRef = useRef<number | null>(null);
 
   const activeIndex = Math.min(
     STATIONS.length - 1,
     Math.round(progress * (STATIONS.length - 1)),
   );
 
+  useEffect(() => {
+    currentIndexRef.current = activeIndex;
+  }, [activeIndex]);
+
   function jumpToStation(index: number) {
     const clamped = Math.max(0, Math.min(STATIONS.length - 1, index));
+    currentIndexRef.current = clamped;
     const st = triggerRef.current;
 
     if (st) {
       const targetY = st.start + (clamped / (STATIONS.length - 1)) * (st.end - st.start);
       if (lenisRef.current) {
-        lenisRef.current.scrollTo(targetY, { duration: 1.05 });
+        lenisRef.current.scrollTo(targetY, { duration: 0.72 });
       } else {
         window.scrollTo({ top: targetY, behavior: "smooth" });
       }
@@ -68,7 +76,7 @@ export default function Home() {
     const section = document.getElementById(STATIONS[clamped].id);
     if (section) {
       if (lenisRef.current) {
-        lenisRef.current.scrollTo(section, { duration: 1.0 });
+        lenisRef.current.scrollTo(section, { duration: 0.72 });
       } else {
         section.scrollIntoView({ behavior: "smooth", block: "start" });
       }
@@ -103,8 +111,81 @@ export default function Home() {
     gsap.ticker.lagSmoothing(0);
 
     window.addEventListener("story-jump", onStoryJump);
+
+    // Strict 1-slide-per-gesture handler for desktop wheel & mobile touch swipe
+    const stepSlide = (dir: 1 | -1) => {
+      if (lockedRef.current) return;
+      const next = Math.max(0, Math.min(STATIONS.length - 1, currentIndexRef.current + dir));
+      if (next === currentIndexRef.current) return;
+      lockedRef.current = true;
+      jumpToStation(next);
+      if (lockTimerRef.current) window.clearTimeout(lockTimerRef.current);
+      lockTimerRef.current = window.setTimeout(() => {
+        lockedRef.current = false;
+      }, 760);
+    };
+
+    const canInnerScroll = (target: EventTarget | null, dir: 1 | -1): boolean => {
+      let el = target instanceof HTMLElement ? target : null;
+      while (el && el !== document.body) {
+        const style = window.getComputedStyle(el);
+        const scrollable =
+          (style.overflowY === "auto" || style.overflowY === "scroll") &&
+          el.scrollHeight > el.clientHeight + 2;
+        if (scrollable) {
+          if (dir === 1 && el.scrollTop + el.clientHeight < el.scrollHeight - 2) return true;
+          if (dir === -1 && el.scrollTop > 2) return true;
+        }
+        el = el.parentElement;
+      }
+      return false;
+    };
+
+    const onWheel = (e: WheelEvent) => {
+      if (Math.abs(e.deltaY) < 12) return;
+      const dir: 1 | -1 = e.deltaY > 0 ? 1 : -1;
+      if (canInnerScroll(e.target, dir)) return;
+      e.preventDefault();
+      stepSlide(dir);
+    };
+
+    let touchStartY = 0;
+    let touchTarget: EventTarget | null = null;
+    const onTouchStart = (e: TouchEvent) => {
+      touchStartY = e.touches[0]?.clientY ?? 0;
+      touchTarget = e.target;
+    };
+    const onTouchEnd = (e: TouchEvent) => {
+      const endY = e.changedTouches[0]?.clientY ?? touchStartY;
+      const diff = touchStartY - endY;
+      if (Math.abs(diff) < 38) return;
+      const dir: 1 | -1 = diff > 0 ? 1 : -1;
+      if (canInnerScroll(touchTarget, dir)) return;
+      stepSlide(dir);
+    };
+
+    const onTouchMove = (e: TouchEvent) => {
+      const curY = e.touches[0]?.clientY ?? touchStartY;
+      const diff = touchStartY - curY;
+      if (Math.abs(diff) < 8) return;
+      const dir: 1 | -1 = diff > 0 ? 1 : -1;
+      if (!canInnerScroll(touchTarget, dir)) {
+        e.preventDefault();
+      }
+    };
+
+    window.addEventListener("wheel", onWheel, { passive: false });
+    window.addEventListener("touchstart", onTouchStart, { passive: true });
+    window.addEventListener("touchmove", onTouchMove, { passive: false });
+    window.addEventListener("touchend", onTouchEnd, { passive: true });
+
     return () => {
       window.removeEventListener("story-jump", onStoryJump);
+      window.removeEventListener("wheel", onWheel);
+      window.removeEventListener("touchstart", onTouchStart);
+      window.removeEventListener("touchmove", onTouchMove);
+      window.removeEventListener("touchend", onTouchEnd);
+      if (lockTimerRef.current) window.clearTimeout(lockTimerRef.current);
       gsap.ticker.remove(tick);
       lenis.destroy();
       lenisRef.current = null;
@@ -158,13 +239,6 @@ export default function Home() {
             end: () => `+=${(panels.length - 1) * Math.min(Math.max(window.innerHeight, 560), 960) * 0.95}`,
             pin: true,
             scrub: true,
-            snap: {
-              snapTo: 1 / (panels.length - 1),
-              duration: { min: 0.22, max: 0.42 },
-              delay: 0.08,
-              ease: "power2.out",
-              directional: true,
-            },
             invalidateOnRefresh: true,
             onUpdate: (self) => setProgress(self.progress),
           },
