@@ -104,7 +104,7 @@ export async function POST(request: Request) {
   }
 
   const clientIp = getClientIp(request);
-  const rate = checkRateLimit(clientIp);
+  const rate = await checkRateLimit(clientIp);
   if (!rate.allowed) {
     return jsonResponse(
       { error: m.rateLimited },
