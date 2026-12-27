@@ -76,8 +76,8 @@ flowchart TD
 | ไฟล์ | หน้าที่ |
 |---|---|
 | `messages.ts` | ข้อความ error 2 ภาษา (`en` / `th`) สำหรับ `/api/contact` |
-| `rate-limit.ts` | `getClientIp` และ `checkRateLimit` (จำกัด 3 ครั้ง / 10 นาที ต่อ IP แบบ in-memory) |
-| `security.ts` | ชุดป้องกันความปลอดภัยของฟอร์มติดต่อ (ดูหัวข้อที่ 4) |
+| `rate-limit.ts` | `getClientIp` และ `checkRateLimit` (จำกัด 3 ครั้ง / 10 นาที ต่อ IP ผ่าน Upstash Redis REST API แบบ atomic Lua script พร้อมแฮช IP ด้วย SHA-256 และ fallback เป็น in-memory `Map` อัตโนมัติ) |
+| `security.ts` | ชุดป้องกันความปลอดภัยของฟอร์มติดต่อ (ดูหัวข้อที่ 3) |
 
 ---
 
@@ -100,10 +100,12 @@ flowchart TD
 4. Sanitize ข้อความด้วย `sanitizeText` (ลบอักขระล่องหน BiDi และ control chars)
 5. Validate ชื่อ, อีเมล, ความยาวข้อความ (10–4000 ตัวอักษร)
 6. สแกน phishing ด้วย `scanForPhishing` (บล็อก `javascript:`/`vbscript:`/`file:`/`data:text/html`, ลิงก์ปลอม `@`, และจำกัดไม่เกิน 5 ลิงก์) พร้อม defang ลิงก์เป็น `hxxps://...[.]...`
-7. เช็ก rate limit (3 ครั้ง / 10 นาที ต่อ IP)
-8. ตรวจ Cloudflare Turnstile CAPTCHA (ทำงานเมื่อตั้ง `TURNSTILE_SECRET_KEY`)
+7. เช็ก rate limit (3 ครั้ง / 10 นาที ต่อ IP ผ่าน Upstash Redis REST API หรือ fallback เป็น in-memory `Map` หากไม่ได้ตั้งค่า env)
+8. ตรวจ Cloudflare Turnstile CAPTCHA และ `hostname` (ทำงานเมื่อตั้ง `TURNSTILE_SECRET_KEY`)
 9. ตรวจ DNS MX record ของโดเมนอีเมลผู้ส่ง (`hasValidMxRecord`)
-10. ส่งอีเมลผ่าน Resend API
+10. ส่งอีเมลแบบ plain text ผ่าน Resend API พร้อมแนบแถบเตือน `[Security]` / `[Link Alert]`
+
+นอกจากนี้ `frontend/next.config.ts` ยังตั้ง Security Headers ระดับแอปทั้งหมดไว้ด้วย (`Content-Security-Policy` แยกสำหรับหน้าเว็บและ `.pdf`, `Strict-Transport-Security`, `X-Frame-Options: DENY`, `Cross-Origin-Opener-Policy: same-origin`, `Cross-Origin-Resource-Policy: same-origin`, `Permissions-Policy`, และปิด `X-Powered-By`)
 
 ---
 
