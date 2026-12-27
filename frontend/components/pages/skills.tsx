@@ -1,12 +1,12 @@
 ﻿"use client";
 
 import { createThemed } from "../themed";
-import Draft3 from "../../themes/draft3/app/skills/page";
+import Draft1 from "../../themes/draft1/app/skills/page";
 
 const SkillsPage = createThemed({
-  draft1: () => import("../../themes/draft1/app/skills/page"),
+  draft1: Draft1,
   draft2: () => import("../../themes/draft2/app/skills/page"),
-  draft3: Draft3,
+  draft3: () => import("../../themes/draft3/app/skills/page"),
 });
 
 export default SkillsPage;

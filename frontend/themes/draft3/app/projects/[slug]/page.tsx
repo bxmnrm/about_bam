@@ -2,21 +2,12 @@
 
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import type { ComponentType } from "react";
+import CaseStudy from "../../../../../components/case-study";
 import { useLanguage } from "../../../../../components/language-provider";
 import { siteContent } from "../../../../../lib/content";
 import { caseStudyContent } from "../../../../../lib/project-content";
-import { useProjects, type Project } from "../../../../../lib/use-projects";
-import AiDashcamPatrol from "./ai-dashcam-patrol";
-import ProductionLineManagement from "./production-line-management";
-import ScholarshipManagement from "./scholarship-management";
+import { useProjects } from "../../../../../lib/use-projects";
 import styles from "./project.module.css";
-
-const projectComponents: Record<string, ComponentType<{ project: Project }>> = {
-  "ai-dashcam-patrol": AiDashcamPatrol,
-  "production-line-management": ProductionLineManagement,
-  "scholarship-management": ScholarshipManagement,
-};
 
 export default function ProjectPage({ slug }: { slug: string }) {
   const { lang } = useLanguage();
@@ -24,8 +15,7 @@ export default function ProjectPage({ slug }: { slug: string }) {
   const h = siteContent[lang].home;
   const projects = useProjects();
   const project = projects.find((item) => item.slug === slug);
-  const ProjectContent = projectComponents[slug];
-  if (!project || !ProjectContent) notFound();
+  if (!project) notFound();
 
   return (
     <main className={styles.casePage} data-case-study>
@@ -54,7 +44,7 @@ export default function ProjectPage({ slug }: { slug: string }) {
             <span>{project.title}</span>
             <Link href="/" aria-label={c.page.closeAria}>{c.page.close}</Link>
           </div>
-          <ProjectContent project={project} />
+          <CaseStudy project={project} styles={styles} />
         </article>
       </div>
     </main>

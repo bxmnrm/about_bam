@@ -1,12 +1,12 @@
 ﻿"use client";
 
 import { createThemed } from "../themed";
-import Draft3 from "../../themes/draft3/app/experience/page";
+import Draft1 from "../../themes/draft1/app/experience/page";
 
 const ExperiencePage = createThemed({
-  draft1: () => import("../../themes/draft1/app/experience/page"),
+  draft1: Draft1,
   draft2: () => import("../../themes/draft2/app/experience/page"),
-  draft3: Draft3,
+  draft3: () => import("../../themes/draft3/app/experience/page"),
 });
 
 export default ExperiencePage;

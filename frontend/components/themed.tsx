@@ -6,10 +6,10 @@ import { useTheme } from "./theme-provider";
 type Loader<P> = () => Promise<{ default: ComponentType<P> }>;
 
 type ThemeSources<P> = {
-  draft1: Loader<P>;
-  draft2: Loader<P>;
   /** Default theme: bundled eagerly so it is server-rendered with no flash. */
-  draft3: ComponentType<P>;
+  draft1: ComponentType<P>;
+  draft2: Loader<P>;
+  draft3: Loader<P>;
 };
 
 function whenIdle(task: () => void) {
@@ -21,17 +21,17 @@ function whenIdle(task: () => void) {
 
 /**
  * Builds a component that renders the variant for the active theme.
- * Draft 1 / Draft 2 (GSAP, Lenis, etc.) are code-split and preloaded when the
- * browser is idle so switching themes stays instant.
+ * Draft 2 / Draft 3 are code-split and preloaded when the browser is idle so
+ * switching themes stays instant, while the default theme (Draft 1) renders eagerly.
  */
 export function createThemed<P extends object>(sources: ThemeSources<P>): ComponentType<P> {
-  const Draft1 = lazy(sources.draft1);
+  const Draft1 = sources.draft1;
   const Draft2 = lazy(sources.draft2);
-  const Draft3 = sources.draft3;
+  const Draft3 = lazy(sources.draft3);
 
   whenIdle(() => {
-    void sources.draft1().catch(() => {});
     void sources.draft2().catch(() => {});
+    void sources.draft3().catch(() => {});
   });
 
   if (typeof window !== "undefined") {
@@ -41,8 +41,8 @@ export function createThemed<P extends object>(sources: ThemeSources<P>): Compon
       () => {
         if (preloaded) return;
         preloaded = true;
-        void sources.draft1().catch(() => {});
         void sources.draft2().catch(() => {});
+        void sources.draft3().catch(() => {});
       },
       { once: true }
     );
@@ -50,8 +50,8 @@ export function createThemed<P extends object>(sources: ThemeSources<P>): Compon
 
   return function Themed(props: P) {
     const { theme } = useTheme();
-    if (theme === "draft3") return createElement(Draft3, props);
-    const Variant = (theme === "draft1" ? Draft1 : Draft2) as ComponentType<P>;
+    if (theme === "draft1") return createElement(Draft1, props);
+    const Variant = (theme === "draft2" ? Draft2 : Draft3) as ComponentType<P>;
     return <Suspense fallback={null}>{createElement(Variant, props)}</Suspense>;
   };
 }

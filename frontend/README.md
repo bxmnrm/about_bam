@@ -1,6 +1,9 @@
-# Bam portfolio
+# Frontend (`about_bam`)
 
-Personal portfolio built with Next.js and Three.js. The monochrome home page is an interactive project index on desktop and a project gallery on mobile. The layered folder previews use Three.js.
+Next.js App Router frontend with three switchable portfolio themes (`draft1`, `draft2`, `draft3`) and bilingual content (`en` / `th`).
+
+- **Project overview & setup:** see [../README.md](../README.md)
+- **Codebase architecture & file guide (TH):** see [../docs/ARCHITECTURE.md](../docs/ARCHITECTURE.md)
 
 ## Run locally
 
@@ -10,5 +13,3 @@ npm run dev
 ```
 
 Open <http://localhost:3000>.
-
-Project titles, descriptions, and artwork are placeholders until real work is added.
