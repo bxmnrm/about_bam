@@ -94,11 +94,12 @@ export const siteContent = {
           intro: "Technologies and tools I use to build and test applications.",
           items: [
             { title: "Frontend", detail: "React · Next.js · Vue.js · TypeScript · JavaScript · Tailwind CSS · GSAP · Three.js" },
+            { title: "UX/UI & Design", detail: "Figma · Wireframing · User Flow" },
             { title: "Backend", detail: "Go · REST API · Python" },
             { title: "Database", detail: "SQL · PostgreSQL · SQLite" },
-            { title: "Software Testing", detail: "Playwright · Vitest · Postman" },
+            { title: "Software Testing", detail: "Playwright · Selenium · Vitest · Postman" },
             { title: "DevOps & Tools", detail: "Docker · Git · GitHub · Nginx · Vercel" },
-            { title: "AI & Computer Vision", detail: "PyTorch · OpenCV · Roboflow" },
+            { title: "AI & Computer Vision", detail: "PyTorch · OpenCV" },
           ],
         },
         {
@@ -123,6 +124,10 @@ export const siteContent = {
             {
               title: "Adaptability",
               detail: "Learn unfamiliar tools by using them in real work.",
+            },
+            {
+              title: "Time Management",
+              detail: "Prioritize tasks and manage deadlines across concurrent projects.",
             },
           ],
         },
@@ -263,11 +268,12 @@ export const siteContent = {
           intro: "เทคโนโลยีและเครื่องมือที่ใช้ในการพัฒนาและทดสอบแอปพลิเคชัน",
           items: [
             { title: "Frontend", detail: "React · Next.js · Vue.js · TypeScript · JavaScript · Tailwind CSS · GSAP · Three.js" },
+            { title: "UX/UI & Design", detail: "Figma · Wireframing · User Flow" },
             { title: "Backend", detail: "Go · REST API · Python" },
             { title: "Database", detail: "SQL · PostgreSQL · SQLite" },
-            { title: "Software Testing", detail: "Playwright · Vitest · Postman" },
+            { title: "Software Testing", detail: "Playwright · Selenium · Vitest · Postman" },
             { title: "DevOps & Tools", detail: "Docker · Git · GitHub · Nginx · Vercel" },
-            { title: "AI & Computer Vision", detail: "PyTorch · OpenCV · Roboflow" },
+            { title: "AI & Computer Vision", detail: "PyTorch · OpenCV" },
           ],
         },
         {
@@ -292,6 +298,10 @@ export const siteContent = {
             {
               title: "การปรับตัว",
               detail: "เรียนรู้เครื่องมือใหม่ ๆ จากการนำไปใช้งานจริง",
+            },
+            {
+              title: "การจัดการเวลา",
+              detail: "จัดลำดับความสำคัญของงานและบริหารเดดไลน์เมื่อต้องรับผิดชอบหลายโปรเจกต์พร้อมกัน",
             },
           ],
         },

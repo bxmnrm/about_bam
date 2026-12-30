@@ -39,8 +39,17 @@ type MediaItem = {
   type?: "image" | "video";
 };
 
+type DesignLink = {
+  kicker: string;
+  title: string;
+  label?: string;
+  href?: string;
+  note?: string;
+};
+
 type SlugCase = {
   alt: { desktop: string; tablet?: string; mobile?: string };
+  designLink?: DesignLink;
   galleryKicker?: string;
   galleryTitle?: string;
   gallery?: MediaItem[];
@@ -132,6 +141,13 @@ export const caseStudyContent: Record<LanguageId, CaseStudyContent> = {
           tablet: "AI Dashcam Patrol tablet view showing search, risk summary cards, map, and bottom navigation",
           mobile: "AI Dashcam Patrol mobile view showing search, risk summary cards, map, and bottom navigation",
         },
+        designLink: {
+          kicker: "UI DESIGN",
+          title: "Design (Figma)",
+          label: "View early UI design in Figma \u2197\uFE0E",
+          href: "https://www.figma.com/design/23BXxOOedLxJLYd8BMDKV8/AI-Dashcam-Patrol?node-id=0-1&t=z4O7l1A8BuX4BPkI-1",
+          note: "Early design draft — the sidebar structure and minor details were later refined in the live web application.",
+        },
         contributionsTitle: "What I built and tested",
         contributions: [
           { t: "Workflow & UX/UI", d: "Planned the user journeys and interface experience for the application." },
@@ -153,6 +169,11 @@ export const caseStudyContent: Record<LanguageId, CaseStudyContent> = {
           desktop: "Production Line & Maintenance System desktop dashboard preview",
           tablet: "Production Line & Maintenance System tablet view",
           mobile: "Production Line & Maintenance System mobile view",
+        },
+        designLink: {
+          kicker: "UI DESIGN & WORKFLOW",
+          title: "Design (Confidential)",
+          note: "Internal UI design files cannot be shared publicly due to organizational confidentiality. High-level workflow and system design decisions can be discussed during an interview.",
         },
         contributionsTitle: "What I designed and built",
         contributions: [
@@ -276,6 +297,13 @@ export const caseStudyContent: Record<LanguageId, CaseStudyContent> = {
           tablet: "มุมมองแท็บเล็ตของ AI Dashcam Patrol แสดงการค้นหา การ์ดสรุปความเสี่ยง แผนที่ และเมนูด้านล่าง",
           mobile: "มุมมองมือถือของ AI Dashcam Patrol แสดงการค้นหา การ์ดสรุปความเสี่ยง แผนที่ และเมนูด้านล่าง",
         },
+        designLink: {
+          kicker: "การออกแบบ UI",
+          title: "Design (Figma)",
+          label: "ดูแบบร่าง UI ใน Figma \u2197\uFE0E",
+          href: "https://www.figma.com/design/23BXxOOedLxJLYd8BMDKV8/AI-Dashcam-Patrol?node-id=0-1&t=z4O7l1A8BuX4BPkI-1",
+          note: "เป็นแบบร่างช่วงเริ่มต้น (Early Design) ภายหลังมีการปรับโครงสร้าง Sidebar และรายละเอียดบางส่วนในหน้าเว็บจริง",
+        },
         contributionsTitle: "สิ่งที่ฉันสร้างและทดสอบ",
         contributions: [
           { t: "Workflow & UX/UI", d: "วางแผน user journey และประสบการณ์การใช้งานของแอปพลิเคชัน" },
@@ -297,6 +325,11 @@ export const caseStudyContent: Record<LanguageId, CaseStudyContent> = {
           desktop: "ตัวอย่างแดชบอร์ดบนเดสก์ท็อปของ Production Line & Maintenance System",
           tablet: "มุมมองแท็บเล็ตของ Production Line & Maintenance System",
           mobile: "มุมมองมือถือของ Production Line & Maintenance System",
+        },
+        designLink: {
+          kicker: "การออกแบบ UI และ WORKFLOW",
+          title: "Design (สงวนสิทธิ์ข้อมูล)",
+          note: "เนื่องจากข้อจำกัดด้านความลับขององค์กร จึงไม่สามารถเผยแพร่ไฟล์ออกแบบ UI ภายในได้ แต่สามารถอธิบายขั้นตอนการทำงาน (workflow) และแนวคิดการออกแบบระบบในระดับภาพรวมได้ค่ะ",
         },
         contributionsTitle: "สิ่งที่ฉันออกแบบและพัฒนา",
         contributions: [

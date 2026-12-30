@@ -238,6 +238,37 @@ export default function CaseStudy({ project, styles }: { project: Project; style
           ))}
         </div>
       </section>
+      {slugContent.designLink && (
+        <section className={styles.work} aria-labelledby="design-link-heading">
+          <div className={styles.workHeading}>
+            <p className={styles.kicker}>{slugContent.designLink.kicker}</p>
+            <h2 id="design-link-heading">{slugContent.designLink.title}</h2>
+          </div>
+          <div style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
+            {slugContent.designLink.href && slugContent.designLink.label && (
+              <a
+                href={slugContent.designLink.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                style={{
+                  display: "inline-block",
+                  width: "fit-content",
+                  fontWeight: 600,
+                  textDecoration: "underline",
+                  textUnderlineOffset: "4px",
+                }}
+              >
+                {slugContent.designLink.label}
+              </a>
+            )}
+            {slugContent.designLink.note && (
+              <p style={{ margin: 0, fontSize: "0.95rem", opacity: 0.78, lineHeight: 1.5 }}>
+                {slugContent.designLink.note}
+              </p>
+            )}
+          </div>
+        </section>
+      )}
       {activeItem &&
         createPortal(
           <div
